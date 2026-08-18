@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - SriMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/auth.css"> <!-- For toast -->
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="../css/orders.css">
+
+    <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
+    <meta property="og:title" content="SriMart E-commerce">
+    <meta property="og:description" content="Shop the latest trends at SriMart.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="../manifest.json">
+
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="search-form">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more" autocomplete="off">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+                <a href="profile.html" class="nav-item" id="nav-login" style="color: var(--secondary-color);">
+                    <i class="fas fa-user-circle"></i><span class="user-name-display">Profile</span>
+                </a>
+                <a href="wishlist.html" class="nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+                <a href="cart.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container account-container">
+        
+        <!-- Sidebar -->
+        <aside class="account-sidebar">
+            <div class="user-info-brief">
+                <div class="user-avatar" id="user-avatar-initial">U</div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Hello,</div>
+                    <div style="font-weight: 600; font-size: 1.1rem;" class="user-name-display">User</div>
+                </div>
+            </div>
+            <nav class="account-nav">
+                <a href="orders.html" class="account-nav-item active">
+                    <i class="fas fa-box-open"></i> My Orders
+                </a>
+                <a href="profile.html" class="account-nav-item">
+                    <i class="fas fa-user"></i> Profile Information
+                </a>
+                <a href="wishlist.html" class="account-nav-item">
+                    <i class="fas fa-heart"></i> My Wishlist
+                </a>
+                <a href="#" class="account-nav-item" id="logout-btn">
+                    <i class="fas fa-power-off"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="account-main">
+            <h2 class="account-header">My Orders</h2>
+            
+            <div id="orders-container">
+                <!-- Orders injected via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../js/orders.js"></script>
+            <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
+                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
+                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                    Your one-stop destination for everything you need. Shop smart, shop SriMart.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                    <li><a href="profile.html#orders">Track Order</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping Policy</a></li>
+                    <li><a href="refund.html">Returns & Refund</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h3>Stay in the Loop</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
+                    <button type="submit" class="btn-primary" style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="payment-methods" style="margin-top: 20px;">
+                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

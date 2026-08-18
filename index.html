@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting to SriMart...</title>
+    <script>
+        (function() {
+            var path = window.location.pathname;
+            if (path.endsWith('index.html')) {
+                path = path.substring(0, path.length - 10);
+            }
+            if (!path.endsWith('/')) {
+                window.location.replace(path + '/html/index.html');
+            } else {
+                window.location.replace(path + 'html/index.html');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <p>Redirecting to SriMart... If you are not redirected automatically, please click <a id="redirect-link" href="html/index.html">here</a>.</p>
+    <script>
+        (function() {
+            var path = window.location.pathname;
+            if (path.endsWith('index.html')) {
+                path = path.substring(0, path.length - 10);
+            }
+            var link = document.getElementById('redirect-link');
+            if (link) {
+                if (!path.endsWith('/')) {
+                    link.href = path + '/html/index.html';
+                } else {
+                    link.href = path + 'html/index.html';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

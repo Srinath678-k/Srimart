@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - SriMart</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="../css/navbar.css?v=5">
+    <link rel="stylesheet" href="../css/home.css?v=2"> <!-- For product card base styles -->
+    <link rel="stylesheet" href="../css/products.css?v=2">
+    <link rel="stylesheet" href="../css/responsive.css?v=2">
+    <link rel="stylesheet" href="../css/auth.css?v=2"> <!-- For toast -->
+
+    <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
+    <meta property="og:title" content="SriMart E-commerce">
+    <meta property="og:description" content="Shop the latest trends at SriMart.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="../manifest.json">
+
+</head>
+<body>
+    <!-- Global Loader -->
+    <div id="global-loader" class="global-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <!-- Logo & Hamburger -->
+            <div class="logo-container">
+                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <form class="search-form" id="search-form">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more" autocomplete="off">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" id="nav-links">
+                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+                <a href="login.html" class="nav-item" id="nav-login">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+                <a href="wishlist.html" class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+                <a href="cart.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="container breadcrumbs" id="breadcrumbs" style="padding: 20px 20px 0 20px; font-size: 0.9rem; color: var(--text-secondary);">
+        <a href="../index.html" style="color: inherit;">Home</a> &gt; <span>Products</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container products-page-container">
+        
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar" id="filters-sidebar">
+            <button class="close-filters-btn" id="close-filters-btn" aria-label="Close filters"><i class="fas fa-times"></i></button>
+            <h3 style="margin-bottom: 20px; font-size: 1.25rem;">Filters</h3>
+            
+            <div class="filter-section">
+                <div class="filter-title">Price Range</div>
+                <div class="price-range-slider">
+                    <div class="price-inputs">
+                        <input type="number" id="min-price" placeholder="Min (â‚¹)" min="0">
+                        <span>-</span>
+                        <input type="number" id="max-price" placeholder="Max (â‚¹)" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Categories</div>
+                <div class="filter-options" id="category-filters">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Brand</div>
+                <div class="filter-options" id="brand-filters">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Customer Ratings</div>
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="radio" name="rating" value="5"> 5â˜…
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="radio" name="rating" value="4"> 4â˜… & above
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="radio" name="rating" value="3"> 3â˜… & above
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="radio" name="rating" value="0" checked> All Ratings
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Availability</div>
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="availability-filter" value="in-stock"> In Stock
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="availability-filter" value="out-of-stock"> Out of Stock
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="availability-filter" value="fast-delivery"> Fast Delivery
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="availability-filter" value="discounted"> Discounted
+                    </label>
+                </div>
+            </div>
+            <div class="filter-actions-sticky">
+                <div class="filter-result-count" id="filter-result-count" aria-live="polite">0 products match</div>
+                <button class="btn-primary apply-filters-btn" id="apply-filters-btn" style="width: 100%; padding: 10px;">Apply Filters</button>
+            </div>
+        </aside>
+
+        <!-- Product Listing Area -->
+        <div class="products-main">
+            <!-- Top Bar -->
+            <div class="products-top-bar">
+                <div class="search-result-text" id="search-result-text">All Products</div>
+                <button class="mobile-filter-btn" id="mobile-filter-btn" aria-label="Filters">
+                    <i class="fas fa-filter"></i> <span class="filter-btn-text">Filters</span>
+                </button>
+                <div class="sort-view-controls">
+                    <select class="sort-select" id="sort-select">
+                        <option value="relevance">Sort by Relevance</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                        <option value="newest">Newest Arrivals</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="grid-view-btn"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" id="list-view-btn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Related Categories Strip -->
+            <div class="related-categories" id="related-categories" style="display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;">
+                <!-- Injected via JS based on current category -->
+            </div>
+
+            <!-- Active Filter Chips -->
+            <div class="active-filters-container" id="active-filters-container" style="display: none; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Products Grid Section -->
+            <section aria-label="Products" class="products-section-wrapper">
+                <div class="products-grid-container" id="products-container">
+                    <!-- Products injected via JS -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="no-products-state" class="empty-state hidden" style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-box-open" style="font-size: 4rem; color: var(--border-color); margin-bottom: 20px;"></i>
+                    <h3>No products found</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Try adjusting your filters or search criteria.</p>
+                    <button class="btn-secondary" id="clear-filters-btn-empty">Clear All Filters</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- JS Files -->
+    <!-- Quick View Modal -->
+    <div class="quick-view-modal" id="quick-view-modal">
+        <div class="quick-view-content">
+            <button class="close-modal" id="close-quick-view">&times;</button>
+            <div id="quick-view-body">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js?v=2"></script>
+    <script src="../js/quickview.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <script src="../js/features/products.js"></script>
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
+                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
+                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                    Your one-stop destination for everything you need. Shop smart, shop SriMart.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                    <li><a href="profile.html#orders">Track Order</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping Policy</a></li>
+                    <li><a href="refund.html">Returns & Refund</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h3>Stay in the Loop</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
+                    <button type="submit" class="btn-primary" style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="payment-methods" style="margin-top: 20px;">
+                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

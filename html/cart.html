@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - SriMart</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/cart.css">
+    <link rel="stylesheet" href="../css/auth.css"> <!-- For toast -->
+
+    <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
+    <meta property="og:title" content="SriMart E-commerce">
+    <meta property="og:description" content="Shop the latest trends at SriMart.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="search-form">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more" autocomplete="off">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+                <a href="login.html" class="nav-item" id="nav-login"><i class="fas fa-user"></i><span>Login</span></a>
+                <a href="wishlist.html" class="nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+                <a href="cart.html" class="nav-item" style="color: var(--secondary-color);">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cart-container">
+        <!-- Empty Cart State -->
+        <div class="cart-items-section" id="cart-empty-state" style="display: none; flex: 1; text-align: center; padding: 50px 20px;">
+            <div class="empty-cart">
+                <svg viewBox="0 0 200 200" width="200" height="200" style="margin: 0 auto 20px; display: block;">
+                    <circle cx="100" cy="100" r="80" fill="var(--bg-hover)"/>
+                    <path d="M60 70 h25 l15 50 h50 l12 -35 h-87" fill="none" stroke="var(--primary-color)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="103" cy="138" r="8" fill="var(--secondary-color)"/>
+                    <circle cx="138" cy="138" r="8" fill="var(--secondary-color)"/>
+                    <line x1="85" y1="90" x2="135" y2="90" stroke="var(--error-color)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <h3>Your cart is empty!</h3>
+                <p style="color:var(--text-secondary); margin-bottom: 20px;">Add items to it now.</p>
+                <a href="products.html" class="btn-primary" style="display: inline-block; text-decoration: none; padding: 10px 20px; border-radius: 4px;">Shop Now</a>
+            </div>
+        </div>
+
+        <!-- Cart Content Wrapper -->
+        <div class="cart-container-wrapper" id="cart-page-wrapper" style="width: 100%; display: flex; gap: 30px; flex-wrap: wrap;">
+            <!-- Cart Items List Section -->
+            <div class="cart-items-section" style="flex: 2; min-width: 300px;">
+                <h3 class="cart-header" style="margin-top:0; font-size: 1.4rem; font-weight:700; color: var(--text-primary);">Shopping Cart</h3>
+                
+                <div id="cart-items-container">
+                    <!-- Items dynamically injected -->
+                </div>
+                
+                <!-- Frequently Bought Together Bundle -->
+                <div id="fbt-container" style="margin-top: 30px; display: none; border-top: 2px dashed var(--border-color); padding-top: 25px;">
+                    <!-- Bundle content injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Cart Summary Sidebar -->
+            <div class="cart-summary-section" style="flex: 1; min-width: 280px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-radius: 8px; height: fit-content;">
+                <h3 style="margin-top: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px;">Price Details</h3>
+                
+                <div class="summary-row" style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.95rem; color:var(--text-secondary);">
+                    <span>Price (Original)</span>
+                    <span id="summary-subtotal" style="color: var(--text-primary); font-weight: 500;">â‚¹0</span>
+                </div>
+                
+                <div class="summary-row" style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.95rem; color:var(--text-secondary);">
+                    <span>Discount</span>
+                    <span id="summary-discount" style="color: var(--success-color); font-weight: 600;">-â‚¹0</span>
+                </div>
+                
+                <div class="summary-row" style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.95rem; color:var(--text-secondary);">
+                    <span>Delivery Charges</span>
+                    <span id="summary-delivery">â‚¹0</span>
+                </div>
+
+                <div class="summary-row" style="display:flex; justify-content:space-between; margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px; margin-bottom: 20px; font-size:1.15rem; font-weight:700; color:var(--text-primary);">
+                    <span>Total Amount</span>
+                    <span id="summary-total" style="color: var(--primary-color);">â‚¹0</span>
+                </div>
+
+                <div class="summary-row" style="margin-bottom: 20px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; user-select: none; color: var(--text-primary);">
+                        <input type="checkbox" id="gift-wrap-check" style="cursor: pointer; width: 16px; height: 16px; accent-color: var(--primary-color);">
+                        ðŸŽ Add Gift Wrap (+ â‚¹30)
+                    </label>
+                </div>
+
+                <div class="coupon-section" style="display:flex; gap:8px; margin-bottom: 8px;">
+                    <input type="text" id="coupon-input" placeholder="Enter promo code" style="flex:1; padding:8px 12px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--surface-color); color: var(--text-primary); font-family:inherit; text-transform: uppercase;">
+                    <button id="coupon-btn" class="btn-primary" style="padding: 8px 15px; border-radius:4px; font-weight:600; border:none; cursor:pointer;">Apply</button>
+                </div>
+                
+                <div id="coupon-message" class="coupon-message" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:20px; line-height:1.4;">
+                    Available Coupons: WELCOME100, SAVE20, FIRSTORDER, FREESHIP
+                </div>
+
+                <button class="btn-primary checkout-btn" id="checkout-btn" onclick="window.location.href='checkout.html'" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: 700; border-radius: 6px; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow: var(--shadow-sm);">
+                    Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:15px; font-weight:500; text-align:center; display:flex; align-items:center; justify-content:center; gap:6px;">
+                    <span>You save</span>
+                    <span id="summary-savings" style="color:var(--success-color); font-weight:700;">â‚¹0</span>
+                    <span>on this order!</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
+                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
+                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                    Your one-stop destination for everything you need. Shop smart, shop SriMart.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                    <li><a href="profile.html#orders">Track Order</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping Policy</a></li>
+                    <li><a href="refund.html">Returns & Refund</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h3>Stay in the Loop</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
+                    <button type="submit" class="btn-primary" style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="payment-methods" style="margin-top: 20px;">
+                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <script src="../js/features/cart.js"></script>
+</body>
+</html>

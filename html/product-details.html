@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SriMart</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="../css/navbar.css?v=5">
+    <link rel="stylesheet" href="../css/home.css?v=2"> <!-- For related cards layout -->
+    <link rel="stylesheet" href="../css/product-details.css?v=2">
+    <link rel="stylesheet" href="../css/auth.css?v=2"> <!-- For toast -->
+
+    <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
+    <meta property="og:title" content="SriMart E-commerce">
+    <meta property="og:description" content="Shop the latest trends at SriMart.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="search-form">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more" autocomplete="off">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+                <a href="login.html" class="nav-item" id="nav-login"><i class="fas fa-user"></i><span>Login</span></a>
+                <a href="wishlist.html" class="nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+                <a href="cart.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container product-details-container">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 20px; font-size: 0.9rem; color: var(--text-secondary);">
+            <a href="../index.html">Home</a> &gt; <a href="products.html">Products</a> &gt; <span id="breadcrumb-name">Loading...</span>
+        </div>
+
+        <!-- Product Main Info -->
+        <div class="product-details-wrapper">
+            <!-- Gallery -->
+            <div class="product-gallery">
+                <div class="thumbnail-list" id="thumbnail-list">
+                    <!-- Thumbnails injected via JS -->
+                </div>
+                <div class="main-image-container">
+                    <img id="main-image" class="main-image" src="" alt="Product Image">
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="product-info-section">
+                <div id="product-brand" style="font-size:0.95rem; color:var(--text-secondary); text-transform:uppercase; font-weight:600; margin-bottom:5px;">Loading...</div>
+                <h1 id="product-title" style="margin-top:0;">Loading...</h1>
+                
+                <div class="rating-summary" style="margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+                    <div class="rating-badge" style="display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:12px; background:var(--success-color); color:white; font-weight:600; font-size:0.85rem;"><span id="product-rating-badge">0</span> <i class="fas fa-star" style="font-size:0.7rem;"></i></div>
+                    <span style="color: var(--text-secondary); font-size:0.9rem;" id="product-review-count">0 Ratings</span>
+                    <span style="color:var(--border-color);">|</span>
+                    <span id="product-category-text" style="font-size:0.9rem; font-weight:500; color:var(--text-secondary);">Loading...</span>
+                </div>
+                
+                <div class="price-block">
+                    <div class="price-container">
+                        <span class="current-price" id="current-price">â‚¹0</span>
+                        <span class="original-price" id="original-price">â‚¹0</span>
+                        <span class="discount-badge" id="discount-badge">0% off</span>
+                    </div>
+                </div>
+
+                <div class="stock-status" id="stock-status">Checking stock...</div>
+
+                <div class="action-buttons" style="margin-top:20px; display:flex; gap:15px; align-items:center;">
+                    <button class="btn-large btn-add-cart" id="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button class="btn-wishlist-large" id="wishlist-btn-large" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-target="tab-desc">Description</button>
+                <button class="tab-btn" data-target="tab-specs">Specifications</button>
+                <button class="tab-btn" data-target="tab-reviews">Reviews</button>
+            </div>
+            
+            <div class="tab-content active" id="tab-desc">
+                <p id="desc-content">Loading description...</p>
+            </div>
+            
+            <div class="tab-content" id="tab-specs">
+                <table class="specs-table">
+                    <tbody id="specs-table">
+                        <!-- Specs injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="tab-reviews">
+                <div class="reviews-container">
+                    <div class="reviews-summary">
+                        <div class="average-rating-block">
+                            <h2 id="average-rating-display">0.0</h2>
+                            <div class="stars-display" id="average-stars-display">
+                                <i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                            </div>
+                            <p id="total-reviews-display">0 Ratings & 0 Reviews</p>
+                        </div>
+                        <div class="rating-breakdown" id="rating-breakdown">
+                            <!-- Injected via JS -->
+                        </div>
+                        <div class="write-review-block">
+                            <h3>Share your thoughts</h3>
+                            <p>If you've used this product, share your review with other customers.</p>
+                            <button class="btn-primary" id="write-review-btn">Write a Review</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Write Review Form (Hidden by default) -->
+                    <div class="review-form-container hidden" id="review-form-container">
+                        <h3>Write a Review</h3>
+                        <form id="review-form">
+                            <div class="form-group">
+                                <label>Overall Rating</label>
+                                <div class="star-rating-input" id="star-rating-input">
+                                    <i class="far fa-star" data-val="1"></i>
+                                    <i class="far fa-star" data-val="2"></i>
+                                    <i class="far fa-star" data-val="3"></i>
+                                    <i class="far fa-star" data-val="4"></i>
+                                    <i class="far fa-star" data-val="5"></i>
+                                </div>
+                                <input type="hidden" id="review-rating" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="review-title">Review Title</label>
+                                <input type="text" id="review-title" placeholder="Summary of your review" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-text">Detailed Review</label>
+                                <textarea id="review-text" rows="4" placeholder="What did you like or dislike?" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-photo">Add Photo (Optional)</label>
+                                <input type="file" id="review-photo" accept="image/*">
+                                <div id="review-photo-preview" class="photo-preview-container hidden">
+                                    <img id="preview-img" src="" alt="Preview">
+                                    <button type="button" id="remove-photo-btn"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            <div class="form-actions" style="margin-top: 15px; display: flex; gap: 10px;">
+                                <button type="button" class="btn-secondary" id="cancel-review-btn">Cancel</button>
+                                <button type="submit" class="btn-primary">Submit Review</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="reviews-list-section">
+                        <div class="reviews-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>Customer Reviews</h3>
+                            <select id="review-sort" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-color);">
+                                <option value="newest">Newest First</option>
+                                <option value="highest">Highest Rated</option>
+                                <option value="lowest">Lowest Rated</option>
+                            </select>
+                        </div>
+                        <div class="reviews-list" id="reviews-list">
+                            <!-- Reviews injected via JS -->
+                            <p>No reviews yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="related-products">
+            <h2 style="margin-bottom: 20px; font-size: 1.5rem;">Similar Products</h2>
+            <div class="product-grid" id="related-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
+                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
+                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                    Your one-stop destination for everything you need. Shop smart, shop SriMart.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                    <li><a href="profile.html#orders">Track Order</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping Policy</a></li>
+                    <li><a href="refund.html">Returns & Refund</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h3>Stay in the Loop</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
+                    <button type="submit" class="btn-primary" style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="payment-methods" style="margin-top: 20px;">
+                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <script src="../js/features/products.js"></script>
+    <script src="../js/features/reviews.js"></script>
+    <script src="../js/features/product-details.js"></script>
+</body>
+</html>

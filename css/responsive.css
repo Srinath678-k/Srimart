@@ -1,0 +1,336 @@
+/* ==========================================================================
+   SriMart Responsive Styles
+   Breakpoints: 576px, 768px, 992px, 1200px
+   ========================================================================== */
+
+/* Mobile First - Base styles are already in style.css */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: var(--container-max-width);
+  }
+}
+
+/* 
+  Below we will add responsive overrides for specific components 
+  as we build them (navbar, grids, etc.) 
+*/
+
+/* --- Mobile Specific Overrides (<= 576px) --- */
+@media (max-width: 576px) {
+    /* Hero Slider Adjustments */
+    .hero-slider {
+        height: 180px !important;
+        touch-action: pan-y; /* Allow vertical scroll, support swipe */
+        margin-bottom: 8px !important;
+    }
+    
+    .slide-content {
+        display: block !important;
+        position: absolute;
+        top: 50% !important;
+        left: 5% !important;
+        right: 5% !important;
+        transform: translateY(-50%) !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+        padding: 12px 15px !important;
+        border-radius: 8px !important;
+        max-width: 90% !important;
+        box-shadow: var(--shadow-md) !important;
+        text-align: center !important;
+    }
+
+    [data-theme="dark"] .slide-content {
+        background: rgba(30, 30, 30, 0.85) !important;
+    }
+
+    .slide-content h2 {
+        font-size: 1.25rem !important;
+        margin-bottom: 4px !important;
+        color: var(--primary-color) !important;
+    }
+
+    .slide-content p {
+        font-size: 0.8rem !important;
+        margin-bottom: 8px !important;
+        color: var(--text-primary) !important;
+        opacity: 0.8 !important;
+    }
+
+    .slide-content .btn-primary {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .slider-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.5rem;
+    }
+    
+    .slider-dots {
+        bottom: 10px;
+    }
+    
+    .dot {
+        width: 16px;
+        height: 16px;
+        margin: 0 4px;
+    }
+
+    /* Category Grid - Horizontally Scrollable Row */
+    .categories-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 15px !important;
+        padding-bottom: 10px; 
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+    }
+    
+    .categories-grid::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+    }
+    
+    .category-item {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        width: 75px !important;
+        padding: 10px 5px !important;
+        animation: slideInRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+    .category-item:nth-child(1) { animation-delay: 0.05s; }
+    .category-item:nth-child(2) { animation-delay: 0.1s; }
+    .category-item:nth-child(3) { animation-delay: 0.15s; }
+    .category-item:nth-child(4) { animation-delay: 0.2s; }
+    .category-item:nth-child(5) { animation-delay: 0.25s; }
+    .category-item:nth-child(6) { animation-delay: 0.3s; }
+    .category-item:nth-child(7) { animation-delay: 0.35s; }
+    .category-item:nth-child(8) { animation-delay: 0.4s; }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    .category-icon {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 1.5rem !important;
+    }
+
+    .category-name {
+        font-size: 0.75rem !important;
+        text-align: center !important;
+        line-height: 1.2 !important;
+        width: 100% !important;
+        word-wrap: break-word !important;
+    }
+
+    .category-count {
+        display: none !important;
+    }
+
+    /* Product Grid - 2 Columns Instead of 1 */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px;
+    }
+    
+    .product-card {
+        padding: 10px;
+    }
+    
+    .product-img-wrapper {
+        height: 120px;
+        margin-bottom: 10px;
+    }
+    
+    .product-title {
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+    }
+    
+    .product-pricing {
+        margin-bottom: 10px;
+    }
+    
+    .price-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+    
+    .current-price {
+        font-size: 1rem;
+    }
+    
+    .original-price {
+        font-size: 0.75rem;
+    }
+    
+    .discount-badge {
+        font-size: 0.7rem;
+        padding: 2px 4px;
+    }
+
+    /* Touch-friendly buttons */
+    .add-to-cart-btn {
+        padding: 8px;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    .wishlist-btn {
+        width: 36px;
+        height: 36px;
+        top: 5px;
+        right: 5px;
+    }
+
+    /* Ensure Tight Padding and Spacing on Mobile */
+    .categories-section {
+        padding: 10px 10px !important;
+        margin-bottom: 5px !important;
+    }
+    .deals-section {
+        padding: 12px 10px !important;
+    }
+}
+
+/* --- Tablet Specific Overrides (<= 768px) --- */
+@media (max-width: 768px) {
+    .header {
+        z-index: 1000;
+    }
+    
+    .nav-links {
+        z-index: 1005; 
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Hide compare options for responsive views */
+    .compare-checkbox-label,
+    #compare-btn-large {
+        display: none !important;
+    }
+
+    /* Horizontal scrolling for product grids in homepage sections and related products */
+    .deals-section .product-grid,
+    .related-products .product-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        padding-bottom: 15px !important;
+        scroll-snap-type: x mandatory !important;
+        scrollbar-width: none !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+    }
+    
+    .deals-section .product-grid::-webkit-scrollbar,
+    .related-products .product-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+    
+    .deals-section .product-grid > .product-card,
+    .related-products .product-grid > .product-card {
+        width: 75% !important;
+        min-width: 260px !important;
+        max-width: 320px !important;
+        scroll-snap-align: start !important;
+        flex: 0 0 auto !important;
+    }
+
+    .close-filters-btn {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    /* Product top bar responsive stacked layout */
+    .products-top-bar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 12px !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .search-result-text {
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .sort-view-controls {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        flex: 1 !important;
+        justify-content: flex-end !important;
+        min-width: 220px !important;
+    }
+
+    .sort-select {
+        flex: 1 !important;
+        height: 36px !important;
+        padding: 0 10px !important;
+        font-size: 0.85rem !important;
+        order: 1 !important;
+    }
+
+    #mobile-filter-btn {
+        order: 2 !important;
+    }
+
+    .view-toggle {
+        order: 3 !important;
+    }
+}
+
+/* Default state for desktop: hide filter close button */
+.close-filters-btn {
+    display: none;
+}

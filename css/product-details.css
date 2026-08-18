@@ -1,0 +1,406 @@
+/* ==========================================================================
+   SriMart Product Details Styles
+   ========================================================================== */
+
+.product-details-container {
+    padding: var(--spacing-xl) 0;
+}
+
+.product-details-wrapper {
+    display: flex;
+    gap: var(--spacing-xl);
+    background-color: var(--surface-color);
+    padding: var(--spacing-xl);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* --- Image Gallery --- */
+.product-gallery {
+    flex: 1;
+    display: flex;
+    gap: var(--spacing-md);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.thumbnail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 80px;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    object-fit: contain;
+    padding: 5px;
+    background: var(--bg-color);
+}
+
+.thumbnail.active, .thumbnail:hover {
+    border-color: var(--primary-color);
+}
+
+.main-image-container {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    background: var(--bg-color);
+    overflow: hidden;
+    position: relative;
+    height: 500px;
+}
+
+.main-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Simple zoom on hover */
+.main-image-container:hover .main-image {
+    transform: scale(1.5);
+    cursor: zoom-in;
+}
+
+/* --- Product Info --- */
+.product-info-section {
+    flex: 1.5;
+}
+
+.product-info-section h1 {
+    font-size: 1.75rem;
+    margin-bottom: 10px;
+}
+
+.rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.price-block {
+    margin-bottom: var(--spacing-lg);
+}
+
+.price-block .current-price {
+    font-size: 2rem;
+}
+
+.stock-status {
+    color: var(--success-color);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.stock-status.out-of-stock {
+    color: var(--error-color);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.btn-large {
+    flex: 1;
+    padding: 16px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-add-cart {
+    background-color: var(--secondary-color);
+    color: #000;
+}
+.btn-add-cart:hover {
+    background-color: var(--secondary-hover);
+}
+
+.btn-buy-now {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.btn-buy-now:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-wishlist-large {
+    width: 60px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-wishlist-large:hover, .btn-wishlist-large.active {
+    color: var(--error-color);
+    border-color: var(--error-color);
+}
+
+/* Animations */
+.pulse-anim {
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- Tabs --- */
+.tabs-container {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xl);
+}
+
+.tabs-header {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+}
+
+.tab-btn {
+    padding: 16px 24px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 3px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background-color: var(--surface-color);
+}
+
+.tab-content {
+    padding: var(--spacing-xl);
+    display: none;
+    line-height: 1.6;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.specs-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.specs-table td:first-child {
+    font-weight: 500;
+    width: 30%;
+    color: var(--text-secondary);
+}
+
+/* --- Related Products --- */
+.related-products {
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .product-details-wrapper {
+        flex-direction: column;
+    }
+    .product-gallery {
+        position: static;
+    }
+    .main-image-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-details-wrapper {
+        padding: var(--spacing-md);
+    }
+    .product-gallery {
+        flex-direction: column-reverse;
+    }
+    .thumbnail-list {
+        flex-direction: row;
+        width: 100%;
+        overflow-x: auto;
+    }
+    .action-buttons {
+        flex-direction: column;
+    }
+    .btn-wishlist-large {
+        width: 100%;
+        padding: 16px;
+    }
+    .tabs-header {
+        flex-direction: column;
+    }
+    .tab-btn {
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+        border-left: 3px solid transparent;
+    }
+    .tab-btn.active {
+        border-left-color: var(--primary-color);
+        border-bottom-color: var(--border-color);
+    }
+}
+
+/* --- Reviews & Ratings --- */
+.reviews-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.reviews-summary {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--surface-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+.average-rating-block h2 {
+    font-size: 3rem;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+.stars-display {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+.rating-breakdown .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+.rating-breakdown .bar-bg {
+    flex: 1;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.rating-breakdown .bar-fill {
+    height: 100%;
+    background: var(--secondary-color);
+}
+.write-review-block {
+    text-align: center;
+}
+.review-form-container {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+}
+.star-rating-input {
+    color: #ccc;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.star-rating-input i.active, .star-rating-input i.hover {
+    color: var(--secondary-color);
+}
+.photo-preview-container {
+    margin-top: 10px;
+    position: relative;
+    width: max-content;
+}
+.photo-preview-container img {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+.photo-preview-container button {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--error-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+.review-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.review-stars {
+    color: var(--secondary-color);
+}
+.review-title {
+    font-weight: 600;
+}
+.review-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+.verified-badge {
+    color: var(--success-color);
+    font-weight: 500;
+    margin-left: 10px;
+}
+.review-photo {
+    margin-top: 15px;
+}
+.review-photo img {
+    max-width: 150px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+@media (max-width: 768px) {
+    .reviews-summary {
+        grid-template-columns: 1fr;
+    }
+}
+

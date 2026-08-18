@@ -1,0 +1,31 @@
+
+
+
+function getCurrency() {
+    return 'INR';
+}
+
+function setCurrency(curr) {
+    setItem('srimart_currency', 'INR');
+    publish('currency', 'INR');
+    return 'INR';
+}
+
+function toggleCurrency() {
+    return 'INR';
+}
+
+function formatPrice(amountInINR) {
+    // Default to INR
+    return `₹${amountInINR.toLocaleString('en-IN')}`;
+}
+
+// Expose to window for backwards compatibility and easy access in static templates
+if (typeof window !== 'undefined') {
+    window.SriMartI18n = {
+        getCurrency,
+        setCurrency,
+        toggleCurrency,
+        formatPrice
+    };
+}
