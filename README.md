@@ -43,16 +43,16 @@ SriMart is a complete, professional, and fully responsive e-commerce front-end a
 
 ```text
 srimart/
-├── html/                   # All HTML pages & PWA files
+├── html/                   # All HTML pages
 │   ├── index.html          # Home page
 │   ├── ...                 # Other pages
-│   ├── manifest.json       # PWA App Manifest
-│   └── sw.js               # Service Worker for offline caching
 ├── css/                    # Modular CSS files
 ├── js/                     # Modular JavaScript
 │   ├── reviews.js          # Product reviews logic
 │   └── ...                 # Other scripts
 ├── assets/                 # Images & icons
+├── manifest.json            # PWA App Manifest
+├── sw.js                    # Service Worker for offline caching
 └── README.md
 ```
 
@@ -64,7 +64,7 @@ We recommend using [VS Code Live Server](https://marketplace.visualstudio.com/it
 ```bash
 python -m http.server 8000
 ```
-Then navigate to `http://localhost:8000/html/index.html`.
+Then navigate to `http://localhost:8000/` (or run `start-server.bat` on Windows).
 
 ### Deploying to GitHub Pages
 Since this is a frontend-only project, it is fully ready to be hosted for free on GitHub Pages:
@@ -74,7 +74,7 @@ Since this is a frontend-only project, it is fully ready to be hosted for free o
 4. Select the `main` branch and `/ (root)` folder, then click **Save**.
 5. Wait a minute for the build to complete. Your PWA-ready store will be live!
 
-*Note: The Service Worker scope is limited to the directory where `sw.js` is located. Because all pages and `sw.js` are in the `/html/` directory, offline caching will work perfectly for all pages inside `/html/`.*
+*Note: The service worker is registered from the root and controls the complete site, including all pages inside `/html/`.*
 
 ## 🎨 Technologies Used
 

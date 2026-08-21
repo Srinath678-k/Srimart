@@ -6,8 +6,30 @@ echo.
 echo Starting local web server...
 echo.
 
-:: Start http-server with -y auto-confirm to avoid npm installation prompts
-start "SriMart Server Process" /min npx -y http-server -p 8080
+:: Prefer Python because it is commonly available and requires no package install.
+where py >nul 2>&1
+if %errorlevel% equ 0 (
+	start "SriMart Server Process" /min py -m http.server 8080
+	goto server_started
+)
+
+where python >nul 2>&1
+if %errorlevel% equ 0 (
+	start "SriMart Server Process" /min python -m http.server 8080
+	goto server_started
+)
+
+where npx >nul 2>&1
+if %errorlevel% equ 0 (
+	start "SriMart Server Process" /min npx -y http-server -p 8080
+	goto server_started
+)
+
+echo Python or Node.js is required to run the local server.
+pause
+exit /b 1
+
+:server_started
 
 :: Wait 3 seconds for the server to bind to port 8080
 echo Waiting for server to initialize...
