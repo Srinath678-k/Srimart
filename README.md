@@ -59,7 +59,7 @@ srimart/
 ## 🛠️ How to Run & Deploy
 
 ### Local Development
-To test all features (especially the Service Worker and PWA offline support), you **must serve the site over HTTP(S)**. Simply opening `html/index.html` via `file://` will block service worker registration.
+To test all features (especially the Service Worker and PWA offline support), you **must serve the site over HTTP(S)**. Simply opening `index.html` via `file://` will block service worker registration.
 We recommend using [VS Code Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) or Python:
 ```bash
 python -m http.server 8000

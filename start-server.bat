@@ -35,7 +35,7 @@ exit /b 1
 echo Waiting for server to initialize...
 ping 127.0.0.1 -n 4 > nul
 
-:: Open the default browser to the root redirect page
+:: Open the default browser to the root homepage
 echo Opening browser at http://localhost:8080/ ...
 start "" "http://localhost:8080/"
 

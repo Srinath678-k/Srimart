@@ -1,39 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>Redirecting to SriMart...</title>
-    <script>
-        (function() {
-            var path = window.location.pathname;
-            if (path.endsWith('index.html')) {
-                path = path.substring(0, path.length - 10);
-            }
-            if (!path.endsWith('/')) {
-                window.location.replace(path + '/html/index.html');
-            } else {
-                window.location.replace(path + 'html/index.html');
-            }
-        })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SriMart - Shop Smart, Shop SriMart</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/navbar.css?v=5">
+    <link rel="stylesheet" href="css/home.css?v=2">
+    <link rel="stylesheet" href="css/responsive.css?v=2">
+
+    <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
+    <meta property="og:title" content="SriMart E-commerce">
+    <meta property="og:description" content="Shop the latest trends at SriMart.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
-    <p>Redirecting to SriMart... If you are not redirected automatically, please click <a id="redirect-link" href="html/index.html">here</a>.</p>
-    <script>
-        (function() {
-            var path = window.location.pathname;
-            if (path.endsWith('index.html')) {
-                path = path.substring(0, path.length - 10);
-            }
-            var link = document.getElementById('redirect-link');
-            if (link) {
-                if (!path.endsWith('/')) {
-                    link.href = path + '/html/index.html';
-                } else {
-                    link.href = path + 'html/index.html';
-                }
-            }
-        })();
-    </script>
+    <!-- Global Loader -->
+    <div id="global-loader" class="global-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i
+                        class="fas fa-bars"></i></button>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="search-form">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more"
+                        autocomplete="off">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+
+                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+
+                <div class="nav-item mega-menu-trigger" id="mega-menu-trigger" tabindex="0">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Categories</span>
+                    <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i>
+
+                    <!-- Mega Menu Dropdown -->
+                    <div class="mega-menu" id="mega-menu">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <a href="html/login.html" class="nav-item" id="nav-login">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+
+                <a href="html/wishlist.html" class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+
+                <a href="html/cart.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+
+                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i
+                        class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Category Bar (Desktop only) -->
+    <div class="secondary-nav-bar desktop-only" id="secondary-nav">
+        <div class="container secondary-nav-container" id="secondary-category-list">
+            <!-- Injected via JS -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Slider -->
+        <section class="hero-slider">
+            <div class="slides-container" id="slides-container">
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=400&fit=crop"
+                        alt="Sale 1">
+                    <div class="slide-content">
+                        <h2>Biggest Sale of the Year</h2>
+                        <p>Up to 80% off on Electronics, Fashion and more.</p>
+                        <button class="btn-primary" onclick="window.location.href='html/products.html'">Shop Now</button>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&h=400&fit=crop"
+                        alt="Sale 2">
+                    <div class="slide-content">
+                        <h2>Top Fashion Brands</h2>
+                        <p>New arrivals daily. Get the best styles.</p>
+                        <button class="btn-primary"
+                            onclick="window.location.href='html/category.html?category=Fashion'">Explore</button>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=1200&h=400&fit=crop"
+                        alt="Sale 3">
+                    <div class="slide-content">
+                        <h2>Upgrade Your Tech</h2>
+                        <p>Latest smartphones and laptops.</p>
+                        <button class="btn-primary"
+                            onclick="window.location.href='html/category.html?category=Electronics'">View Deals</button>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev-btn" id="prev-slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn next-btn" id="next-slide"><i class="fas fa-chevron-right"></i></button>
+            <div class="slider-dots" id="slider-dots"></div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="container categories-grid" id="home-category-grid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+
+        <!-- Flash Sale Section -->
+        <section class="deals-section container" style="padding-top: 0;">
+
+            <div class="section-header"
+                style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px;">
+                <div class="section-title" style="display: flex; align-items: center; gap: 15px;">
+                    <h3
+                        style="display: flex; align-items: center; gap: 8px; font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">
+                        <i class="fas fa-bolt" style="color: #FFB100;"></i> Flash Sale
+                    </h3>
+                    <div id="flash-sale-timer"
+                        style="background: var(--error-color); color: #fff; padding: 5px 12px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px;">
+                        Ends in 02:00:00</div>
+                </div>
+                <a href="html/products.html" class="view-all-btn"
+                    style="text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.9rem;">View
+                    All Deals</a>
+            </div>
+            <div class="product-grid" id="flash-sale-grid">
+                <!-- Injected via JS with progress bar -->
+            </div>
+        </section>
+
+        <!-- Deals of the Day -->
+        <section class="deals-section container" style="padding-top: 0;">
+            <div class="section-header"
+                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="section-title">
+                    <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">Deals of the Day</h3>
+                </div>
+                <a href="html/products.html" class="view-all-btn"
+                    style="text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.9rem;">View
+                    All</a>
+            </div>
+            <div class="product-grid" id="deals-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- Best Sellers -->
+        <section class="deals-section container" style="padding-top: 0;">
+            <div class="section-header"
+                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="section-title">
+                    <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);"><i class="fas fa-fire"
+                            style="color: #FF5722;"></i> Best Sellers</h3>
+                </div>
+                <a href="html/products.html" class="view-all-btn"
+                    style="text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.9rem;">View
+                    All</a>
+            </div>
+            <div class="product-grid" id="best-sellers-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section class="deals-section container" style="padding-top: 0;">
+            <div class="section-header"
+                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="section-title">
+                    <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);"><i class="fas fa-star"
+                            style="color: #4CAF50;"></i> New Arrivals</h3>
+                </div>
+                <a href="html/products.html" class="view-all-btn"
+                    style="text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.9rem;">View
+                    All</a>
+            </div>
+            <div class="product-grid" id="new-arrivals-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="deals-section container" style="padding-top: 0;">
+            <div class="section-header"
+                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="section-title">
+                    <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">Featured Products</h3>
+                </div>
+                <a href="html/products.html" class="view-all-btn"
+                    style="text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.9rem;">View
+                    All</a>
+            </div>
+            <div class="product-grid" id="featured-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="deals-section container" id="recommendations-section"
+            style="padding-top: 0; display: none; margin-top: 40px;">
+            <div class="section-header"
+                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="section-title">
+                    <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);"><i
+                            class="fas fa-thumbs-up" style="color: var(--primary-color);"></i> Recommended for You</h3>
+                </div>
+            </div>
+            <div class="product-grid" id="recommendations-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- Top Brands -->
+        <section class="brands-section container" style="margin-top: 40px; margin-bottom: 40px;">
+            <h3
+                style="margin-bottom: 20px; font-size: 1.5rem; text-align: center; color: var(--text-primary); font-weight: 700;">
+                Top Brands</h3>
+            <div class="brands-row"
+                style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 25px; background: var(--bg-card); border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+                <div class="brand-logo-item"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 80px; padding: 10px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast);">
+                    <i class="fab fa-apple"
+                        style="font-size: 1.8rem; margin-bottom: 5px; color: var(--text-primary);"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">Apple</span>
+                </div>
+                <div class="brand-logo-item"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 80px; padding: 10px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast);">
+                    <i class="fas fa-mobile-alt" style="font-size: 1.8rem; margin-bottom: 5px; color: #2196F3;"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">Samsung</span>
+                </div>
+                <div class="brand-logo-item"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 80px; padding: 10px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast);">
+                    <i class="fas fa-crown" style="font-size: 1.8rem; margin-bottom: 5px; color: #FF9800;"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">Elegance</span>
+                </div>
+                <div class="brand-logo-item"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 80px; padding: 10px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast);">
+                    <i class="fas fa-tshirt" style="font-size: 1.8rem; margin-bottom: 5px; color: #E91E63;"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">UrbanStyle</span>
+                </div>
+                <div class="brand-logo-item"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 80px; padding: 10px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast);">
+                    <i class="fas fa-seedling" style="font-size: 1.8rem; margin-bottom: 5px; color: #4CAF50;"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">SunPure</span>
+                </div>
+                <div class="brand-logo-item"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 80px; padding: 10px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast);">
+                    <i class="fas fa-glass-whiskey" style="font-size: 1.8rem; margin-bottom: 5px; color: #00BCD4;"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary);">Nandini</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Testimonials -->
+        <section class="testimonials-section container" style="margin-top: 40px; margin-bottom: 40px;">
+            <h3
+                style="margin-bottom: 25px; font-size: 1.5rem; text-align: center; color: var(--text-primary); font-weight: 700;">
+                What Our Customers Say</h3>
+            <div class="testimonials-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="testimonial-card"
+                    style="background: var(--bg-card); padding: 25px; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s;">
+                    <p
+                        style="font-style: italic; font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 15px;">
+                        "SriMart has completely changed how I shop. The next-day delivery for grocery items is
+                        incredibly reliable, and the customer service team resolved my query in minutes!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop"
+                            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                            alt="Aishwarya R.">
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">Aishwarya R.
+                            </h4>
+                            <div style="color: #FF9800; font-size: 0.8rem;"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card"
+                    style="background: var(--bg-card); padding: 25px; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s;">
+                    <p
+                        style="font-style: italic; font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 15px;">
+                        "I was skeptical about comparing mobile specs online, but the built-in comparison tool made it
+                        so easy. Got my Samsung phone yesterday, standard delivery was on time!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                            alt="Vikram Singh">
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">Vikram Singh
+                            </h4>
+                            <div style="color: #FF9800; font-size: 0.8rem;"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card"
+                    style="background: var(--bg-card); padding: 25px; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s;">
+                    <p
+                        style="font-style: italic; font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 15px;">
+                        "The offline support is fantastic. The online-offline detection and beautiful interface keep the
+                        page alive even when my network fluctuates. Super premium experience!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
+                            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" alt="Priya Nair">
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">Priya Nair
+                            </h4>
+                            <div style="color: #FF9800; font-size: 0.8rem;"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="logo"
+                    style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
+                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
+                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                    Your one-stop destination for everything you need. Shop smart, shop SriMart.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="html/products.html">Products</a></li>
+                    <li><a href="html/store-locator.html">Store Locator</a></li>
+                    <li><a href="html/profile.html#orders">Track Order</a></li>
+                    <li><a href="html/about.html">About Us</a></li>
+                    <li><a href="html/careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="html/contact.html">Contact Us</a></li>
+                    <li><a href="html/shipping.html">Shipping Policy</a></li>
+                    <li><a href="html/refund.html">Returns & Refund</a></li>
+                    <li><a href="html/faq.html">FAQs</a></li>
+                    <li><a href="html/terms.html">Terms of Service</a></li>
+                    <li><a href="html/privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h3>Stay in the Loop</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter
+                    to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required
+                        style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
+                    <button type="submit" class="btn-primary"
+                        style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="payment-methods" style="margin-top: 20px;">
+                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"
+            style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="js/data.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/recommendations.js"></script>
+    <script src="js/core/calculations.js"></script>
+    <script src="js/core/filters.js"></script>
+    <script src="js/components/productCard.js"></script>
+    <script src="js/features/chat.js"></script>
+    <script src="js/features/theme.js"></script>
+    <script src="js/features/navbar.js?v=2"></script>
+    <script src="js/features/formValidation.js"></script>
+    <script src="js/features/auth.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/scrollTop.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/features/home.js"></script>
 </body>
+
 </html>
