@@ -163,7 +163,31 @@
 }
 
 @media (max-width: 576px) {
+    .checkout-container {
+        padding: 12px 0 30px 0;
+        gap: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .checkout-steps, .checkout-summary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .step-header {
+        padding: 12px 14px;
+        font-size: 1rem;
+    }
+    .step-content {
+        padding: 14px;
+    }
+    .checkout-summary {
+        padding: 14px;
+    }
     .checkout-form-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .payment-option {
+        padding: 12px;
     }
 }

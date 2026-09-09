@@ -10,10 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="../css/style.css?v=4">
     <link rel="stylesheet" href="../css/navbar.css?v=5">
     <link rel="stylesheet" href="../css/home.css?v=2"> <!-- For product card base styles -->
-    <link rel="stylesheet" href="../css/products.css?v=2">
+    <link rel="stylesheet" href="../css/products.css?v=5">
     <link rel="stylesheet" href="../css/responsive.css?v=2">
     <link rel="stylesheet" href="../css/auth.css?v=2"> <!-- For toast -->
 
@@ -84,7 +84,7 @@
     </div>
 
     <!-- Main Content -->
-    <main class="container products-page-container">
+    <main class="container products-page-container legacy-products-page">
         
         <!-- Sidebar Filters -->
         <aside class="filters-sidebar" id="filters-sidebar">
@@ -95,9 +95,9 @@
                 <div class="filter-title">Price Range</div>
                 <div class="price-range-slider">
                     <div class="price-inputs">
-                        <input type="number" id="min-price" placeholder="Min (â‚¹)" min="0">
+                        <input type="number" id="min-price" placeholder="Min (₹)" min="0">
                         <span>-</span>
-                        <input type="number" id="max-price" placeholder="Max (â‚¹)" min="0">
+                        <input type="number" id="max-price" placeholder="Max (₹)" min="0">
                     </div>
                 </div>
             </div>
@@ -120,13 +120,13 @@
                 <div class="filter-title">Customer Ratings</div>
                 <div class="filter-options">
                     <label class="checkbox-label">
-                        <input type="radio" name="rating" value="5"> 5â˜…
+                        <input type="radio" name="rating" value="5"> 5★
                     </label>
                     <label class="checkbox-label">
-                        <input type="radio" name="rating" value="4"> 4â˜… & above
+                        <input type="radio" name="rating" value="4"> 4★ & above
                     </label>
                     <label class="checkbox-label">
-                        <input type="radio" name="rating" value="3"> 3â˜… & above
+                        <input type="radio" name="rating" value="3"> 3★ & above
                     </label>
                     <label class="checkbox-label">
                         <input type="radio" name="rating" value="0" checked> All Ratings
@@ -217,22 +217,8 @@
             </div>
         </div>
     </div>
-    <!-- JS Files -->
-    <script src="../js/data.js"></script>
-    <script src="../js/core/storage.js"></script>
-    <script src="../js/core/state.js"></script>
-    <script src="../js/core/i18n.js"></script>
-    <script src="../js/core/recommendations.js"></script>
-    <script src="../js/core/calculations.js"></script>
-    <script src="../js/core/filters.js"></script>
-    <script src="../js/components/productCard.js"></script>
-    <script src="../js/features/chat.js"></script>
-    <script src="../js/features/theme.js"></script>
-    <script src="../js/features/navbar.js?v=2"></script>
-    <script src="../js/quickview.js"></script>
-    <script src="../js/features/formValidation.js"></script>
-    <script src="../js/features/auth.js"></script>
-    <script src="../js/features/products.js"></script>
+
+    <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-col">
@@ -254,6 +240,7 @@
                 <h3>Quick Links</h3>
                 <ul>
                     <li><a href="../index.html">Home</a></li>
+                    <li><a href="categories.html">All Categories</a></li>
                     <li><a href="products.html">Products</a></li>
                     <li><a href="store-locator.html">Store Locator</a></li>
                     <li><a href="profile.html#orders">Track Order</a></li>
@@ -291,5 +278,23 @@
             <p>&copy; 2026 SriMart. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js?v=2"></script>
+    <script src="../js/quickview.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <script src="../js/features/products.js"></script>
+    <script src="../js/animations.js"></script>
 </body>
 </html>

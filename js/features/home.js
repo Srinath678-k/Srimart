@@ -3,61 +3,117 @@
 
 
 
+// SriMart Home Page Feature Controller
+
 document.addEventListener('DOMContentLoaded', () => {
-    const products = window.SriMartData ? window.SriMartData.products : [];
+    function getProductList() {
+        return window.SriMartData ? window.SriMartData.products : [];
+    }
+
+    function getAvailableProducts() {
+        return getProductList().filter(product => product.launchStatus !== 'upcoming');
+    }
 
     function renderHomeProducts() {
+        const products = getAvailableProducts();
         if (products.length === 0) return;
 
-        // 1. Flash Sale (first 4 items with progress bar)
+        // 1. Flash Sale (High discount products with progress bar & countdown)
         const flashSaleGrid = document.getElementById('flash-sale-grid');
         if (flashSaleGrid) {
-            const flashSaleItems = products.slice(0, 4);
-            flashSaleGrid.innerHTML = flashSaleItems.map(p => renderProductCard(p, { isFlashSale: true, showUrgency: true })).join('');
+            const flashSaleItems = products.filter(p => p.price > p.discountPrice && ((p.price - p.discountPrice) / p.price) >= 0.25).slice(0, 8);
+            flashSaleGrid.innerHTML = (flashSaleItems.length > 0 ? flashSaleItems : products.slice(0, 8))
+                .map(p => renderProductCard(p, { isFlashSale: true, showUrgency: true })).join('');
         }
 
-        // 2. Deals of the Day (next 4 items)
+        // 2. Mobiles & Flagships (iPhones, Nothing Phones, Samsung Galaxy)
+        const mobilesGrid = document.getElementById('mobiles-grid');
+        if (mobilesGrid) {
+            const mobiles = products.filter(p => p.category === 'Mobiles' || p.subcategory === 'Smartphones' || p.subcategory === 'iPhones' || p.subcategory === 'Samsung Galaxy' || p.subcategory === 'Nothing Phones').slice(0, 8);
+            mobilesGrid.innerHTML = (mobiles.length > 0 ? mobiles : products.slice(0, 8))
+                .map(p => renderProductCard(p, { showUrgency: true })).join('');
+        }
+
+        // 3. Footwear & Sports (Cricket Shoes, Football Shoes, Casual & Formal)
+        const footwearGrid = document.getElementById('footwear-grid');
+        if (footwearGrid) {
+            const footwear = products.filter(p => p.category === 'Footwear' || p.subcategory === 'Cricket Shoes' || p.subcategory === 'Football Shoes' || p.subcategory === 'Sports Shoes').slice(0, 8);
+            footwearGrid.innerHTML = (footwear.length > 0 ? footwear : products.slice(8, 16))
+                .map(p => renderProductCard(p, { showUrgency: true })).join('');
+        }
+
+        // 4. Deals of the Day (Curated top deals)
         const dealsGrid = document.getElementById('deals-grid');
         if (dealsGrid) {
-            const deals = products.slice(4, 8);
+            const deals = [...products].sort((a, b) => (b.price - b.discountPrice) - (a.price - a.discountPrice)).slice(0, 8);
             dealsGrid.innerHTML = deals.map(p => renderProductCard(p, { showUrgency: true })).join('');
         }
 
-        // 3. Best Sellers (products rated >= 4.7)
+        // 5. Fashion & Apparel (Girls & Boys Dresses, Shirts, Chinos, Cargos)
+        const fashionGrid = document.getElementById('fashion-grid');
+        if (fashionGrid) {
+            const fashion = products.filter(p => p.category === 'Fashion' || p.subcategory === 'Girls Dresses' || p.subcategory === 'Boys Dresses' || p.subcategory === 'Shirts & Pants' || p.subcategory === "Men's Clothing" || p.subcategory === "Women's Clothing").slice(0, 8);
+            fashionGrid.innerHTML = (fashion.length > 0 ? fashion : products.slice(16, 24))
+                .map(p => renderProductCard(p, { showUrgency: true })).join('');
+        }
+
+        // 6. Electronics & Tech Essentials (MacBook, Sony XM5, iPad, PS5, JBL, etc.)
+        const electronicsGrid = document.getElementById('electronics-grid');
+        if (electronicsGrid) {
+            const electronics = products.filter(p => p.category === 'Electronics').slice(0, 8);
+            electronicsGrid.innerHTML = (electronics.length > 0 ? electronics : products.slice(24, 32))
+                .map(p => renderProductCard(p, { showUrgency: true })).join('');
+        }
+
+        // 7. Best Sellers (Products rated >= 4.8)
         const bestSellersGrid = document.getElementById('best-sellers-grid');
         if (bestSellersGrid) {
-            const bestSellers = [...products].filter(p => p.rating >= 4.7).slice(0, 4);
+            const bestSellers = [...products].filter(p => p.rating >= 4.8).slice(0, 8);
             bestSellersGrid.innerHTML = bestSellers.map(p => renderProductCard(p, { showUrgency: true })).join('');
         }
 
-        // 4. New Arrivals (last 4 items)
+        // 8. Beauty, Skincare, Toys & Books (Neutrogena, CeraVe, LEGO, Barbie, Atomic Habits)
+        const lifestyleGrid = document.getElementById('lifestyle-grid');
+        if (lifestyleGrid) {
+            const lifestyle = products.filter(p => ['Beauty', 'Toys', 'Books'].includes(p.category)).slice(0, 8);
+            lifestyleGrid.innerHTML = (lifestyle.length > 0 ? lifestyle : products.slice(32, 40))
+                .map(p => renderProductCard(p, { showUrgency: true })).join('');
+        }
+
+        // 9. New Arrivals (Latest added items)
         const newArrivalsGrid = document.getElementById('new-arrivals-grid');
         if (newArrivalsGrid) {
-            const newArrivals = [...products].slice(-4).reverse();
+            const newArrivals = [...products].slice(-8).reverse();
             newArrivalsGrid.innerHTML = newArrivals.map(p => renderProductCard(p, { showUrgency: true })).join('');
         }
 
-        // 5. Featured (middle 8 items)
+        // 10. Featured Products
         const featuredGrid = document.getElementById('featured-grid');
         if (featuredGrid) {
-            const featured = products.slice(8, 16);
+            const featured = products.slice(10, 18);
             featuredGrid.innerHTML = featured.map(p => renderProductCard(p, { showUrgency: true })).join('');
         }
 
-        // 6. Recommendations
+        // 11. Personalized Recommendations
         const recSection = document.getElementById('recommendations-section');
         const recGrid = document.getElementById('recommendations-grid');
         if (recSection && recGrid) {
-            const cartItems = getCart();
-            const recentSearches = getRecentSearches();
-            // Get recommendations using current cart and browsing history as context
-            const recs = getRecommendations(null, { cart: cartItems, history: recentSearches }, 4);
-            if (recs.length > 0) {
-                recGrid.innerHTML = recs.map(p => renderProductCard(p, { showUrgency: true })).join('');
-                recSection.style.display = 'block';
-            } else {
-                recSection.style.display = 'none';
+            const cartItems = typeof getCart === 'function' ? getCart() : [];
+            const recentSearches = typeof getRecentSearches === 'function' ? getRecentSearches() : [];
+            if (typeof getRecommendations === 'function') {
+                const recs = getRecommendations(null, { cart: cartItems, history: recentSearches }, 8);
+                if (recs && recs.length > 0) {
+                    recGrid.innerHTML = recs.map(p => renderProductCard(p, { showUrgency: true })).join('');
+                    recSection.style.display = 'block';
+                } else {
+                    recSection.style.display = 'none';
+                }
             }
+        }
+
+        // Initialize carousel slider controls & arrow buttons
+        if (typeof window.initProductSliders === 'function') {
+            window.initProductSliders();
         }
     }
 
@@ -65,9 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHomeProducts();
 
     // Subscribe to state updates for automatic lockstep rendering
-    subscribe('cart', renderHomeProducts);
-    subscribe('wishlist', renderHomeProducts);
-    subscribe('currency', renderHomeProducts);
+    if (typeof subscribe === 'function') {
+        subscribe('cart', renderHomeProducts);
+        subscribe('wishlist', renderHomeProducts);
+        subscribe('currency', renderHomeProducts);
+    }
 
     // Event Delegation for Product Card Actions on Home Page
     document.addEventListener('click', (e) => {
@@ -81,7 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const addBtn = e.target.closest('.add-to-cart-btn');
         if (addBtn && !addBtn.disabled) {
             e.preventDefault();
-            window.addToCart(productId);
+            if (typeof window.addToCart === 'function') {
+                window.addToCart(productId);
+            }
             return;
         }
 
@@ -89,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const incBtn = e.target.closest('.inc-qty');
         if (incBtn && !incBtn.disabled) {
             e.preventDefault();
-            let cart = getCart();
+            let cart = typeof getCart === 'function' ? getCart() : [];
             const item = cart.find(i => i.id === productId);
             if (item) {
                 if (item.quantity >= 10) {
@@ -97,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 item.quantity += 1;
-                setCart(cart);
+                if (typeof setCart === 'function') setCart(cart);
             }
             return;
         }
@@ -106,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const decBtn = e.target.closest('.dec-qty');
         if (decBtn && !decBtn.disabled) {
             e.preventDefault();
-            let cart = getCart();
+            let cart = typeof getCart === 'function' ? getCart() : [];
             const itemIdx = cart.findIndex(i => i.id === productId);
             if (itemIdx > -1) {
                 if (cart[itemIdx].quantity > 1) {
@@ -114,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     cart.splice(itemIdx, 1);
                 }
-                setCart(cart);
+                if (typeof setCart === 'function') setCart(cart);
             }
             return;
         }
@@ -123,7 +183,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const wishlistBtn = e.target.closest('.wishlist-btn');
         if (wishlistBtn) {
             e.preventDefault();
-            window.toggleWishlist(productId, wishlistBtn);
+            if (typeof window.toggleWishlist === 'function') {
+                window.toggleWishlist(productId, wishlistBtn);
+            }
             return;
         }
 
@@ -160,30 +222,81 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     startCountdown();
 
-    // Render Home Categories with Dynamic Counts
+    // Render Home Categories with Dynamic Counts & Safe Links
     const catGrid = document.getElementById('home-category-grid');
     if (catGrid && window.SriMartData && window.SriMartData.categories) {
         let catHtml = '';
         const displayCats = window.SriMartData.categories.slice(0, 11);
         displayCats.forEach(cat => {
             const productCount = window.SriMartData.products.filter(p => p.category === cat.name).length;
+            const catUrl = window.adjustUrl ? window.adjustUrl(`products.html?category=${encodeURIComponent(cat.name)}`) : `html/products.html?category=${encodeURIComponent(cat.name)}`;
             catHtml += `
-                <div class="category-item" onclick="window.location.href='category.html?category=${encodeURIComponent(cat.name)}'" style="border-radius: 12px; padding: 15px 10px; background: var(--bg-card); box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;">
-                    <div class="category-icon" style="background: none;"><img src="${cat.image}" alt="${cat.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
-                    <div class="category-name" style="font-weight: 600; font-size: 1rem;">${cat.name}</div>
-                    <div class="category-count" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: -5px;">${productCount} Products</div>
-                </div>
+                <a class="category-item" href="${catUrl}" aria-label="Open ${cat.name} category">
+                    <div class="category-icon"><img src="${cat.image}" alt="${cat.name}" loading="lazy"></div>
+                    <div class="category-name">${cat.name}</div>
+                    <div class="category-count">${productCount} Products</div>
+                </a>
             `;
         });
+        const allCategoriesUrl = window.adjustUrl ? window.adjustUrl('categories.html') : 'html/categories.html';
         catHtml += `
-            <div class="category-item" onclick="window.location.href='products.html'" style="border-radius: 12px; padding: 15px 10px; background: var(--bg-card); box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;">
-                <div class="category-icon" style="background: var(--bg-hover); display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-right" style="font-size: 1.5rem; color: var(--primary-color);"></i></div>
-                <div class="category-name" style="font-weight: 600; font-size: 1rem;">View All</div>
-                <div class="category-count" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: -5px;">Explore More</div>
-            </div>
+            <a class="category-item category-item-view-all" href="${allCategoriesUrl}" aria-label="View all categories">
+                <div class="category-icon view-all-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="category-name">View All</div>
+                <div class="category-count">Explore All</div>
+            </a>
         `;
         catGrid.innerHTML = catHtml;
+
+        const categoryScrollKey = 'srimart-home-category-scroll';
+        const restoreCategoryScroll = () => {
+            const savedScroll = Number(sessionStorage.getItem(categoryScrollKey));
+            if (Number.isFinite(savedScroll)) catGrid.scrollLeft = savedScroll;
+        };
+        catGrid.addEventListener('scroll', () => {
+            sessionStorage.setItem(categoryScrollKey, String(catGrid.scrollLeft));
+        }, { passive: true });
+        window.addEventListener('pageshow', restoreCategoryScroll);
+        restoreCategoryScroll();
     }
+
+    const upcomingProducts = getProductList().filter(product => product.launchStatus === 'upcoming');
+    const upcomingProductsContainer = document.getElementById('upcoming-iphone-products');
+    if (upcomingProductsContainer) {
+        upcomingProductsContainer.innerHTML = upcomingProducts.slice(0, 2).map(product => `
+            <a class="upcoming-phone-card" href="${window.adjustUrl ? window.adjustUrl(`product-details.html?id=${product.id}`) : `html/product-details.html?id=${product.id}`}">
+                <span class="upcoming-phone-status">Coming soon</span>
+                <img src="${product.images[0]}" alt="${product.name}" loading="lazy">
+                <span class="upcoming-phone-name">${product.name.replace('Apple ', '')}</span>
+                <span class="upcoming-phone-spec">${product.specs[0].replace('Processor: ', '')}</span>
+            </a>
+        `).join('');
+    }
+
+    // Keep every home product row consistent with Flash Sale: swipe or use View All.
+    const sectionLinks = {
+        'flash-sale-grid': 'products.html',
+        'mobiles-grid': 'products.html?category=Mobiles',
+        'footwear-grid': 'products.html?category=Footwear',
+        'deals-grid': 'products.html',
+        'fashion-grid': 'products.html?category=Fashion',
+        'electronics-grid': 'products.html?category=Electronics',
+        'best-sellers-grid': 'products.html?sort=rating',
+        'lifestyle-grid': 'products.html',
+        'new-arrivals-grid': 'products.html?sort=newest',
+        'featured-grid': 'products.html',
+        'recommendations-grid': 'products.html'
+    };
+    Object.entries(sectionLinks).forEach(([gridId, target]) => {
+        const grid = document.getElementById(gridId);
+        const header = grid && grid.closest('.deals-section')?.querySelector('.section-header');
+        if (!header || header.querySelector('.view-all-btn')) return;
+        const link = document.createElement('a');
+        link.className = 'view-all-btn';
+        link.href = window.adjustUrl ? window.adjustUrl(target) : `html/${target}`;
+        link.innerHTML = 'View All <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+        header.appendChild(link);
+    });
 
     // Render recently viewed strip
     const recentlyViewedContainer = document.createElement('div');
@@ -193,7 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
         dealsSection.parentNode.insertBefore(recentlyViewedContainer, dealsSection.nextSibling);
     }
     
-    if (window.renderRecentlyViewed) {
+    if (typeof window.renderRecentlyViewed === 'function') {
         window.renderRecentlyViewed(recentlyViewedContainer);
     }
 });
+

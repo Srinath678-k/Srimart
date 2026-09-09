@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         profileWrap.className = 'mobile-profile-container mobile-only';
         
         const currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
-        const targetPage = currentUser ? 'profile.html' : 'login.html';
+        const targetPage = window.adjustUrl ? window.adjustUrl(currentUser ? 'profile.html' : 'login.html') : (currentUser ? 'profile.html' : 'login.html');
         
         profileWrap.innerHTML = `
             <a href="${targetPage}" class="mobile-profile-btn" aria-label="Profile">
@@ -82,28 +82,33 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const pathname = window.location.pathname.toLowerCase();
         const isHome = pathname.endsWith('index.html') || pathname.endsWith('/') || pathname === '';
-        const isCategories = pathname.includes('category.html');
-        const isCart = pathname.includes('cart.html');
-        const isWishlist = pathname.includes('wishlist.html');
-        const isProfile = pathname.includes('profile.html');
+        const isCategories = pathname.includes('categories.html') || pathname.includes('/categories') || pathname.includes('category.html') || pathname.includes('/category');
+        const isCart = pathname.includes('cart.html') || pathname.includes('/cart');
+        const isWishlist = pathname.includes('wishlist.html') || pathname.includes('/wishlist');
+        const isProfile = pathname.includes('profile.html') || pathname.includes('/profile');
+        
+        const homeUrl = window.adjustUrl ? window.adjustUrl('index.html') : 'index.html';
+        const categoriesUrl = window.adjustUrl ? window.adjustUrl('categories.html') : 'categories.html';
+        const cartUrl = window.adjustUrl ? window.adjustUrl('cart.html') : 'cart.html';
+        const wishlistUrl = window.adjustUrl ? window.adjustUrl('wishlist.html') : 'wishlist.html';
         
         bottomNav.innerHTML = `
-            <a href="index.html" class="mobile-bottom-item ${isHome ? 'active' : ''}" id="btn-bottom-home">
+            <a href="${homeUrl}" class="mobile-bottom-item ${isHome ? 'active' : ''}" id="btn-bottom-home">
                 <i class="fas fa-home"></i>
                 <span>Home</span>
             </a>
-            <a href="category.html" class="mobile-bottom-item ${isCategories ? 'active' : ''}" id="btn-bottom-categories">
+            <a href="${categoriesUrl}" class="mobile-bottom-item ${isCategories ? 'active' : ''}" id="btn-bottom-categories">
                 <i class="fas fa-layer-group"></i>
                 <span>Categories</span>
             </a>
-            <a href="cart.html" class="mobile-bottom-item ${isCart ? 'active' : ''}" id="btn-bottom-cart">
+            <a href="${cartUrl}" class="mobile-bottom-item ${isCart ? 'active' : ''}" id="btn-bottom-cart">
                 <div style="position: relative;">
                     <i class="fas fa-shopping-cart"></i>
                     <span class="cart-badge bottom-cart-badge" id="bottom-cart-badge">0</span>
                 </div>
                 <span>Cart</span>
             </a>
-            <a href="wishlist.html" class="mobile-bottom-item ${isWishlist ? 'active' : ''}" id="btn-bottom-wishlist">
+            <a href="${wishlistUrl}" class="mobile-bottom-item ${isWishlist ? 'active' : ''}" id="btn-bottom-wishlist">
                 <i class="fas fa-heart"></i>
                 <span>Wishlist</span>
             </a>
@@ -153,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
         const welcomeName = currentUser ? currentUser.name : 'Sign In / Register';
-        const welcomeLink = currentUser ? 'profile.html' : 'login.html';
+        const welcomeLink = window.adjustUrl ? window.adjustUrl(currentUser ? 'profile.html' : 'login.html') : (currentUser ? 'profile.html' : 'login.html');
         
         drawerHeader.innerHTML = `
             <div class="drawer-user-info">
@@ -172,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const links = [
             { name: 'Home', icon: 'fas fa-home', href: 'index.html' },
-            { name: 'Categories', icon: 'fas fa-layer-group', href: 'category.html' },
+            { name: 'All Categories', icon: 'fas fa-layer-group', href: 'categories.html' },
             { name: 'Cart', icon: 'fas fa-shopping-cart', href: 'cart.html' },
             { name: 'Wishlist', icon: 'fas fa-heart', href: 'wishlist.html' },
             { name: 'Profile', icon: 'fas fa-user', href: 'profile.html' }
@@ -180,9 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const pathname = window.location.pathname.toLowerCase();
         links.forEach(l => {
-            const isActive = pathname.includes(l.href);
+            const pageName = l.href.replace('.html', '');
+            const isActive = pathname.includes(l.href) || pathname.includes(`/${pageName}`);
             const a = document.createElement('a');
-            a.href = l.href;
+            a.href = window.adjustUrl ? window.adjustUrl(l.href) : l.href;
             a.className = `nav-item ${isActive ? 'active' : ''}`;
             a.innerHTML = `<i class="${l.icon}"></i><span>${l.name}</span>`;
             menuItemsWrap.appendChild(a);
@@ -199,6 +205,26 @@ document.addEventListener('DOMContentLoaded', () => {
         menuItemsWrap.appendChild(themeSwitchItem);
         
         navLinks.appendChild(menuItemsWrap);
+
+        // Ensure only ONE single "Categories" link exists in desktop navbar
+        const isCategories = pathname.includes('categories.html') || pathname.includes('/categories') || pathname.includes('category.html') || pathname.includes('/category');
+        const existingCat = document.getElementById('nav-categories') || 
+                            document.getElementById('mega-menu-trigger') || 
+                            document.getElementById('nav-desktop-categories');
+        if (!existingCat && navLinks) {
+            const deskCat = document.createElement('a');
+            deskCat.id = 'nav-desktop-categories';
+            deskCat.href = window.adjustUrl ? window.adjustUrl('categories.html') : 'categories.html';
+            deskCat.className = `nav-item ${isCategories ? 'active' : ''}`;
+            deskCat.innerHTML = `<i class="fas fa-layer-group"></i><span>Categories</span>`;
+            
+            const navLogin = document.getElementById('nav-login');
+            if (navLogin && navLogin.parentNode === navLinks) {
+                navLinks.insertBefore(deskCat, navLogin);
+            } else {
+                navLinks.insertBefore(deskCat, navLinks.firstChild);
+            }
+        }
     }
 
     // 1. Sticky Header Shrink
@@ -293,21 +319,23 @@ document.addEventListener('DOMContentLoaded', () => {
         let secNavHtml = '';
 
         window.SriMartData.categories.forEach(cat => {
+            const catUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}`) : `category.html?category=${encodeURIComponent(cat.name)}`;
             // Mega menu group
-            let subLinksHtml = cat.subcategories.map(sub => 
-                `<a href="category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}" class="mega-menu-link">${sub}</a>`
-            ).join('');
+            let subLinksHtml = cat.subcategories.map(sub => {
+                const subUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`) : `category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`;
+                return `<a href="${subUrl}" class="mega-menu-link">${sub}</a>`;
+            }).join('');
             
             megaMenuHtml += `
                 <div class="mega-menu-group">
-                    <h4><i class="${cat.icon}"></i> <a href="category.html?category=${encodeURIComponent(cat.name)}" style="color: inherit;">${cat.name}</a></h4>
+                    <h4><i class="${cat.icon}"></i> <a href="${catUrl}" style="color: inherit;">${cat.name}</a></h4>
                     ${subLinksHtml}
                 </div>
             `;
 
             // Secondary nav link
             secNavHtml += `
-                <a href="category.html?category=${encodeURIComponent(cat.name)}" class="secondary-nav-item">
+                <a href="${catUrl}" class="secondary-nav-item">
                     <i class="${cat.icon}" style="margin-right: 5px;"></i>${cat.name}
                 </a>
             `;
@@ -768,20 +796,13 @@ document.addEventListener('DOMContentLoaded', () => {
             announce(`Added ${prod.name} to cart. Cart now has ${cart.reduce((sum, item) => sum + item.quantity, 0)} items.`);
         }
 
-        // Success state animation
-        if (btn && !btn.classList.contains('qty-btn')) {
-            const originalHtml = btn.innerHTML;
-            const originalBg = btn.style.backgroundColor;
-            btn.style.animation = 'none';
-            btn.style.backgroundColor = 'var(--success-color)';
-            if (btn.innerHTML.includes('Add to Cart') || btn.innerHTML.includes('Add')) {
-                 btn.innerHTML = '<i class="fas fa-check"></i> Added';
-            }
-            setTimeout(() => {
-                btn.style.backgroundColor = originalBg;
-                btn.innerHTML = originalHtml;
-            }, 1000);
-        }
+        // Trigger tactile badge pop animation across all responsive viewports
+        const badges = document.querySelectorAll('.cart-badge, .bottom-cart-badge, .mini-cart-badge');
+        badges.forEach(b => {
+            b.classList.remove('badge-pop');
+            void b.offsetWidth;
+            b.classList.add('badge-pop');
+        });
     };
 
     window.toggleWishlist = function(id, btn) {

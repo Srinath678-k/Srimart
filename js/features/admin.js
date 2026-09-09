@@ -25,6 +25,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (userDisplayName) userDisplayName.textContent = currentUser.name;
     if (userAvatarText) userAvatarText.textContent = currentUser.name.charAt(0).toUpperCase();
 
+    // Mobile Sidebar Drawer Toggle
+    const adminSidebar = document.getElementById('admin-sidebar');
+    const adminMobileToggle = document.getElementById('admin-mobile-toggle');
+    const adminSidebarClose = document.getElementById('admin-sidebar-close');
+    const adminSidebarBackdrop = document.getElementById('admin-sidebar-backdrop');
+
+    function openAdminSidebar() {
+        if (adminSidebar) adminSidebar.classList.add('mobile-open');
+        if (adminSidebarBackdrop) adminSidebarBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAdminSidebar() {
+        if (adminSidebar) adminSidebar.classList.remove('mobile-open');
+        if (adminSidebarBackdrop) adminSidebarBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (adminMobileToggle) adminMobileToggle.addEventListener('click', openAdminSidebar);
+    if (adminSidebarClose) adminSidebarClose.addEventListener('click', closeAdminSidebar);
+    if (adminSidebarBackdrop) adminSidebarBackdrop.addEventListener('click', closeAdminSidebar);
+
     // 2. Tab Navigation Logic
     const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
     const panels = document.querySelectorAll('.tab-panel');
@@ -37,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             panels.forEach(p => p.classList.remove('active'));
 
             item.classList.add('active');
+            closeAdminSidebar(); // auto-close drawer on mobile when tab is selected
             const tabName = item.dataset.tab;
             const targetPanel = document.getElementById(`panel-${tabName}`);
             if (targetPanel) targetPanel.classList.add('active');

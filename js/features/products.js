@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!window.SriMartData) return;
 
     const productsContainer = document.getElementById('products-container');
+    if (!productsContainer) return;
     const searchResultText = document.getElementById('search-result-text');
     const sortSelect = document.getElementById('sort-select');
     const gridViewBtn = document.getElementById('grid-view-btn');
@@ -20,11 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const maxPriceInput = document.getElementById('max-price');
     const activeFiltersContainer = document.getElementById('active-filters-container');
     
-    let currentProducts = [...window.SriMartData.products];
+    let currentProducts = window.SriMartData.products.filter(p => p.launchStatus !== 'upcoming');
     let isListView = false;
     let currentPage = 1;
     const itemsPerPage = 8;
     let compareList = getCompareList();
+
+    const isCategoryListing = () => window.location.pathname.includes('category.html') || window.location.pathname.endsWith('/category');
 
     // Filter State
     let activeFilters = {
@@ -65,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateURL() {
         const url = new URL(window.location);
-        const isCategoryPage = window.location.pathname.includes('category.html');
+            const isCategoryPage = isCategoryListing();
         const originalCategory = new URLSearchParams(window.location.search).get('category');
         
         url.search = ''; 
@@ -88,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyFilters(pushToUrl = true) {
-        const isCategoryPage = window.location.pathname.includes('category.html');
+            const isCategoryPage = isCategoryListing();
         const originalCategory = new URLSearchParams(window.location.search).get('category');
         
         if (isCategoryPage && originalCategory) {
@@ -106,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Filter products using matchesFilters (excluding brand filter for populateBrands)
         const filtersWithoutBrand = { ...activeFilters, brands: [] };
-        const baseProducts = window.SriMartData.products.filter(p => matchesFilters(p, filtersWithoutBrand));
+        const baseProducts = window.SriMartData.products.filter(p => p.launchStatus !== 'upcoming' && matchesFilters(p, filtersWithoutBrand));
         
         populateBrands(baseProducts);
         
@@ -148,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.applyFilters = applyFilters;
 
     function updateHeaderAndChips() {
-        const isCategoryPage = window.location.pathname.includes('category.html');
+        const isCategoryPage = isCategoryListing();
         
         // Breadcrumbs & Search Title
         let breadcrumbHtml = `<a href="index.html" style="color: inherit;">Home</a> &gt; <a href="products.html" style="color: inherit;">Products</a>`;
@@ -209,11 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let currentCatName = activeFilters.categories.length === 1 ? activeFilters.categories[0] : null;
             let currentSubName = activeFilters.subcategories.length === 1 ? activeFilters.subcategories[0] : null;
             
-            let relatedLinksHtml = `
-                <button class="category-chip mobile-filter-chip" onclick="document.getElementById('mobile-filter-btn')?.click()">
-                    <i class="fas fa-filter"></i> Filters
-                </button>
-            `;
+            let relatedLinksHtml = '';
             if (currentCatName) {
                 const catObj = window.SriMartData.categories.find(c => c.name === currentCatName);
                 if (catObj && catObj.subcategories) {
@@ -601,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (categoryFilterContainer && window.SriMartData.categories) {
             categoryFilterContainer.innerHTML = '';
             
-            const isCategoryPage = window.location.pathname.includes('category.html');
+            const isCategoryPage = isCategoryListing();
             const originalCategory = new URLSearchParams(window.location.search).get('category');
             
             let categoriesToRender = window.SriMartData.categories;

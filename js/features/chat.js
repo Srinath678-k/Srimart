@@ -158,19 +158,26 @@ const CSS_CONTENT = `
 }
 @media (max-width: 768px) {
     .chat-widget-container {
-        bottom: 80px;
-        right: 20px;
+        bottom: 74px;
+        right: 14px;
+    }
+    .chat-widget-toggle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .chat-widget-panel {
         position: fixed;
-        bottom: 150px;
-        right: 20px;
+        bottom: 135px;
+        right: 14px;
         left: auto;
-        width: calc(100vw - 40px);
-        max-width: 350px;
-        height: calc(100vh - 165px);
-        height: calc(100dvh - 165px);
-        max-height: 420px;
+        width: calc(100vw - 28px);
+        max-width: 340px;
+        height: calc(100vh - 160px);
+        height: calc(100dvh - 160px);
+        max-height: 400px;
+        border-radius: 16px;
     }
 }
 `;

@@ -10,12 +10,78 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/home.css"> <!-- For product grid/cards -->
+    <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/auth.css"> <!-- For toast -->
     <style>
-        .wishlist-container { padding: var(--spacing-xl) 0; }
-        .wishlist-header { border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 30px; }
-        .remove-wishlist-btn { width: 100%; padding: 8px; background: transparent; border: 1px solid var(--error-color); color: var(--error-color); border-radius: 4px; margin-top: 10px; cursor: pointer; font-weight: 500; transition: all 0.2s;}
-        .remove-wishlist-btn:hover { background: var(--error-color); color: white; }
+        .wishlist-container { 
+            padding: var(--spacing-xl) 0 40px 0; 
+            width: 100%;
+            max-width: var(--container-max-width, 1200px);
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+        .wishlist-header { 
+            border-bottom: 1px solid var(--border-color); 
+            padding-bottom: 15px; 
+            margin-bottom: 24px; 
+            width: 100%;
+        }
+        .wishlist-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        #wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .remove-wishlist-btn { 
+            width: 100%; 
+            padding: 8px; 
+            background: transparent; 
+            border: 1px solid var(--border-color); 
+            color: var(--error-color); 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all var(--transition-fast);
+            box-sizing: border-box;
+        }
+        .remove-wishlist-btn:hover { 
+            background: var(--error-color); 
+            color: white; 
+            border-color: var(--error-color);
+        }
+        @media (max-width: 768px) {
+            .wishlist-container {
+                padding: 16px 0 30px 0;
+            }
+            #wishlist-grid {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                scrollbar-width: none !important;
+                -webkit-overflow-scrolling: touch !important;
+                gap: 12px !important;
+                grid-template-columns: none !important;
+                width: 100% !important;
+            }
+
+            #wishlist-grid::-webkit-scrollbar {
+                display: none;
+            }
+
+            #wishlist-grid > .product-card {
+                flex: 0 0 210px !important;
+                min-width: 210px !important;
+                max-width: 210px !important;
+                scroll-snap-align: start;
+            }
+        }
     </style>
 
     <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
@@ -71,27 +137,13 @@
         </div>
 
         <!-- Wishlist Grid -->
-        <div class="product-grid" id="wishlist-grid" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="product-grid" id="wishlist-grid">
             <!-- Items injected via JS -->
         </div>
     </main>
 
-    <!-- JS Files -->
-    <script src="../js/data.js"></script>
-    <script src="../js/core/storage.js"></script>
-    <script src="../js/core/state.js"></script>
-    <script src="../js/core/i18n.js"></script>
-    <script src="../js/core/recommendations.js"></script>
-    <script src="../js/core/calculations.js"></script>
-    <script src="../js/core/filters.js"></script>
-    <script src="../js/components/productCard.js"></script>
-    <script src="../js/features/chat.js"></script>
-    <script src="../js/features/theme.js"></script>
-    <script src="../js/features/navbar.js"></script>
-    <script src="../js/features/formValidation.js"></script>
-    <script src="../js/features/auth.js"></script>
-    <script src="../js/wishlist.js"></script>
-            <footer class="footer">
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container footer-container">
             <div class="footer-col">
                 <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
@@ -112,6 +164,7 @@
                 <h3>Quick Links</h3>
                 <ul>
                     <li><a href="../index.html">Home</a></li>
+                    <li><a href="categories.html">All Categories</a></li>
                     <li><a href="products.html">Products</a></li>
                     <li><a href="store-locator.html">Store Locator</a></li>
                     <li><a href="profile.html#orders">Track Order</a></li>
@@ -149,5 +202,21 @@
             <p>&copy; 2026 SriMart. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <script src="../js/wishlist.js"></script>
 </body>
 </html>

@@ -10,9 +10,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="../css/style.css?v=4">
     <link rel="stylesheet" href="../css/navbar.css?v=5">
-    <link rel="stylesheet" href="../css/products.css?v=2">
+    <link rel="stylesheet" href="../css/products.css?v=5">
     <link rel="stylesheet" href="../css/category.css?v=2">
     <link rel="stylesheet" href="../css/responsive.css?v=2">
     <link rel="stylesheet" href="../css/auth.css?v=2"> <!-- For toast -->
@@ -127,16 +127,35 @@
         </div>
     </section>
 
-    <!-- Mobile Categories Slider Sections -->
-    <div id="mobile-sections-container" class="mobile-only-sections" style="display: none;">
-        <!-- Injected via JS on mobile -->
-    </div>
 
-    <!-- Main Content (Filters and Grid) -->
+    <!-- Main Content (Results Header, Filters, and Products) -->
     <main class="container products-page-container">
+        <!-- Category / Results Header -->
+        <div class="products-top-bar">
+            <div class="search-result-text" id="search-result-text">All Products</div>
+            <button class="mobile-filter-btn" id="mobile-filter-btn" aria-label="Filters">
+                <i class="fas fa-filter"></i> <span class="filter-btn-text">Filters</span>
+            </button>
+            <div class="sort-view-controls">
+                <select class="sort-select" id="sort-select">
+                    <option value="relevance">Sort by Relevance</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="newest">Newest Arrivals</option>
+                </select>
+                <div class="view-toggle">
+                    <button class="view-btn active" id="grid-view-btn" aria-label="Grid view"><i class="fas fa-th"></i></button>
+                    <button class="view-btn" id="list-view-btn" aria-label="List view"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-layout">
         
         <!-- Sidebar Filters -->
         <aside class="filters-sidebar" id="filters-sidebar">
+        
             <button class="close-filters-btn" id="close-filters-btn" aria-label="Close filters"><i class="fas fa-times"></i></button>
             <h3 style="margin-bottom: 20px; font-size: 1.25rem;">Filters</h3>
             
@@ -144,9 +163,9 @@
                 <div class="filter-title">Price Range</div>
                 <div class="price-range-slider">
                     <div class="price-inputs">
-                        <input type="number" id="min-price" placeholder="Min (â‚¹)" min="0">
+                        <input type="number" id="min-price" placeholder="Min (₹)" min="0">
                         <span>-</span>
-                        <input type="number" id="max-price" placeholder="Max (â‚¹)" min="0">
+                        <input type="number" id="max-price" placeholder="Max (₹)" min="0">
                     </div>
                 </div>
             </div>
@@ -169,13 +188,13 @@
                 <div class="filter-title">Customer Ratings</div>
                 <div class="filter-options">
                     <label class="checkbox-label">
-                        <input type="radio" name="rating" value="5"> 5â˜…
+                        <input type="radio" name="rating" value="5"> 5★
                     </label>
                     <label class="checkbox-label">
-                        <input type="radio" name="rating" value="4"> 4â˜… & above
+                        <input type="radio" name="rating" value="4"> 4★ & above
                     </label>
                     <label class="checkbox-label">
-                        <input type="radio" name="rating" value="3"> 3â˜… & above
+                        <input type="radio" name="rating" value="3"> 3★ & above
                     </label>
                     <label class="checkbox-label">
                         <input type="radio" name="rating" value="0" checked> All Ratings
@@ -208,37 +227,6 @@
 
         <!-- Product Listing Area -->
         <div class="products-main">
-            <!-- Top Bar -->
-            <div class="products-top-bar">
-                <div class="search-result-text" id="search-result-text">All Products</div>
-                <button class="mobile-filter-btn" id="mobile-filter-btn" aria-label="Filters">
-                    <i class="fas fa-filter"></i> <span class="filter-btn-text">Filters</span>
-                </button>
-                <div class="sort-view-controls">
-                    <select class="sort-select" id="sort-select">
-                        <option value="relevance">Sort by Relevance</option>
-                        <option value="price-low">Price: Low to High</option>
-                        <option value="price-high">Price: High to Low</option>
-                        <option value="rating">Top Rated</option>
-                        <option value="newest">Newest Arrivals</option>
-                    </select>
-                    <div class="view-toggle">
-                        <button class="view-btn active" id="grid-view-btn"><i class="fas fa-th"></i></button>
-                        <button class="view-btn" id="list-view-btn"><i class="fas fa-list"></i></button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Related Categories Strip -->
-            <div class="related-categories" id="related-categories" style="display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;">
-                <!-- Injected via JS based on current category -->
-            </div>
-
-            <!-- Active Filter Chips -->
-            <div class="active-filters-container" id="active-filters-container" style="display: none; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
-                <!-- Injected via JS -->
-            </div>
-
             <!-- In-Category Cart Indicator -->
             <div id="category-cart-indicator" class="category-cart-indicator hidden">
                 <i class="fas fa-shopping-basket"></i>
@@ -260,6 +248,15 @@
                     <button class="btn-secondary" id="clear-filters-btn-empty">Clear All Filters</button>
                 </div>
             </section>
+        </div>
+        </div>
+
+        <!-- Related Categories and Active Filters belong below the product layout -->
+        <div class="related-categories" id="related-categories" style="display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;">
+            <!-- Injected via JS based on current category -->
+        </div>
+        <div class="active-filters-container" id="active-filters-container" style="display: none; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
+            <!-- Injected via JS -->
         </div>
     </main>
 
@@ -299,28 +296,12 @@
                 <span class="mini-cart-badge" id="mini-cart-count">0</span>
             </div>
             <div class="mini-cart-summary">
-                <span class="mini-cart-total" id="mini-cart-total">â‚¹0</span>
+                <span class="mini-cart-total" id="mini-cart-total">₹0</span>
                 <span class="mini-cart-view-text">View Cart <i class="fas fa-arrow-right"></i></span>
             </div>
         </div>
     </div>
 
-    <script src="../js/data.js"></script>
-    <script src="../js/core/storage.js"></script>
-    <script src="../js/core/state.js"></script>
-    <script src="../js/core/i18n.js"></script>
-    <script src="../js/core/recommendations.js"></script>
-    <script src="../js/core/calculations.js"></script>
-    <script src="../js/core/filters.js"></script>
-    <script src="../js/components/productCard.js"></script>
-    <script src="../js/features/chat.js"></script>
-    <script src="../js/features/theme.js"></script>
-    <script src="../js/features/navbar.js?v=2"></script>
-    <script src="../js/quickview.js"></script>
-    <script src="../js/features/formValidation.js"></script>
-    <script src="../js/features/auth.js"></script>
-    <script src="../js/features/products.js"></script>
-    <script src="../js/features/category.js"></script>
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-col">
@@ -342,6 +323,7 @@
                 <h3>Quick Links</h3>
                 <ul>
                     <li><a href="../index.html">Home</a></li>
+                    <li><a href="categories.html">All Categories</a></li>
                     <li><a href="products.html">Products</a></li>
                     <li><a href="store-locator.html">Store Locator</a></li>
                     <li><a href="profile.html#orders">Track Order</a></li>
@@ -379,5 +361,24 @@
             <p>&copy; 2026 SriMart. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js?v=2"></script>
+    <script src="../js/quickview.js"></script>
+    <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
+    <script src="../js/features/products.js"></script>
+    <script src="../js/features/category.js"></script>
+    <script src="../js/animations.js"></script>
 </body>
 </html>

@@ -1,35 +1,61 @@
+// SriMart Slider & Carousel System
+
 document.addEventListener('DOMContentLoaded', () => {
+    initHeroSlider();
+    initProductSliders();
+});
+
+// 1. Hero Banner Slider
+function initHeroSlider() {
     const slidesContainer = document.getElementById('slides-container');
     const dotsContainer = document.getElementById('slider-dots');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
     
-    if (!slidesContainer) return; // Not on home page
+    if (!slidesContainer) return;
 
     const slides = slidesContainer.querySelectorAll('.slide');
     const totalSlides = slides.length;
+    if (totalSlides === 0) return;
+
     let currentSlide = 0;
-    let slideInterval;
+    let slideInterval = null;
 
-    // Create dots
-    slides.forEach((_, index) => {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (index === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToSlide(index));
-        dotsContainer.appendChild(dot);
-    });
+    // Build Dots
+    if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('dot');
+            dot.setAttribute('aria-label', `Slide ${index + 1}`);
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToSlide(index);
+                resetInterval();
+            });
+            dotsContainer.appendChild(dot);
+        });
+    }
 
-    const dots = document.querySelectorAll('.dot');
+    const dots = dotsContainer ? dotsContainer.querySelectorAll('.dot') : [];
 
-    // Controls
-    document.getElementById('prev-slide').addEventListener('click', () => {
-        goToSlide(currentSlide - 1);
-        resetInterval();
-    });
+    // Arrow controls
+    if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            goToSlide(currentSlide - 1);
+            resetInterval();
+        });
+    }
 
-    document.getElementById('next-slide').addEventListener('click', () => {
-        goToSlide(currentSlide + 1);
-        resetInterval();
-    });
+    if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            goToSlide(currentSlide + 1);
+            resetInterval();
+        });
+    }
 
     function goToSlide(index) {
         if (index < 0) {
@@ -42,14 +68,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
         
-        dots.forEach(dot => dot.classList.remove('active'));
-        dots[currentSlide].classList.add('active');
+        dots.forEach((dot, idx) => {
+            if (idx === currentSlide) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
     }
 
     function startInterval() {
+        if (slideInterval) clearInterval(slideInterval);
         slideInterval = setInterval(() => {
             goToSlide(currentSlide + 1);
-        }, 5000); // 5 seconds
+        }, 5000);
     }
 
     function resetInterval() {
@@ -57,31 +89,108 @@ document.addEventListener('DOMContentLoaded', () => {
         startInterval();
     }
 
-    // Swipe Support
+    // Touch Swipe with horizontal vs vertical threshold
     let touchStartX = 0;
+    let touchStartY = 0;
     let touchEndX = 0;
+    let touchEndY = 0;
 
     slidesContainer.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    }, {passive: true});
+        if (e.touches.length > 0) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }
+    }, { passive: true });
 
     slidesContainer.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    }, {passive: true});
-
-    function handleSwipe() {
-        if (touchEndX < touchStartX - 50) {
-            // Swiped left
-            goToSlide(currentSlide + 1);
-            resetInterval();
+        if (e.changedTouches.length > 0) {
+            touchEndX = e.changedTouches[0].clientX;
+            touchEndY = e.changedTouches[0].clientY;
+            handleHeroSwipe();
         }
-        if (touchEndX > touchStartX + 50) {
-            // Swiped right
-            goToSlide(currentSlide - 1);
+    }, { passive: true });
+
+    function handleHeroSwipe() {
+        const diffX = touchEndX - touchStartX;
+        const diffY = touchEndY - touchStartY;
+        // Ensure horizontal intent
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+            if (diffX < 0) {
+                // Swipe Left -> Next
+                goToSlide(currentSlide + 1);
+            } else {
+                // Swipe Right -> Prev
+                goToSlide(currentSlide - 1);
+            }
             resetInterval();
         }
     }
 
+    // Pause on mouse hover
+    const heroSlider = slidesContainer.closest('.hero-slider');
+    if (heroSlider) {
+        heroSlider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        heroSlider.addEventListener('mouseleave', () => startInterval());
+    }
+
     startInterval();
-});
+    goToSlide(0);
+}
+
+// 2. Universal Product Carousel Sliders (Slide Way)
+function initProductSliders() {
+    const wrappers = document.querySelectorAll('.product-slider-wrapper');
+    
+    wrappers.forEach(wrapper => {
+        const track = wrapper.querySelector('.product-slider-track') || wrapper.querySelector('.product-grid');
+        if (!track) return;
+
+        const prevBtn = wrapper.querySelector('.slider-nav-btn.prev');
+        const nextBtn = wrapper.querySelector('.slider-nav-btn.next');
+
+        function updateNavState() {
+            if (!prevBtn && !nextBtn) return;
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            if (prevBtn) {
+                prevBtn.disabled = track.scrollLeft <= 5;
+                prevBtn.style.opacity = track.scrollLeft <= 5 ? '0.35' : '1';
+                prevBtn.style.pointerEvents = track.scrollLeft <= 5 ? 'none' : 'auto';
+            }
+            if (nextBtn) {
+                nextBtn.disabled = track.scrollLeft >= maxScroll - 5;
+                nextBtn.style.opacity = track.scrollLeft >= maxScroll - 5 ? '0.35' : '1';
+                nextBtn.style.pointerEvents = track.scrollLeft >= maxScroll - 5 ? 'none' : 'auto';
+            }
+        }
+
+        if (prevBtn) {
+            prevBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const scrollAmount = Math.max(260, track.clientWidth * 0.75);
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                setTimeout(updateNavState, 350);
+            };
+        }
+
+        if (nextBtn) {
+            nextBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const scrollAmount = Math.max(260, track.clientWidth * 0.75);
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                setTimeout(updateNavState, 350);
+            };
+        }
+
+        // Scroll listener for dynamic button states
+        track.addEventListener('scroll', updateNavState, { passive: true });
+        // Initial state
+        setTimeout(updateNavState, 100);
+    });
+}
+
+// Expose globally
+window.initHeroSlider = initHeroSlider;
+window.initProductSliders = initProductSliders;
+

@@ -17,7 +17,8 @@ function toggleCurrency() {
 
 function formatPrice(amountInINR) {
     // Default to INR
-    return `₹${amountInINR.toLocaleString('en-IN')}`;
+    const amount = Number.isFinite(Number(amountInINR)) ? Number(amountInINR) : 0;
+    return `₹${amount.toLocaleString('en-IN')}`;
 }
 
 // Expose to window for backwards compatibility and easy access in static templates

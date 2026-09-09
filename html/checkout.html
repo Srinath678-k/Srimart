@@ -12,6 +12,7 @@
     <!-- CSS Files -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/checkout.css">
     <link rel="stylesheet" href="../css/payment.css">
     <link rel="stylesheet" href="../css/map.css">
@@ -112,7 +113,7 @@
                                         <input type="radio" name="shipping_speed" value="express" style="accent-color: var(--primary-color);">
                                     </div>
                                     <span style="font-size: 0.75rem; color: var(--text-secondary);">1-2 Business Days</span>
-                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">â‚¹99</span>
+                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">₹99</span>
                                 </label>
                                 <label style="border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 5px; cursor: pointer;" class="shipping-card" id="shipping-same-label">
                                     <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem;">
@@ -120,7 +121,7 @@
                                         <input type="radio" name="shipping_speed" value="sameday" style="accent-color: var(--primary-color);">
                                     </div>
                                     <span style="font-size: 0.75rem; color: var(--text-secondary);">Delivery Today</span>
-                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">â‚¹199</span>
+                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">₹199</span>
                                 </label>
                             </div>
                         </div>
@@ -210,7 +211,7 @@
                             <label class="payment-option">
                                 <div><input type="radio" name="payment_method" value="wallet"> Wallet</div>
                                 <div class="payment-details" id="details-wallet">
-                                    <div>Available Balance: <strong id="wallet-balance-display">â‚¹0</strong></div>
+                                    <div>Available Balance: <strong id="wallet-balance-display">₹0</strong></div>
                                     <div id="wallet-error" style="color:var(--danger-color); font-size:0.85rem; margin-top:5px;" class="hidden">Insufficient balance.</div>
                                 </div>
                             </label>
@@ -247,11 +248,11 @@
                     </div>
                     <div id="review-order-breakdown" style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
                         <h4 style="margin-bottom: 10px;">Order Summary</h4>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Subtotal:</span> <span id="review-subtotal">â‚¹0</span></div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Discount:</span> <span id="review-discount" style="color: var(--success-color);">-â‚¹0</span></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Subtotal:</span> <span id="review-subtotal">₹0</span></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Discount:</span> <span id="review-discount" style="color: var(--success-color);">-₹0</span></div>
                         <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Delivery Fee:</span> <span id="review-delivery">Free</span></div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Tax (18% GST):</span> <span id="review-tax">â‚¹0</span></div>
-                        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px; font-weight: bold; font-size: 1.1rem;"><span>Grand Total:</span> <span id="review-grand-total">â‚¹0</span></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Tax (18% GST):</span> <span id="review-tax">₹0</span></div>
+                        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px; font-weight: bold; font-size: 1.1rem;"><span>Grand Total:</span> <span id="review-grand-total">₹0</span></div>
                     </div>
                     <div style="margin-top: 20px; text-align: right;">
                         <button id="place-order-btn" class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem;">Place Order</button>
@@ -267,12 +268,12 @@
             
             <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
                 <span id="checkout-items-count">Price (0 items)</span>
-                <span id="checkout-original">â‚¹0</span>
+                <span id="checkout-original">₹0</span>
             </div>
             
             <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
                 <span>Discount</span>
-                <span id="checkout-discount" style="color: var(--success-color);">- â‚¹0</span>
+                <span id="checkout-discount" style="color: var(--success-color);">- ₹0</span>
             </div>
             
             <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
@@ -282,7 +283,7 @@
 
             <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-color); padding-top: 15px; margin-top: 15px; font-size: 1.25rem; font-weight: 700;">
                 <span>Total Payable</span>
-                <span id="checkout-total">â‚¹0</span>
+                <span id="checkout-total">₹0</span>
             </div>
             
             <div style="margin-top: 20px; font-size: 0.85rem; color: var(--text-secondary);">

@@ -12,6 +12,7 @@
     <!-- Modular CSS -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/auth.css"> <!-- For Toast styles -->
+    <link rel="stylesheet" href="../css/responsive.css">
     
     <style>
         :root {
@@ -550,8 +551,27 @@
     <!-- Admin Panel Layout -->
     <div id="admin-panel-wrapper" style="display: none; width: 100%;">
         
+        <!-- Mobile Top Bar -->
+        <div class="admin-mobile-header">
+            <button id="admin-mobile-toggle" class="admin-mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="admin-mobile-logo">
+                <i class="fas fa-shopping-bag"></i> <span>SriMart Admin</span>
+            </div>
+            <a href="../index.html" class="admin-mobile-exit-btn" title="Exit to SriMart Store">
+                <i class="fas fa-store"></i>
+            </a>
+        </div>
+        
+        <!-- Mobile Backdrop Overlay -->
+        <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
         <!-- Sidebar Navigation -->
-        <aside class="admin-sidebar">
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <button class="admin-sidebar-close" id="admin-sidebar-close" aria-label="Close Menu">
+                <i class="fas fa-times"></i>
+            </button>
             <div class="sidebar-brand">
                 <i class="fas fa-shopping-bag"></i>
                 <span>SriMart Control Panel</span>
@@ -607,7 +627,7 @@
                     <div class="stat-card">
                         <div class="stat-info">
                             <h3>Total Sales</h3>
-                            <div id="stat-sales">â‚¹0</div>
+                            <div id="stat-sales">₹0</div>
                         </div>
                         <div class="stat-icon sales"><i class="fas fa-wallet"></i></div>
                     </div>
@@ -740,7 +760,7 @@
                                 <label for="coupon-type">Discount Type</label>
                                 <select id="coupon-type" required>
                                     <option value="percent">Percent Discount (%)</option>
-                                    <option value="flat">Flat Discount (â‚¹)</option>
+                                    <option value="flat">Flat Discount (₹)</option>
                                     <option value="freeship">Free Shipping Override</option>
                                 </select>
                             </div>
@@ -749,7 +769,7 @@
                                 <input type="number" id="coupon-value" min="0" placeholder="e.g. 20" required>
                             </div>
                             <div class="form-group">
-                                <label for="coupon-min-cart">Minimum Purchase Value (â‚¹)</label>
+                                <label for="coupon-min-cart">Minimum Purchase Value (₹)</label>
                                 <input type="number" id="coupon-min-cart" min="0" value="0" placeholder="e.g. 499">
                             </div>
                             <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;"><i class="fas fa-plus"></i> Generate Coupon</button>
@@ -804,11 +824,11 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="prod-price">Original Price (â‚¹)</label>
+                        <label for="prod-price">Original Price (₹)</label>
                         <input type="number" id="prod-price" required min="1">
                     </div>
                     <div class="form-group">
-                        <label for="prod-discount">Discounted Price (â‚¹)</label>
+                        <label for="prod-discount">Discounted Price (₹)</label>
                         <input type="number" id="prod-discount" min="1">
                     </div>
                 </div>

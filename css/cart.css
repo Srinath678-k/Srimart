@@ -220,6 +220,7 @@
 @media (max-width: 992px) {
     .cart-container {
         flex-direction: column;
+        gap: 20px;
     }
     .cart-summary-section {
         position: static;
@@ -228,14 +229,88 @@
 }
 
 @media (max-width: 576px) {
+    .cart-container {
+        padding: 12px 0 30px 0;
+        gap: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .cart-items-section,
+    .cart-summary-section {
+        padding: 14px;
+        border-radius: 8px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .cart-header {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+    .cart-header h2 {
+        font-size: 1.15rem;
+    }
     .cart-item {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 12px 0;
+        text-align: left;
+    }
+    .cart-item-img {
+        width: 80px;
+        height: 80px;
+        padding: 4px;
+    }
+    .cart-item-title {
+        font-size: 0.92rem;
+        line-height: 1.3;
+        margin-bottom: 4px;
+    }
+    .cart-item-price-wrap {
+        margin-bottom: 8px;
     }
     .cart-item-actions {
-        justify-content: center;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
         width: 100%;
-        margin-top: 15px;
+    }
+    .quantity-stepper {
+        height: 30px;
+    }
+    .qty-btn {
+        width: 28px;
+        height: 28px;
+    }
+    .qty-input {
+        width: 34px;
+        height: 28px;
+        font-size: 0.85rem;
+    }
+    .remove-btn {
+        font-size: 0.85rem;
+    }
+    .coupon-section {
+        display: flex;
+        gap: 8px;
+    }
+    .coupon-input {
+        min-width: 0;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+    .coupon-btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+    .checkout-btn {
+        padding: 12px;
+        font-size: 1rem;
     }
 }
+

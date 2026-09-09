@@ -30,6 +30,10 @@
         // For other .html pages
         if (pagePart.endsWith('.html')) {
             const basename = pagePart.substring(pagePart.lastIndexOf('/') + 1);
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                const cleanBasename = basename.substring(0, basename.length - 5);
+                return isRoot ? `html/${cleanBasename}${queryAndHash}` : `${cleanBasename}${queryAndHash}`;
+            }
             if (isRoot) {
                 return 'html/' + basename + queryAndHash;
             } else {
@@ -148,6 +152,8 @@ const categories = [
             "Laptops",
             "Audio",
             "Wearables",
+            "Cameras",
+            "Gaming",
             "Accessories"
         ]
     },
@@ -157,7 +163,10 @@ const categories = [
         "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100&h=100&fit=crop",
         "subcategories": [
             "Smartphones",
-            "Feature Phones",
+            "iPhones",
+            "Samsung Galaxy",
+            "Nothing Phones",
+            "Flagship Phones",
             "Cases & Covers"
         ]
     },
@@ -168,6 +177,10 @@ const categories = [
         "subcategories": [
             "Men's Clothing",
             "Women's Clothing",
+            "Girls Dresses",
+            "Boys Dresses",
+            "Shirts & Pants",
+            "Kids Fashion",
             "Bags & Wallets",
             "Watches"
         ]
@@ -177,6 +190,8 @@ const categories = [
         "icon": "fas fa-shoe-prints",
         "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop",
         "subcategories": [
+            "Cricket Shoes",
+            "Football Shoes",
             "Sports Shoes",
             "Casual Shoes",
             "Formal Shoes"
@@ -208,6 +223,9 @@ const categories = [
         "image": "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=100&h=100&fit=crop",
         "subcategories": [
             "Action Figures",
+            "Building Sets",
+            "Dolls & Playsets",
+            "Blasters & Vehicles",
             "Board Games",
             "Educational"
         ]
@@ -218,6 +236,10 @@ const categories = [
         "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=100&h=100&fit=crop",
         "subcategories": [
             "Skincare",
+            "Sunscreens",
+            "Moisturizers",
+            "Face Wash & Cleansers",
+            "Serums & Treatments",
             "Makeup",
             "Fragrance"
         ]
@@ -227,6 +249,9 @@ const categories = [
         "icon": "fas fa-book",
         "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=100&h=100&fit=crop",
         "subcategories": [
+            "Self-Help & Productivity",
+            "Finance & Investing",
+            "History & Science",
             "Fiction",
             "Non-Fiction",
             "Academic"
@@ -266,6 +291,54 @@ const categories = [
 
 const products = [
     {
+        "id": "p_iphone18pro",
+        "name": "Apple iPhone 18 Pro",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "launchStatus": "upcoming",
+        "launchDate": "2026-09-18",
+        "rating": 5.0,
+        "reviewCount": 0,
+        "images": [
+            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80",
+            "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80"
+        ],
+        "description": "Next-generation Apple flagship powered by the 2nm A20 Pro Bionic chip, revolutionary under-display Face ID, enhanced titanium unibody, and pro tetraprism optical zoom.",
+        "specs": [
+            "Processor: Apple A20 Pro Bionic (Next-Gen 2nm Architecture)",
+            "Display: 6.3-inch Super Retina XDR ProMotion 120Hz with Under-Display Face ID",
+            "Camera: 48MP Quad-Pixel Main + 48MP Ultra-Wide + 48MP 5x Periscope Telephoto",
+            "Battery: Next-Gen Stacked Graphene Battery with 45W Fast Charging",
+            "Connectivity: Wi-Fi 7, 5G Advanced, USB-C Thunderbolt 4"
+        ],
+        "stock": 0
+    },
+    {
+        "id": "p_iphone18promax",
+        "name": "Apple iPhone 18 Pro Max",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "launchStatus": "upcoming",
+        "launchDate": "2026-09-18",
+        "rating": 5.0,
+        "reviewCount": 0,
+        "images": [
+            "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&q=80",
+            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80"
+        ],
+        "description": "The pinnacle of mobile innovation. Featuring a massive 6.9-inch borderless Micro-OLED display, 10x Optical Tetraprism Zoom, Apple Intelligence 2.0, and 2TB ultra-fast NVMe storage.",
+        "specs": [
+            "Processor: Apple A20 Pro Max Bionic with 32-core Neural Engine",
+            "Display: 6.9-inch Borderless Super Retina XDR Always-On Micro-OLED",
+            "Camera: Pro Triple 48MP Fusion System with 10x Optical Tetraprism Zoom & Spatial Video 8K",
+            "Battery: Ultra-High Density Silicon-Carbon Battery offering up to 36 hours playback",
+            "Build: Grade 5 Titanium Frame with Ceramic Shield Ultra"
+        ],
+        "stock": 0
+    },
+    {
         "id": "p_shoe1",
         "name": "Classic Oxford Formal Shoes",
         "category": "Footwear",
@@ -286,7 +359,8 @@ const products = [
             "Sole: TPR Outsole",
             "Insole: Cushioned Footbed"
         ],
-        "stock": 80
+        "stock": 80,
+        "badge": "topDeal"
     },
     {
         "id": "p_shoe2",
@@ -1193,7 +1267,8 @@ const products = [
             "Safety: PFOA Free Non-toxic",
             "Coating: 3-Layer Non-Stick"
         ],
-        "stock": 40
+        "stock": 40,
+        "badge": "topDeal"
     },
     {
         "id": "p_home3",
@@ -1480,6 +1555,1369 @@ const products = [
             "Style: Elastic Hem Fit"
         ],
         "stock": 45
+    },
+    {
+        "id": "p_iphone13",
+        "name": "Apple iPhone 13 (128GB) - Midnight",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "price": 59900,
+        "discountPrice": 47999,
+        "rating": 4.8,
+        "reviewCount": 14200,
+        "images": [
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80",
+            "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&q=80"
+        ],
+        "description": "Apple iPhone 13 with Super Retina XDR display, A15 Bionic chip, cinematic mode in 1080p at 30 fps, and all-day battery life.",
+        "specs": [
+            "Display: 6.1-inch Super Retina XDR OLED",
+            "Chipset: A15 Bionic with 4-core GPU",
+            "Camera: Dual 12MP (Wide + Ultra Wide)",
+            "Storage: 128GB NVMe",
+            "Battery: Up to 19 hours video playback"
+        ],
+        "stock": 45
+    },
+    {
+        "id": "p_iphone15",
+        "name": "Apple iPhone 15 (128GB) - Pink",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "price": 79900,
+        "discountPrice": 69999,
+        "rating": 4.8,
+        "reviewCount": 8950,
+        "images": [
+            "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+        ],
+        "description": "iPhone 15 brings you Dynamic Island, a 48MP Main camera with 2x Telephoto, color-infused glass design, and USB-C connectivity.",
+        "specs": [
+            "Display: 6.1-inch Super Retina XDR with Dynamic Island",
+            "Chipset: A16 Bionic with 5-core GPU",
+            "Camera: 48MP Main + 12MP Ultra Wide with 2x Telephoto",
+            "Connector: USB-C Universal Port",
+            "Durability: Ceramic Shield front, Aerospace aluminum"
+        ],
+        "stock": 60
+    },
+    {
+        "id": "p_iphone15pro",
+        "name": "Apple iPhone 15 Pro (256GB) - Natural Titanium",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "price": 134900,
+        "discountPrice": 124999,
+        "rating": 4.9,
+        "reviewCount": 6320,
+        "images": [
+            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+        ],
+        "description": "Forged in Grade 5 titanium with groundbreaking A17 Pro chip, customizable Action button, and pro camera system with 3x optical zoom.",
+        "specs": [
+            "Build: Aerospace-grade Natural Titanium",
+            "Chipset: A17 Pro (3nm architecture, Hardware Ray Tracing)",
+            "Display: 6.1-inch 120Hz ProMotion Super Retina XDR",
+            "Camera: 48MP Pro System with 3x Telephoto",
+            "Customization: Action Button"
+        ],
+        "stock": 35
+    },
+    {
+        "id": "p_iphone16",
+        "name": "Apple iPhone 16 (128GB) - Ultramarine Blue",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "price": 79900,
+        "discountPrice": 75900,
+        "rating": 4.9,
+        "reviewCount": 3840,
+        "images": [
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=500&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+        ],
+        "description": "All-new iPhone 16 featuring Camera Control button, Apple Intelligence ready A18 chip, 48MP Fusion camera with spatial photo and video capture.",
+        "specs": [
+            "Chipset: Apple A18 Chip with 16-core Neural Engine",
+            "Camera Control: Dedicated tactile sensor button",
+            "Camera: 48MP 2-in-1 Fusion Camera + Macro Photography",
+            "Display: 6.1-inch Super Retina XDR 2000 nits peak brightness",
+            "Intelligence: Built for Apple Intelligence AI"
+        ],
+        "stock": 50
+    },
+    {
+        "id": "p_iphone16pro",
+        "name": "Apple iPhone 16 Pro (256GB) - Desert Titanium",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "price": 119900,
+        "discountPrice": 114900,
+        "rating": 4.9,
+        "reviewCount": 2910,
+        "images": [
+            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=80",
+            "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=500&q=80"
+        ],
+        "description": "iPhone 16 Pro with stunning Desert Titanium finish, 6.3-inch larger display, 5x Telephoto camera, 4K 120 fps Dolby Vision recording, and A18 Pro chip.",
+        "specs": [
+            "Display: 6.3-inch ProMotion 120Hz with ultra-thin borders",
+            "Chipset: A18 Pro Chip with 6-core GPU",
+            "Camera: 48MP Fusion + 48MP Ultra Wide + 5x Telephoto",
+            "Video: 4K 120 fps ProRes Dolby Vision",
+            "Microphones: Studio-quality 4-mic array with Audio Mix"
+        ],
+        "stock": 30
+    },
+    {
+        "id": "p_iphone16promax",
+        "name": "Apple iPhone 16 Pro Max (512GB) - Natural Titanium",
+        "category": "Mobiles",
+        "subcategory": "iPhones",
+        "brand": "Apple",
+        "price": 164900,
+        "discountPrice": 156900,
+        "rating": 5,
+        "reviewCount": 4120,
+        "images": [
+            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+        ],
+        "description": "The ultimate flagship: iPhone 16 Pro Max with enormous 6.9-inch display, best battery life in iPhone history (up to 33 hours), 5x optical zoom and Camera Control.",
+        "specs": [
+            "Display: 6.9-inch Super Retina XDR OLED ProMotion",
+            "Battery: Up to 33 hours video playback",
+            "Storage: 512GB High-speed NVMe",
+            "Chipset: A18 Pro 3nm Flagship",
+            "Camera: 48MP Triple Pro System with 120mm focal length"
+        ],
+        "stock": 25
+    },
+    {
+        "id": "p_iphone17promax",
+        "name": "Apple iPhone 17 Pro Max (1TB) - Titanium Quantum Blue",
+        "category": "Mobiles",
+        "subcategory": "Flagship Phones",
+        "brand": "Apple",
+        "price": 189900,
+        "discountPrice": 179900,
+        "rating": 5,
+        "reviewCount": 980,
+        "images": [
+            "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&q=80",
+            "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=80"
+        ],
+        "description": "Next-Generation Flagship Preview: iPhone 17 Pro Max with 2nm Quantum A19 Pro Bionic, 10x Periscope Optical Zoom, and edge-to-edge Ceramic Titanium Glass.",
+        "specs": [
+            "Display: 6.9-inch Ultra XDR Anti-Reflective OLED",
+            "Chipset: A19 Pro Quantum Architecture",
+            "Storage: 1TB Ultra NVMe",
+            "Camera: Triple 48MP with 10x Periscope Telephoto",
+            "Special: Holographic AR FaceTime & Under-Display FaceID"
+        ],
+        "stock": 15
+    },
+    {
+        "id": "p_nothing2",
+        "name": "Nothing Phone (2) 5G (256GB) - Dark Grey",
+        "category": "Mobiles",
+        "subcategory": "Nothing Phones",
+        "brand": "Nothing",
+        "price": 49999,
+        "discountPrice": 36999,
+        "rating": 4.6,
+        "reviewCount": 5420,
+        "images": [
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+        ],
+        "description": "Iconic Glyph Interface 2.0 with customizable LED lighting patterns, Snapdragon 8+ Gen 1, dual 50MP Sony camera, and pure Nothing OS 2.5.",
+        "specs": [
+            "Display: 6.7-inch Flexible LTPO OLED 1-120Hz",
+            "Processor: Qualcomm Snapdragon 8+ Gen 1 (4nm)",
+            "Lighting: 33 individually addressable Glyph LED zones",
+            "Camera: 50MP Sony IMX890 OIS + 50MP Ultra Wide",
+            "Charging: 45W Fast Charging + 15W Wireless"
+        ],
+        "stock": 40
+    },
+    {
+        "id": "p_nothing2a",
+        "name": "Nothing Phone (2a) 5G (128GB) - Milk White",
+        "category": "Mobiles",
+        "subcategory": "Nothing Phones",
+        "brand": "Nothing",
+        "price": 25999,
+        "discountPrice": 21999,
+        "rating": 4.7,
+        "reviewCount": 9800,
+        "images": [
+            "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=500&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&q=80"
+        ],
+        "description": "Designed for pure power and style. Custom MediaTek Dimensity 7200 Pro, iconic transparent design with eyes camera module and Glyph lights.",
+        "specs": [
+            "Processor: MediaTek Dimensity 7200 Pro 5G",
+            "Display: 6.7-inch AMOLED 120Hz (1300 nits)",
+            "Battery: 5000 mAh all-day endurance",
+            "Camera: Dual 50MP Rear with OIS + EIS",
+            "OS: Clean Nothing OS with 3 years Android updates"
+        ],
+        "stock": 70
+    },
+    {
+        "id": "p_nothing_cmf1",
+        "name": "Nothing CMF Phone 1 5G (128GB) - Vibrant Orange",
+        "category": "Mobiles",
+        "subcategory": "Nothing Phones",
+        "brand": "Nothing",
+        "price": 19999,
+        "discountPrice": 15999,
+        "rating": 4.5,
+        "reviewCount": 4210,
+        "images": [
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&q=80",
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&q=80"
+        ],
+        "description": "Unique modular interchangeable back cases with accessory mount point, Dimensity 7300 5G processor, and 50MP Sony camera.",
+        "specs": [
+            "Processor: MediaTek Dimensity 7300 5G",
+            "Design: Swappable back covers & accessory wheel",
+            "Display: 6.67-inch Super AMOLED 120Hz",
+            "Camera: 50MP Sony Ultra-Sensing sensor",
+            "Battery: 5000 mAh with 33W Fast Charge"
+        ],
+        "stock": 55
+    },
+    {
+        "id": "p_samsung_s24u",
+        "name": "Samsung Galaxy S24 Ultra 5G (256GB) - Titanium Gray",
+        "category": "Mobiles",
+        "subcategory": "Samsung Galaxy",
+        "brand": "Samsung",
+        "price": 134999,
+        "discountPrice": 119999,
+        "rating": 4.9,
+        "reviewCount": 7850,
+        "images": [
+            "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&q=80",
+            "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+        ],
+        "description": "Galaxy AI powerhouse with 200MP camera, built-in S-Pen, flat Titanium frame, and Gorilla Armor anti-reflective glass.",
+        "specs": [
+            "Display: 6.8-inch Dynamic AMOLED 2X QHD+ 2600 nits",
+            "AI Features: Circle to Search, Live Call Translate, Note Assist",
+            "Camera: 200MP Main + 50MP 5x Periscope + 10MP 3x + 12MP UW",
+            "Processor: Snapdragon 8 Gen 3 for Galaxy",
+            "Stylus: Integrated S-Pen with Air Actions"
+        ],
+        "stock": 35,
+        "badge": "topDeal"
+    },
+    {
+        "id": "p_samsung_zfold5",
+        "name": "Samsung Galaxy Z Fold 5 5G (512GB) - Phantom Black",
+        "category": "Mobiles",
+        "subcategory": "Samsung Galaxy",
+        "brand": "Samsung",
+        "price": 164999,
+        "discountPrice": 142999,
+        "rating": 4.8,
+        "reviewCount": 3120,
+        "images": [
+            "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&q=80",
+            "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&q=80"
+        ],
+        "description": "Massive 7.6-inch folding display that fits in your pocket. Flex Hinge design with zero gap, Snapdragon 8 Gen 2, and PC-like multitasking.",
+        "specs": [
+            "Main Screen: 7.6-inch QXGA+ Dynamic AMOLED 2X 120Hz",
+            "Cover Screen: 6.2-inch HD+ Dynamic AMOLED 2X",
+            "Durability: Armor Aluminum frame & IPX8 water resistance",
+            "Multitasking: 3-App Split Screen + Taskbar",
+            "Camera: 50MP Triple Pro camera system"
+        ],
+        "stock": 20
+    },
+    {
+        "id": "p_samsung_a55",
+        "name": "Samsung Galaxy A55 5G (128GB) - Awesome Navy",
+        "category": "Mobiles",
+        "subcategory": "Samsung Galaxy",
+        "brand": "Samsung",
+        "price": 42999,
+        "discountPrice": 36999,
+        "rating": 4.6,
+        "reviewCount": 6120,
+        "images": [
+            "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=500&q=80",
+            "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&q=80"
+        ],
+        "description": "Premium metal frame smartphone with 50MP Nightography camera, Samsung Knox Vault security, and IP67 dust & water resistance.",
+        "specs": [
+            "Display: 6.6-inch FHD+ Super AMOLED 120Hz (1000 nits)",
+            "Processor: Exynos 1480 with AMD Xclipse 530 GPU",
+            "Security: Samsung Knox Vault EAL5+ certified",
+            "Battery: 5000 mAh with 25W Fast Charging",
+            "Build: Gorilla Glass Victus+ Front and Back"
+        ],
+        "stock": 50
+    },
+    {
+        "id": "p_elec_macbook_m3",
+        "name": "Apple MacBook Pro 14\" M3 Pro (18GB / 512GB SSD) - Space Black",
+        "category": "Electronics",
+        "subcategory": "Laptops",
+        "brand": "Apple",
+        "price": 199900,
+        "discountPrice": 184900,
+        "rating": 4.9,
+        "reviewCount": 3150,
+        "images": [
+            "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80",
+            "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80"
+        ],
+        "description": "Powered by M3 Pro chip with 11-core CPU and 14-core GPU. Liquid Retina XDR display with 1600 nits peak brightness and up to 18 hours battery.",
+        "specs": [
+            "Chip: Apple M3 Pro 11-core CPU, 14-core GPU",
+            "Memory: 18GB Unified Memory",
+            "Storage: 512GB PCIe Gen4 SSD",
+            "Display: 14.2-inch Liquid Retina XDR (3024x1964) 120Hz ProMotion",
+            "Ports: 3x Thunderbolt 4, HDMI, SDXC, MagSafe 3"
+        ],
+        "stock": 25
+    },
+    {
+        "id": "p_elec_sony_xm5",
+        "name": "Sony WH-1000XM5 Wireless Noise-Cancelling Headphones - Silver",
+        "category": "Electronics",
+        "subcategory": "Audio",
+        "brand": "Sony",
+        "price": 34990,
+        "discountPrice": 27990,
+        "rating": 4.8,
+        "reviewCount": 8940,
+        "images": [
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
+            "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&q=80"
+        ],
+        "description": "Industry-leading noise cancellation with 8 microphones and Auto NC Optimizer. High-Resolution Audio wireless and 30-hour battery life with quick charge.",
+        "specs": [
+            "Noise Cancellation: 8-mic system with V1 & QN1 processors",
+            "Drivers: 30mm carbon fiber composite precision drivers",
+            "Battery: 30 hours with ANC on (3 min charge = 3 hours)",
+            "Connectivity: Bluetooth 5.2 with LDAC, Multipoint pairing",
+            "Features: Speak-to-Chat, Wearing detection, Touch controls"
+        ],
+        "stock": 40,
+        "badge": "topDeal"
+    },
+    {
+        "id": "p_elec_ipad_air_m2",
+        "name": "Apple iPad Air 11\" M2 (128GB Wi-Fi) - Space Gray",
+        "category": "Electronics",
+        "subcategory": "Wearables",
+        "brand": "Apple",
+        "price": 59900,
+        "discountPrice": 54900,
+        "rating": 4.8,
+        "reviewCount": 4210,
+        "images": [
+            "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&q=80",
+            "https://images.unsplash.com/photo-1561154464-82e9adf32764?w=500&q=80"
+        ],
+        "description": "Redesigned iPad Air turbocharged by Apple M2 chip. Brilliant Liquid Retina display, landscape 12MP front camera with Center Stage, and Apple Pencil Pro support.",
+        "specs": [
+            "Processor: Apple M2 chip with 8-core CPU, 9-core GPU",
+            "Display: 11-inch Liquid Retina with True Tone & P3 wide color",
+            "Accessories: Compatible with Apple Pencil Pro & Magic Keyboard",
+            "Camera: 12MP Landscape Center Stage Front + 12MP Wide Rear",
+            "Wireless: Wi-Fi 6E ultra-fast speeds"
+        ],
+        "stock": 35
+    },
+    {
+        "id": "p_elec_apple_watch9",
+        "name": "Apple Watch Series 9 GPS (45mm) - Midnight Aluminum",
+        "category": "Electronics",
+        "subcategory": "Wearables",
+        "brand": "Apple",
+        "price": 44900,
+        "discountPrice": 39900,
+        "rating": 4.9,
+        "reviewCount": 6120,
+        "images": [
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80",
+            "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&q=80"
+        ],
+        "description": "S9 SiP chip with revolutionary Double Tap gesture, 2000-nit Always-On Retina display, advanced health sensors for ECG, SpO2, and sleep tracking.",
+        "specs": [
+            "Case: 45mm Midnight Aluminum with Sport Band",
+            "Processor: S9 SiP with 4-core Neural Engine",
+            "Gesture: Double Tap pinch gesture control",
+            "Display: Edge-to-Edge Always-On Retina 2000 nits",
+            "Health: ECG app, Blood Oxygen sensor, Temperature sensing"
+        ],
+        "stock": 45
+    },
+    {
+        "id": "p_elec_dell_xps15",
+        "name": "Dell XPS 15 9530 (Core i7 13th Gen / 16GB / 1TB SSD / RTX 4050 / 3.5K OLED)",
+        "category": "Electronics",
+        "subcategory": "Laptops",
+        "brand": "Dell",
+        "price": 189990,
+        "discountPrice": 169990,
+        "rating": 4.7,
+        "reviewCount": 1820,
+        "images": [
+            "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&q=80",
+            "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&q=80"
+        ],
+        "description": "Masterwork laptop with machined aluminum chassis, carbon fiber palm rest, vibrant 3.5K OLED InfinityEdge touch display, and dedicated NVIDIA GeForce RTX graphics.",
+        "specs": [
+            "Processor: Intel Core i7-13700H (14 Cores, up to 5.0 GHz)",
+            "Graphics: NVIDIA GeForce RTX 4050 6GB GDDR6",
+            "Display: 15.6-inch 3.5K (3456x2160) OLED Touchscreen 400 nits",
+            "Memory & SSD: 16GB DDR5 4800MHz + 1TB PCIe NVMe SSD",
+            "Audio: Quad-speaker design with Waves Nx 3D Audio"
+        ],
+        "stock": 18
+    },
+    {
+        "id": "p_elec_ps5_slim",
+        "name": "Sony PlayStation 5 Slim Console (1TB SSD Edition)",
+        "category": "Electronics",
+        "subcategory": "Gaming",
+        "brand": "Sony",
+        "price": 54990,
+        "discountPrice": 49990,
+        "rating": 4.9,
+        "reviewCount": 12800,
+        "images": [
+            "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500&q=80",
+            "https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=500&q=80"
+        ],
+        "description": "Experience lightning-fast loading with ultra-high speed 1TB SSD, deeper immersion with DualSense haptic feedback, adaptive triggers, and 3D Audio gaming up to 120fps at 4K.",
+        "specs": [
+            "Storage: 1TB Custom NVMe High-Speed SSD",
+            "Performance: Up to 120fps with 4K 120Hz output, Ray Tracing",
+            "Controller: DualSense Wireless Controller included with Haptics",
+            "Audio: Tempest 3D AudioTech engine",
+            "Design: 30% smaller volume with sleek matte/gloss split covers"
+        ],
+        "stock": 30,
+        "badge": "topDeal"
+    },
+    {
+        "id": "p_elec_jbl_charge5",
+        "name": "JBL Charge 5 Portable Waterproof Bluetooth Speaker - Squad Black",
+        "category": "Electronics",
+        "subcategory": "Audio",
+        "brand": "JBL",
+        "price": 18999,
+        "discountPrice": 14499,
+        "rating": 4.7,
+        "reviewCount": 15400,
+        "images": [
+            "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500&q=80",
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80"
+        ],
+        "description": "JBL Original Pro Sound with optimized long excursion driver, separate tweeter, and dual pumping bass radiators. 20 hours playtime with built-in powerbank.",
+        "specs": [
+            "Output: 40W RMS (30W Woofer + 10W Tweeter)",
+            "Battery: 20 hours playtime (7500 mAh built-in powerbank)",
+            "Durability: IP67 Waterproof and Dustproof",
+            "PartyBoost: Pair multiple JBL PartyBoost speakers",
+            "Connectivity: Bluetooth 5.1 wireless streaming"
+        ],
+        "stock": 65
+    },
+    {
+        "id": "p_elec_logitech_mx3s",
+        "name": "Logitech MX Master 3S Wireless Performance Mouse - Graphite",
+        "category": "Electronics",
+        "subcategory": "Accessories",
+        "brand": "Logitech",
+        "price": 10995,
+        "discountPrice": 8495,
+        "rating": 4.9,
+        "reviewCount": 9430,
+        "images": [
+            "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80",
+            "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500&q=80"
+        ],
+        "description": "Ergonomic master mouse with Quiet Click switches (90% noise reduction), 8K DPI track-on-glass sensor, and MagSpeed electromagnetic scroll wheel (1000 lines/sec).",
+        "specs": [
+            "Sensor: 8,000 DPI Darkfield sensor tracks on any surface including glass",
+            "Clicks: Quiet Click technology with tactile feel",
+            "Scroll Wheel: MagSpeed Electromagnetic SmartShift scrolling",
+            "Connectivity: Bluetooth Low Energy + Logi Bolt USB Receiver",
+            "Battery: 70 days on full charge (1 min charge = 3 hours use)"
+        ],
+        "stock": 50
+    },
+    {
+        "id": "p_elec_canon_r50",
+        "name": "Canon EOS R50 Mirrorless Camera with RF-S 18-45mm IS STM Lens Kit",
+        "category": "Electronics",
+        "subcategory": "Cameras",
+        "brand": "Canon",
+        "price": 68990,
+        "discountPrice": 59990,
+        "rating": 4.8,
+        "reviewCount": 2180,
+        "images": [
+            "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80",
+            "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80"
+        ],
+        "description": "Compact, lightweight mirrorless camera built for content creators and photographers. 24.2 Megapixel APS-C CMOS sensor with 6K oversampled uncropped 4K 30p video.",
+        "specs": [
+            "Sensor: 24.2 MP APS-C CMOS Sensor with DIGIC X Processor",
+            "Autofocus: Dual Pixel CMOS AF II with Subject Detection (People, Animals, Vehicles)",
+            "Video: 4K 30p uncropped oversampled from 6K, Full HD 120p slow-motion",
+            "Screen: 3.0-inch 1.62M dot Vari-angle Touchscreen LCD",
+            "Connectivity: UVC/UAC webcam streaming via USB-C, Wi-Fi & Bluetooth"
+        ],
+        "stock": 20
+    },
+    {
+        "id": "p_elec_samsung_watch6",
+        "name": "Samsung Galaxy Watch 6 Classic (47mm Bluetooth) - Black",
+        "category": "Electronics",
+        "subcategory": "Wearables",
+        "brand": "Samsung",
+        "price": 36999,
+        "discountPrice": 29999,
+        "rating": 4.7,
+        "reviewCount": 4620,
+        "images": [
+            "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&q=80",
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"
+        ],
+        "description": "Timeless style with physical rotating bezel, sapphire crystal glass, advanced sleep coaching, body composition BIA sensor, and personalized HR zone tracking.",
+        "specs": [
+            "Bezel: Precision Stainless Steel Physical Rotating Bezel",
+            "Display: 1.5-inch Super AMOLED (480x480) with Sapphire Crystal",
+            "Sensors: Samsung BioActive (Optical HR + Electrical Heart + BIA)",
+            "OS: Wear OS Powered by Samsung with One UI 5 Watch",
+            "Durability: 5ATM + IP68 water resistance & MIL-STD-810H"
+        ],
+        "stock": 40
+    },
+    {
+        "id": "p_cricket_puma",
+        "name": "Puma Spike 19.2 High Performance Cricket Shoes",
+        "category": "Footwear",
+        "subcategory": "Cricket Shoes",
+        "brand": "Puma",
+        "price": 6999,
+        "discountPrice": 4799,
+        "rating": 4.7,
+        "reviewCount": 1150,
+        "images": [
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+            "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&q=80"
+        ],
+        "description": "Engineered for professional batsmen and bowlers with lightweight synthetic upper, reinforced toe cap protection, and customizable steel spike traction.",
+        "specs": [
+            "Sole: Lightweight TPU outsole with 11 metal spike configurations",
+            "Upper: Breathable mesh with supportive synthetic overlays",
+            "Cushioning: EVA midsole for shock absorption on pitch",
+            "Closure: Secure lace-up with padded ankle collar"
+        ],
+        "stock": 45
+    },
+    {
+        "id": "p_cricket_asics",
+        "name": "ASICS Gel-Peake Cricket Spikes All-Rounder Shoes",
+        "category": "Footwear",
+        "subcategory": "Cricket Shoes",
+        "brand": "ASICS",
+        "price": 7499,
+        "discountPrice": 5299,
+        "rating": 4.8,
+        "reviewCount": 1840,
+        "images": [
+            "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=80",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+        ],
+        "description": "Designed for all-rounder cricketers with rearfoot GEL technology cushioning to reduce impact shock during quick sprints and sharp turns in the outfield.",
+        "specs": [
+            "Cushioning: Rearfoot GEL technology shock dampening",
+            "Spikes: Dimpled rubber studs and spike layout for turf grip",
+            "Support: Reinforced toe box and midfoot stability wrap",
+            "Weight: Lightweight 340g per shoe"
+        ],
+        "stock": 50
+    },
+    {
+        "id": "p_cricket_adidas",
+        "name": "Adidas Adipower Vector 20 Bowling Cricket Shoes",
+        "category": "Footwear",
+        "subcategory": "Cricket Shoes",
+        "brand": "Adidas",
+        "price": 10999,
+        "discountPrice": 7999,
+        "rating": 4.9,
+        "reviewCount": 920,
+        "images": [
+            "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=500&q=80",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+        ],
+        "description": "Top-tier fast bowling cricket spike shoe with mid-cut ankle strap for lockdown support, bevelled heel for smooth landings, and 10-spike plate.",
+        "specs": [
+            "Ankle Support: Mid-cut construction with Boa/Velcro lockdown strap",
+            "Outsole: Traxion 10-spike plate with replaceable metal pins",
+            "Midsole: Bounce cushioning for responsive energy return",
+            "Durability: TPU toe guard for bowler drag protection"
+        ],
+        "stock": 30
+    },
+    {
+        "id": "p_cricket_payntr",
+        "name": "Payntr Bodyline 225 Cricket Spikes",
+        "category": "Footwear",
+        "subcategory": "Cricket Shoes",
+        "brand": "Payntr",
+        "price": 8499,
+        "discountPrice": 5999,
+        "rating": 4.6,
+        "reviewCount": 630,
+        "images": [
+            "https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+        ],
+        "description": "Modern lightweight cricket spikes built for explosive acceleration between wickets and aggressive fielding. Seamless microfiber upper with anti-torsion shank.",
+        "specs": [
+            "Weight: Ultra-lightweight 310g",
+            "Sole: Dual-density TPU sole plate with steel spikes",
+            "Insole: Ortholite high-rebound cushioning",
+            "Protection: High-frequency welded toe cap"
+        ],
+        "stock": 35
+    },
+    {
+        "id": "p_cricket_graynicolls",
+        "name": "Gray-Nicolls Velocity 4.0 Rubber Stud Cricket Shoes",
+        "category": "Footwear",
+        "subcategory": "Cricket Shoes",
+        "brand": "Gray-Nicolls",
+        "price": 4999,
+        "discountPrice": 3499,
+        "rating": 4.5,
+        "reviewCount": 1420,
+        "images": [
+            "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500&q=80",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+        ],
+        "description": "Multi-surface cricket shoe with durable multi-directional rubber studs, ideal for synthetic astro turf pitches and hard ground practice nets.",
+        "specs": [
+            "Outsole: Multi-directional rubber stud matrix",
+            "Upper: Breathable PU mesh with reinforced heel counter",
+            "Midsole: Phylon shock-absorbing core",
+            "Best For: Astro turf, matting, and indoor net practice"
+        ],
+        "stock": 60
+    },
+    {
+        "id": "p_foot_nike_mercurial",
+        "name": "Nike Mercurial Superfly 9 Academy FG Football Boots",
+        "category": "Footwear",
+        "subcategory": "Football Shoes",
+        "brand": "Nike",
+        "price": 8995,
+        "discountPrice": 6495,
+        "rating": 4.9,
+        "reviewCount": 3810,
+        "images": [
+            "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500&q=80",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+        ],
+        "description": "Flyknit Dynamic Fit collar with responsive Zoom Air unit loaded directly into the outsole. Tri-star chevron studs provide multidirectional traction for explosive cuts.",
+        "specs": [
+            "Collar: Dynamic Fit stretchy Flyknit ankle sleeve",
+            "Cushioning: 3/4 length Zoom Air unit in outsole plate",
+            "Upper: NikeSkin textured upper for high-speed ball control",
+            "Ground: Firm Ground (FG) natural grass pitches"
+        ],
+        "stock": 40
+    },
+    {
+        "id": "p_foot_adidas_predator",
+        "name": "Adidas Predator Elite FG Football Boots - Core Black",
+        "category": "Footwear",
+        "subcategory": "Football Shoes",
+        "brand": "Adidas",
+        "price": 12999,
+        "discountPrice": 9999,
+        "rating": 4.9,
+        "reviewCount": 2490,
+        "images": [
+            "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=500&q=80",
+            "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500&q=80"
+        ],
+        "description": "Precision shooting boot with Strikeskin rubber grip fins on the strike zone, HybridTouch 2.0 synthetic suede upper, and Controlframe 2.0 stability plate.",
+        "specs": [
+            "Strike Zone: Strikeskin 3D textured rubber fins for curve & spin",
+            "Upper: HybridTouch 2.0 synthetic suede",
+            "Soleplate: Controlframe 2.0 full-length tooling with external heel counter",
+            "Fit: Foldover tongue with elasticated anchor strap"
+        ],
+        "stock": 30
+    },
+    {
+        "id": "p_foot_puma_future",
+        "name": "Puma Future 7 Ultimate FG/AG Football Boots",
+        "category": "Footwear",
+        "subcategory": "Football Shoes",
+        "brand": "Puma",
+        "price": 11999,
+        "discountPrice": 8499,
+        "rating": 4.8,
+        "reviewCount": 1780,
+        "images": [
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+            "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500&q=80"
+        ],
+        "description": "Playmaker boot re-engineered with FUZIONFIT360 dual-mesh upper and PWRTAPE targeted support for freedom of movement and laser-accurate dribbling.",
+        "specs": [
+            "Upper: FUZIONFIT360 adaptive stretch mesh with PWRTAPE",
+            "Texturing: 3D texturing at key ball contact zones",
+            "Soleplate: Dynamic Motion System dual-density outsole",
+            "Versatility: Suitable for both Firm Ground (FG) and Artificial Grass (AG)"
+        ],
+        "stock": 35
+    },
+    {
+        "id": "p_foot_nike_phantom",
+        "name": "Nike Phantom GX 2 Elite FG Football Cleats",
+        "category": "Footwear",
+        "subcategory": "Football Shoes",
+        "brand": "Nike",
+        "price": 14995,
+        "discountPrice": 11495,
+        "rating": 4.8,
+        "reviewCount": 1420,
+        "images": [
+            "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500&q=80",
+            "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=80"
+        ],
+        "description": "Built for deadlier playmakers with revolutionary Nike Gripknit sticky material covering the striking area of the boot for pristine touch in wet and dry conditions.",
+        "specs": [
+            "Material: Revolutionary Nike Gripknit all-weather touch zone",
+            "Traction: Nike Cyclone 360 rotational agility plate",
+            "Lacing: Asymmetric lacing system for expanded strike surface",
+            "Weight: Ultra-responsive 205g match boot"
+        ],
+        "stock": 25
+    },
+    {
+        "id": "p_foot_mizuno_morelia",
+        "name": "Mizuno Morelia Neo IV Beta Made In Japan Football Boots",
+        "category": "Footwear",
+        "subcategory": "Football Shoes",
+        "brand": "Mizuno",
+        "price": 16999,
+        "discountPrice": 13999,
+        "rating": 5,
+        "reviewCount": 870,
+        "images": [
+            "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&q=80",
+            "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500&q=80"
+        ],
+        "description": "Handcrafted in Japan with supreme Grade 1 Kangaroo Leather, ultralight woven knit collar, and graded nylon soleplate for the softest ball feel in football.",
+        "specs": [
+            "Craftsmanship: Handcrafted in Japan with 24-hour lasting process",
+            "Leather: Finest Scotchguard K-Leather vamp",
+            "Collar: Barefoot Knit mesh around the ankle",
+            "Weight: Featherlight 190g per boot"
+        ],
+        "stock": 20
+    },
+    {
+        "id": "p_toy_lego_shuttle",
+        "name": "LEGO Icons NASA Space Shuttle Discovery (10283 Model Kit)",
+        "category": "Toys",
+        "subcategory": "Building Sets",
+        "brand": "LEGO",
+        "price": 19999,
+        "discountPrice": 16999,
+        "rating": 4.9,
+        "reviewCount": 3410,
+        "images": [
+            "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=500&q=80",
+            "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500&q=80"
+        ],
+        "description": "Authentic 2,354-piece LEGO build of the iconic Space Shuttle Discovery and deployable Hubble Space Telescope with movable solar panels and aperture door.",
+        "specs": [
+            "Pieces: 2,354 building bricks",
+            "Features: Opening payload bay, functional landing gear, elevons, robotic arm",
+            "Includes: Hubble Space Telescope + 2 display stands with information plaques",
+            "Dimensions: Over 21 cm high, 54 cm long, and 34 cm wide"
+        ],
+        "stock": 25
+    },
+    {
+        "id": "p_toy_hotwheels_10pack",
+        "name": "Hot Wheels 10-Car Diecast Collectors Gift Pack",
+        "category": "Toys",
+        "subcategory": "Blasters & Vehicles",
+        "brand": "Hot Wheels",
+        "price": 1499,
+        "discountPrice": 1099,
+        "rating": 4.8,
+        "reviewCount": 11200,
+        "images": [
+            "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=500&q=80",
+            "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500&q=80"
+        ],
+        "description": "Set of 10 genuine 1:64 scale Hot Wheels die-cast sports cars, supercars, and muscle cars with authentic details and realistic decals.",
+        "specs": [
+            "Scale: 1:64 die-cast metal body vehicles",
+            "Count: 10 assorted authentic racing and street vehicles",
+            "Safety: Non-toxic child-safe paint and smooth roll wheels",
+            "Compatibility: Works on all Hot Wheels track sets"
+        ],
+        "stock": 80
+    },
+    {
+        "id": "p_toy_barbie_dreamhouse",
+        "name": "Barbie Dreamhouse 3-Story 75+ Piece Doll Playset",
+        "category": "Toys",
+        "subcategory": "Dolls & Playsets",
+        "brand": "Barbie",
+        "price": 17999,
+        "discountPrice": 13999,
+        "rating": 4.8,
+        "reviewCount": 4210,
+        "images": [
+            "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80",
+            "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500&q=80"
+        ],
+        "description": "3.5-foot tall and 3-foot wide Dreamhouse featuring 10 indoor and outdoor play areas, customizable pool party slide, working elevator, and light/sound effects.",
+        "specs": [
+            "Areas: 10 play zones (Kitchen, Living Room, Bedroom, Balcony, Pool, Slide)",
+            "Accessories: 75+ pieces including transforming furniture and puppy pet",
+            "Interactive: Integrated sound effects (cooking, toilet flush, party music) and LED lights",
+            "Size: 43 inches tall x 41 inches wide"
+        ],
+        "stock": 20
+    },
+    {
+        "id": "p_toy_nerf_commander",
+        "name": "Nerf Elite 2.0 Commander RD-6 Motorized Blaster",
+        "category": "Toys",
+        "subcategory": "Blasters & Vehicles",
+        "brand": "Nerf",
+        "price": 1999,
+        "discountPrice": 1399,
+        "rating": 4.7,
+        "reviewCount": 8650,
+        "images": [
+            "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80",
+            "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500&q=80"
+        ],
+        "description": "Customizable blaster with 3 tactical rails, barrel attachment point, and stock attachment point. 6-dart rotating drum fires darts up to 90 feet (27 meters).",
+        "specs": [
+            "Drum: 6-dart rotating drum with slam-fire action",
+            "Darts Included: 12 Official Nerf Elite foam darts",
+            "Customization: 3 tactical rails + stock & barrel attachment points",
+            "Range: Fires darts up to 90 feet (27m)"
+        ],
+        "stock": 60
+    },
+    {
+        "id": "p_toy_playdoh_deluxe",
+        "name": "Play-Doh Kitchen Creations Ultimate Chef Deluxe Set",
+        "category": "Toys",
+        "subcategory": "Educational",
+        "brand": "Play-Doh",
+        "price": 2499,
+        "discountPrice": 1799,
+        "rating": 4.6,
+        "reviewCount": 5120,
+        "images": [
+            "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=500&q=80",
+            "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500&q=80"
+        ],
+        "description": "Inspire creative culinary fun with toy electronic stovetop that makes real sizzling sounds, 40+ cutter and stamper tools, and 10 colorful Play-Doh cans.",
+        "specs": [
+            "Cans: 10 cans of non-toxic Play-Doh modeling compound",
+            "Electronic Stovetop: Plays realistic sizzling and bubbling sounds",
+            "Tools: 40+ piece accessories including skillet, saucepan, waffle maker, cutters",
+            "Age: Safe for kids 3 years and up"
+        ],
+        "stock": 50
+    },
+    {
+        "id": "p_beauty_neutrogena_sunscreen",
+        "name": "Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 50+ (88ml)",
+        "category": "Beauty",
+        "subcategory": "Sunscreens",
+        "brand": "Neutrogena",
+        "price": 675,
+        "discountPrice": 540,
+        "rating": 4.8,
+        "reviewCount": 18900,
+        "images": [
+            "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80",
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80"
+        ],
+        "description": "Broad spectrum UVA/UVB protection powered by Helioplex technology. Ultra-light, non-shiny, oil-free matte finish that absorbs quickly without white cast.",
+        "specs": [
+            "SPF Rating: Broad Spectrum SPF 50+ PA++++",
+            "Technology: Helioplex UVA/UVB defense",
+            "Finish: Dry-Touch matte, non-greasy, non-comedogenic",
+            "Water Resistance: Water and sweat resistant up to 80 minutes"
+        ],
+        "stock": 100,
+        "badge": "topDeal"
+    },
+    {
+        "id": "p_beauty_cerave_moisturizer",
+        "name": "CeraVe Daily Moisturizing Lotion with Ceramides & Hyaluronic Acid (236ml)",
+        "category": "Beauty",
+        "subcategory": "Moisturizers",
+        "brand": "CeraVe",
+        "price": 1250,
+        "discountPrice": 999,
+        "rating": 4.9,
+        "reviewCount": 22400,
+        "images": [
+            "https://images.unsplash.com/photo-1608248597359-009943f07a04?w=500&q=80",
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80"
+        ],
+        "description": "Dermatologist-developed lightweight oil-free moisturizer formulated with 3 essential ceramides (1, 3, 6-II) and MVE Delivery Technology for 24-hour hydration.",
+        "specs": [
+            "Key Ingredients: 3 Essential Ceramides + Hyaluronic Acid",
+            "Hydration: MVE continuous release technology 24hr moisture",
+            "Skin Types: Suitable for Normal to Dry, Sensitive skin",
+            "Formula: Fragrance-free, hypoallergenic, non-comedogenic"
+        ],
+        "stock": 85
+    },
+    {
+        "id": "p_beauty_cetaphil_facewash",
+        "name": "Cetaphil Gentle Skin Cleanser & Daily Face Wash (250ml)",
+        "category": "Beauty",
+        "subcategory": "Face Wash & Cleansers",
+        "brand": "Cetaphil",
+        "price": 599,
+        "discountPrice": 489,
+        "rating": 4.8,
+        "reviewCount": 26800,
+        "images": [
+            "https://images.unsplash.com/photo-1556228722-d0b5be04912d?w=500&q=80",
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80"
+        ],
+        "description": "Creamy non-foaming hydrating cleanser infused with Niacinamide (Vitamin B3), Panthenol (Pro-Vitamin B5) and Hydrating Glycerin to preserve the skin barrier.",
+        "specs": [
+            "Key Actives: Niacinamide, Panthenol, Glycerin",
+            "Texture: Soap-free creamy lotion texture",
+            "Defense: Protects against 5 signs of skin sensitivity",
+            "Usage: Can be used with or without water"
+        ],
+        "stock": 110
+    },
+    {
+        "id": "p_beauty_minimalist_serum",
+        "name": "Minimalist 10% Niacinamide Face Serum with Zinc & EUK 134 (30ml)",
+        "category": "Beauty",
+        "subcategory": "Serums & Treatments",
+        "brand": "Minimalist",
+        "price": 599,
+        "discountPrice": 499,
+        "rating": 4.7,
+        "reviewCount": 16400,
+        "images": [
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80",
+            "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80"
+        ],
+        "description": "Nourishing daily serum to fade acne scars, control sebum production, reduce open pore appearance, and strengthen the epidermal skin barrier.",
+        "specs": [
+            "Active: 10% Pure Niacinamide (Vitamin B3) + 1% Zinc PCA",
+            "Antioxidant: EUK-134 for free radical scavenging",
+            "Benefits: Fades dark spots, balances excess oil, shrinks pores",
+            "Clean Beauty: Fragrance-free, Silicone-free, Paraben-free"
+        ],
+        "stock": 90
+    },
+    {
+        "id": "p_beauty_ordinary_ha",
+        "name": "The Ordinary Hyaluronic Acid 2% + B5 Hydrating Serum (30ml)",
+        "category": "Beauty",
+        "subcategory": "Serums & Treatments",
+        "brand": "The Ordinary",
+        "price": 850,
+        "discountPrice": 720,
+        "rating": 4.8,
+        "reviewCount": 19800,
+        "images": [
+            "https://images.unsplash.com/photo-1608248597359-009943f07a04?w=500&q=80",
+            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80"
+        ],
+        "description": "Multi-depth hydration formula combining low-, medium-, and high-molecular-weight Hyaluronic Acid molecules with Pro-Vitamin B5 for plump, supple skin.",
+        "specs": [
+            "Actives: Multi-Molecular Hyaluronic Acid 2% + Pro-Vitamin B5",
+            "Benefit: Deep skin hydration, plumps fine dehydration lines",
+            "Formula: Water-based, alcohol-free, oil-free, vegan",
+            "How to use: Apply few drops to face morning and night before creams"
+        ],
+        "stock": 75
+    },
+    {
+        "id": "p_book_atomic_habits",
+        "name": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+        "category": "Books",
+        "subcategory": "Self-Help & Productivity",
+        "brand": "James Clear",
+        "price": 799,
+        "discountPrice": 499,
+        "rating": 4.9,
+        "reviewCount": 45200,
+        "images": [
+            "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=80",
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80"
+        ],
+        "description": "World #1 bestseller by James Clear. A revolutionary system to get 1 percent better every day through tiny habit changes and actionable behavioral frameworks.",
+        "specs": [
+            "Author: James Clear",
+            "Format: Paperback | 320 Pages",
+            "Publisher: Random House Business",
+            "Language: English"
+        ],
+        "stock": 120,
+        "badge": "topDeal"
+    },
+    {
+        "id": "p_book_psychology_money",
+        "name": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+        "category": "Books",
+        "subcategory": "Finance & Investing",
+        "brand": "Morgan Housel",
+        "price": 499,
+        "discountPrice": 329,
+        "rating": 4.8,
+        "reviewCount": 38100,
+        "images": [
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80",
+            "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=80"
+        ],
+        "description": "19 short stories exploring the strange ways people think about money and teaching how to make better financial decisions based on behavioral psychology.",
+        "specs": [
+            "Author: Morgan Housel",
+            "Format: Paperback | 256 Pages",
+            "Publisher: Harriman House",
+            "Language: English"
+        ],
+        "stock": 95
+    },
+    {
+        "id": "p_book_ikigai",
+        "name": "Ikigai: The Japanese Secret to a Long and Happy Life",
+        "category": "Books",
+        "subcategory": "Self-Help & Productivity",
+        "brand": "Héctor García",
+        "price": 550,
+        "discountPrice": 349,
+        "rating": 4.7,
+        "reviewCount": 29400,
+        "images": [
+            "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=80",
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80"
+        ],
+        "description": "Discover the art of Ikigai from the residents of Okinawa, the Japanese island where people live the longest, healthiest, and most joyful lives on earth.",
+        "specs": [
+            "Authors: Héctor García & Francesc Miralles",
+            "Format: Hardcover | 208 Pages",
+            "Publisher: Hutchinson",
+            "Language: English"
+        ],
+        "stock": 80
+    },
+    {
+        "id": "p_book_sapiens",
+        "name": "Sapiens: A Brief History of Humankind",
+        "category": "Books",
+        "subcategory": "History & Science",
+        "brand": "Yuval Noah Harari",
+        "price": 699,
+        "discountPrice": 449,
+        "rating": 4.9,
+        "reviewCount": 32100,
+        "images": [
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80",
+            "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=80"
+        ],
+        "description": "Yuval Noah Harari traces human history from the Stone Age to the Silicon Age, exploring how biology and history have defined what it means to be human.",
+        "specs": [
+            "Author: Yuval Noah Harari",
+            "Format: Paperback | 464 Pages",
+            "Publisher: Vintage",
+            "Genre: Global History & Anthropology"
+        ],
+        "stock": 70
+    },
+    {
+        "id": "p_book_deep_work",
+        "name": "Deep Work: Rules for Focused Success in a Distracted World",
+        "category": "Books",
+        "subcategory": "Self-Help & Productivity",
+        "brand": "Cal Newport",
+        "price": 599,
+        "discountPrice": 399,
+        "rating": 4.8,
+        "reviewCount": 21800,
+        "images": [
+            "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=80",
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80"
+        ],
+        "description": "Professor Cal Newport makes the case for cultivating deep, distraction-free concentration to master complicated information and produce better results in less time.",
+        "specs": [
+            "Author: Cal Newport",
+            "Format: Paperback | 304 Pages",
+            "Publisher: Piatkus",
+            "Language: English"
+        ],
+        "stock": 65
+    },
+    {
+        "id": "p_fashion_girl_dress1",
+        "name": "Girls Elegant Floral Flare Summer Party Dress - Pastel Pink",
+        "category": "Fashion",
+        "subcategory": "Girls Dresses",
+        "brand": "LittlePrincess",
+        "price": 2199,
+        "discountPrice": 1299,
+        "rating": 4.8,
+        "reviewCount": 1820,
+        "images": [
+            "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80"
+        ],
+        "description": "Charming flared party dress for girls with delicate floral prints, soft satin waist ribbon bow, and multi-layer breathable tulle flare.",
+        "specs": [
+            "Fabric: 100% Pure Cotton Lining with Soft Net Tulle",
+            "Closure: Concealed back zipper",
+            "Occasion: Birthday parties, festive gatherings, weddings",
+            "Care: Gentle machine wash or hand wash"
+        ],
+        "stock": 60
+    },
+    {
+        "id": "p_fashion_girl_anarkali",
+        "name": "Girls Embroidered Festive Anarkali Kurti & Trouser Set - Golden Yellow",
+        "category": "Fashion",
+        "subcategory": "Girls Dresses",
+        "brand": "EthnicVibes",
+        "price": 2799,
+        "discountPrice": 1699,
+        "rating": 4.9,
+        "reviewCount": 1240,
+        "images": [
+            "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&q=80",
+            "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80"
+        ],
+        "description": "Traditional festive wear set for young girls with zari embroidery around the neckline, matching elasticated straight trousers, and sheer net dupatta.",
+        "specs": [
+            "Material: Chanderi Silk blend with soft cotton inner lining",
+            "Set Includes: 1 Anarkali Flared Kurti + 1 Pant + 1 Dupatta",
+            "Embroidery: Zari & sequin detailing",
+            "Occasion: Diwali, Eid, weddings, and cultural festivals"
+        ],
+        "stock": 45
+    },
+    {
+        "id": "p_fashion_girl_sundress",
+        "name": "Girls Tiered Butterfly Print Cotton Sundress with Hairband",
+        "category": "Fashion",
+        "subcategory": "Girls Dresses",
+        "brand": "TinyTrends",
+        "price": 1499,
+        "discountPrice": 899,
+        "rating": 4.7,
+        "reviewCount": 2150,
+        "images": [
+            "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80"
+        ],
+        "description": "Comfy daily wear cotton sundress featuring playful butterfly prints, tiered ruffled skirt, and a matching bow hairband.",
+        "specs": [
+            "Material: 100% Breathable Organic Cotton",
+            "Sleeve: Flutter cap sleeves",
+            "Includes: 1 Dress + 1 Matching Fabric Hairband",
+            "Fit: Relaxed regular fit"
+        ],
+        "stock": 70
+    },
+    {
+        "id": "p_fashion_boy_suit",
+        "name": "Boys 3-Piece Formal Suit: Waistcoat, Shirt & Trousers - Royal Navy",
+        "category": "Fashion",
+        "subcategory": "Boys Dresses",
+        "brand": "JuniorGent",
+        "price": 3499,
+        "discountPrice": 2299,
+        "rating": 4.8,
+        "reviewCount": 1640,
+        "images": [
+            "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80",
+            "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&q=80"
+        ],
+        "description": "Sharp 3-piece formal party suit set for boys including tailored navy waistcoat, crisp white dress shirt, slim-fit formal trousers, and detachable bowtie.",
+        "specs": [
+            "Set: Waistcoat + Formal White Shirt + Trousers + Bowtie",
+            "Fabric: Premium poly-viscose blend with wrinkle resistance",
+            "Waistband: Adjustable internal elastic button waistband",
+            "Occasion: Weddings, formal school events, parties"
+        ],
+        "stock": 40
+    },
+    {
+        "id": "p_fashion_boy_dungaree",
+        "name": "Boys Classic Denim Dungaree & Striped Polo T-Shirt Set",
+        "category": "Fashion",
+        "subcategory": "Boys Dresses",
+        "brand": "TinyTrends",
+        "price": 1999,
+        "discountPrice": 1299,
+        "rating": 4.7,
+        "reviewCount": 2890,
+        "images": [
+            "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&q=80",
+            "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80"
+        ],
+        "description": "Vintage stone-washed denim dungarees paired with a soft knit striped polo tee. Features adjustable metal buckle suspenders and multi functional pockets.",
+        "specs": [
+            "Dungaree: Soft washed cotton denim with adjustable shoulder straps",
+            "T-Shirt: 100% combed cotton jersey",
+            "Pockets: Kangaroo chest pocket and twin side pockets",
+            "Care: Machine washable"
+        ],
+        "stock": 55
+    },
+    {
+        "id": "p_fashion_boy_hoodie_set",
+        "name": "Boys Fleece Graphic Pullover Hoodie & Jogger Tracksuit Set",
+        "category": "Fashion",
+        "subcategory": "Boys Dresses",
+        "brand": "UrbanJunior",
+        "price": 2299,
+        "discountPrice": 1499,
+        "rating": 4.8,
+        "reviewCount": 3120,
+        "images": [
+            "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&q=80",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80"
+        ],
+        "description": "Cozy winter tracksuit set for boys made of ultra-soft brushed fleece. Features ribbed cuffs, drawstring waistband, and stylish athletic typography print.",
+        "specs": [
+            "Fabric: Heavyweight cotton-poly blend fleece",
+            "Set: 1 Pullover Hoodie with kangaroo pocket + 1 Ribbed Jogger",
+            "Waist: Elastic waistband with functional drawcord",
+            "Comfort: Brushed inner lining for extra warmth"
+        ],
+        "stock": 65
+    },
+    {
+        "id": "p_fashion_men_oxford_shirt",
+        "name": "Men's Classic Slim-Fit 100% Oxford Cotton Formal Shirt - Sky Blue",
+        "category": "Fashion",
+        "subcategory": "Shirts & Pants",
+        "brand": "Elegance",
+        "price": 2499,
+        "discountPrice": 1499,
+        "rating": 4.8,
+        "reviewCount": 6840,
+        "images": [
+            "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80",
+            "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80"
+        ],
+        "description": "Impeccably tailored men's formal shirt crafted from 100% pure two-ply Oxford cotton with button-down collar, curved hem, and easy-iron finish.",
+        "specs": [
+            "Material: 100% Pure Long-Staple Oxford Cotton",
+            "Fit: Tailored Slim Fit",
+            "Collar: Stiffened spread button-down collar",
+            "Finish: Wrinkle-resistant easy-iron treatment"
+        ],
+        "stock": 90
+    },
+    {
+        "id": "p_fashion_men_chino_pants",
+        "name": "Men's Premium Stretch Chino Flat-Front Trousers - Khaki Beige",
+        "category": "Fashion",
+        "subcategory": "Shirts & Pants",
+        "brand": "UrbanStyle",
+        "price": 2999,
+        "discountPrice": 1799,
+        "rating": 4.7,
+        "reviewCount": 5420,
+        "images": [
+            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=80",
+            "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&q=80"
+        ],
+        "description": "Versatile all-day chinos engineered with 4-way stretch twill cotton, hidden flex waistband, and welt back pockets for office to weekend ease.",
+        "specs": [
+            "Fabric: 98% Cotton, 2% Elastane Stretch Twill",
+            "Fit: Modern Slim-Straight leg",
+            "Features: Stain-repellent coating and reinforced pocket seams",
+            "Closure: Zip fly with anchor button closure"
+        ],
+        "stock": 80
+    },
+    {
+        "id": "p_fashion_women_kurta_set",
+        "name": "Women's Pure Cotton Handblock Printed Straight Kurta & Pant Set",
+        "category": "Fashion",
+        "subcategory": "Women's Clothing",
+        "brand": "EthnicVibes",
+        "price": 3299,
+        "discountPrice": 1899,
+        "rating": 4.8,
+        "reviewCount": 4210,
+        "images": [
+            "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&q=80",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80"
+        ],
+        "description": "Authentic Jaipur handblock printed straight kurta paired with matching cropped cigarette pants and lace-trimmed neckline in breathable cambric cotton.",
+        "specs": [
+            "Fabric: 100% Cambric Pure Cotton",
+            "Neckline: Sweetheart neck with delicate gota patti lace",
+            "Pants: Elasticated back waist with deep side pockets",
+            "Length: Calf-length kurta with side slits"
+        ],
+        "stock": 70,
+        "badge": "topDeal"
+    },
+    {
+        "id": "p_fashion_men_cargo_pants",
+        "name": "Men's Tactical Utility Relaxed-Fit Cargo Pants - Army Green",
+        "category": "Fashion",
+        "subcategory": "Shirts & Pants",
+        "brand": "Trekker",
+        "price": 2799,
+        "discountPrice": 1699,
+        "rating": 4.6,
+        "reviewCount": 3890,
+        "images": [
+            "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&q=80",
+            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=80"
+        ],
+        "description": "Durable ripstop cargo trousers equipped with 6 functional snap-button flap pockets, articulated knees, and drawcord ankle cuffs for an adjustable taper.",
+        "specs": [
+            "Material: 100% Heavy-Duty Cotton Ripstop Fabric",
+            "Pockets: 2 Front slant pockets, 2 cargo side pockets, 2 back flap pockets",
+            "Fit: Relaxed outdoor utility fit with adjustable hem drawstrings",
+            "Durability: Reinforced seat and knee panels"
+        ],
+        "stock": 75
     }
 ];
 
@@ -1487,10 +2925,16 @@ let finalProducts = products;
 try {
     const adminProducts = JSON.parse(localStorage.getItem('srimart_admin_products'));
     if (adminProducts && Array.isArray(adminProducts)) {
-        finalProducts = adminProducts;
+        const adminMap = new Map(adminProducts.map(p => [p.id, p]));
+        const merged = [...adminProducts];
+        products.forEach(p => {
+            if (!adminMap.has(p.id)) {
+                merged.push(p);
+            }
+        });
+        finalProducts = merged;
     }
 } catch(e) {}
-
 
 // Coupon Code Definitions
 const baseCoupons = {

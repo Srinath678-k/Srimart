@@ -384,10 +384,15 @@
     font-weight: 500;
     color: var(--text-primary);
     transition: color 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
 }
+
 .secondary-nav-item:hover {
     color: var(--primary-color);
 }
+
 
 /* Mega Menu Trigger */
 .mega-menu-trigger {
@@ -644,7 +649,9 @@
 
     /* Customized Hamburger Toggle */
     .hamburger-menu {
-        display: none !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
         background: none;
         border: none;
         color: var(--text-light);

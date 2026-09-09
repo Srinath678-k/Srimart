@@ -21,9 +21,12 @@ function getUrgencyData(productId) {
     return { viewers, stockLeft };
 }
 
-function getDeliveryEstimate(stock) {
+function getDeliveryEstimate(stock, isUpcoming = false) {
+    if (isUpcoming) {
+        return '<span style="color:var(--primary-color); font-weight:600; font-size:0.8rem;"><i class="fas fa-calendar-alt"></i> Available after launch</span>';
+    }
     if (stock === 0) {
-        return '<span style="color:var(--error-color); font-weight:500; font-size:0.8rem;">Out of Stock</span>';
+        return '<span style="color:var(--text-secondary); font-weight:500; font-size:0.8rem;">Currently unavailable</span>';
     }
     const today = new Date();
     if (stock > 30) {
@@ -55,11 +58,14 @@ function renderProductCard(p, options = {}) {
     const showDelivery = !!options.showDelivery;
     const showUrgency = options.showUrgency !== false;
     const isFlashSale = !!options.isFlashSale;
+    const isUpcoming = p.launchStatus === 'upcoming';
 
     // Badges
     let badges = '';
-    if (p.stock === 0) {
-        badges += `<div class="product-badge badge-stock">Out of Stock</div>`;
+    if (isUpcoming) {
+        badges += `<div class="product-badge badge-stock upcoming-badge">Upcoming</div>`;
+    } else if (p.stock === 0) {
+        badges += `<div class="product-badge badge-stock">Unavailable</div>`;
     } else if (p.stock < 10) {
         badges += `<div class="product-badge badge-stock" style="background:var(--secondary-color); color:#000;">Only ${p.stock} left</div>`;
     }
@@ -69,7 +75,13 @@ function renderProductCard(p, options = {}) {
 
     // Cart Action HTML
     let cartActionHtml = '';
-    if (cartQty > 0) {
+    if (isUpcoming || p.stock === 0) {
+        cartActionHtml = `
+            <button class="add-to-cart-btn btn-primary unavailable-product-btn" type="button" disabled aria-label="${isUpcoming ? 'Coming soon' : 'Unavailable'}">
+                <i class="fas fa-calendar-alt"></i> ${isUpcoming ? 'Coming Soon' : 'Unavailable'}
+            </button>
+        `;
+    } else if (cartQty > 0) {
         cartActionHtml = `
             <div class="quantity-stepper" style="width: 100%; display: flex; justify-content: center; align-items: center; background: var(--primary-color); border:none; border-radius: 6px; padding: 6px 0;">
                 <button class="qty-btn dec-qty" style="background:transparent; color:white; border:none; outline:none; font-size:1rem; width: 40px; cursor: pointer;"><i class="fas fa-minus"></i></button>
@@ -80,7 +92,7 @@ function renderProductCard(p, options = {}) {
     } else {
         cartActionHtml = `
             <button class="add-to-cart-btn btn-primary" style="width: 100%; padding: 8px;" ${p.stock === 0 ? 'disabled' : ''} aria-label="Add to Cart">
-                <i class="fas fa-shopping-cart"></i> Add
+                <i class="fas fa-shopping-cart"></i> <span class="add-btn-text">Add to Cart</span>
             </button>
         `;
     }
@@ -114,8 +126,10 @@ function renderProductCard(p, options = {}) {
     }
 
     const isListView = !!options.isListView;
-    const cardClass = `product-card ${p.stock === 0 ? 'out-of-stock-card' : ''} ${isListView ? 'list-view-card' : ''}`;
-    const discountPercent = Math.round(((p.price - p.discountPrice) / p.price) * 100);
+    const cardClass = `product-card ${p.stock === 0 ? 'out-of-stock-card' : ''} ${isUpcoming ? 'upcoming-product-card' : ''} ${isListView ? 'list-view-card' : ''}`;
+    const discountPercent = Number.isFinite(p.price) && Number.isFinite(p.discountPrice) && p.price > 0
+        ? Math.round(((p.price - p.discountPrice) / p.price) * 100)
+        : 0;
 
     return `
         <div class="${cardClass}" data-id="${p.id}">
@@ -142,9 +156,7 @@ function renderProductCard(p, options = {}) {
                 
                 ${progressHtml}
 
-                <div style="margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;">
-                    ${showDelivery ? getDeliveryEstimate(p.stock) : ''}
-                </div>
+                ${showDelivery ? `<div class="delivery-estimate-wrapper" style="margin-bottom: 6px; display: flex; flex-direction: column; gap: 4px;">${getDeliveryEstimate(p.stock, isUpcoming)}</div>` : ''}
 
                 ${urgencyHtml}
 

@@ -1,9 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Scroll animations using IntersectionObserver
-    
-    // Add CSS for the animations dynamically so it degrades gracefully without JS
     const style = document.createElement('style');
     style.textContent = `
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes contentStagger {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-enter-active {
+            animation: pageEnter 0.45s ease-out both;
+        }
         .animate-on-scroll {
             opacity: 0;
             transform: translateY(30px);
@@ -13,10 +21,26 @@ document.addEventListener('DOMContentLoaded', () => {
             opacity: 1;
             transform: translateY(0);
         }
+        .content-stagger-item {
+            opacity: 0;
+            animation: contentStagger 0.42s ease-out forwards;
+            animation-delay: var(--stagger-delay, 0ms);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .page-enter-active,
+            .animate-on-scroll,
+            .content-stagger-item {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
     `;
     document.head.appendChild(style);
 
-    // Apply class to elements we want to animate
+    document.body.classList.add('page-enter-active');
+
     const sections = document.querySelectorAll('.categories-section, .deals-section');
     sections.forEach(section => {
         section.classList.add('animate-on-scroll');
@@ -39,4 +63,26 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.animate-on-scroll').forEach(el => {
         observer.observe(el);
     });
+
+    const staggerTargets = '.product-card, .category-item, .subcategory-tile, .hub-mini-card';
+    const stagger = (root) => {
+        const items = root.matches?.(staggerTargets)
+            ? [root, ...root.querySelectorAll(staggerTargets)]
+            : [...root.querySelectorAll(staggerTargets)];
+        items.forEach((item, index) => {
+            if (item.classList.contains('content-stagger-item')) return;
+            item.classList.add('content-stagger-item');
+            item.style.setProperty('--stagger-delay', `${Math.min(index * 45, 360)}ms`);
+        });
+    };
+
+    stagger(document);
+    const contentObserver = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node.nodeType === Node.ELEMENT_NODE) stagger(node);
+            });
+        });
+    });
+    contentObserver.observe(document.body, { childList: true, subtree: true });
 });
