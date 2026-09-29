@@ -2,15 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const style = document.createElement('style');
     style.textContent = `
         @keyframes pageEnter {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         @keyframes contentStagger {
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .page-enter-active {
-            animation: pageEnter 0.45s ease-out both;
+            animation: pageEnter 0.3s ease-out forwards;
         }
         .animate-on-scroll {
             opacity: 0;
@@ -39,7 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.head.appendChild(style);
 
-    document.body.classList.add('page-enter-active');
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+        mainEl.classList.add('page-enter-active');
+    }
 
     const sections = document.querySelectorAll('.categories-section, .deals-section');
     sections.forEach(section => {

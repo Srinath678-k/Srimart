@@ -4,7 +4,7 @@
 
 
 
-document.addEventListener('DOMContentLoaded', () => {
+function initProductsPage() {
     if (!window.SriMartData) return;
 
     const productsContainer = document.getElementById('products-container');
@@ -420,37 +420,117 @@ document.addEventListener('DOMContentLoaded', () => {
             maxPriceInput.addEventListener('input', () => applyFilters(true));
         }
 
-        // Mobile Filter Toggle
-        if (mobileFilterBtn && filtersSidebar) {
-            mobileFilterBtn.addEventListener('click', () => {
-                filtersSidebar.classList.toggle('show');
-            });
-            
-            // Close on click outside sidebar on mobile
-            document.addEventListener('click', (e) => {
-                const isClickOnFilterBtn = mobileFilterBtn.contains(e.target) || e.target.closest('.mobile-filter-chip');
-                if (window.innerWidth <= 992 && 
-                    !filtersSidebar.contains(e.target) && 
-                    !isClickOnFilterBtn && 
-                    filtersSidebar.classList.contains('show')) {
-                    filtersSidebar.classList.remove('show');
+        // Ensure filters sidebar is placed at root body level on mobile for proper modal overlay and layering
+        const handleFiltersReparenting = () => {
+            if (!filtersSidebar) return;
+            if (window.innerWidth <= 992) {
+                if (filtersSidebar.parentElement !== document.body) {
+                    document.body.appendChild(filtersSidebar);
                 }
+            } else {
+                const mainContainer = document.querySelector('.products-layout') || document.querySelector('.legacy-products-page');
+                if (mainContainer && filtersSidebar.parentElement === document.body) {
+                    mainContainer.insertBefore(filtersSidebar, mainContainer.firstChild);
+                }
+            }
+        };
+        handleFiltersReparenting();
+        window.addEventListener('resize', handleFiltersReparenting);
+
+        // Mobile Filter Toggle & Backdrop Management
+        let filterBackdrop = document.querySelector('.filters-backdrop');
+        if (!filterBackdrop) {
+            filterBackdrop = document.createElement('div');
+            filterBackdrop.className = 'filters-backdrop';
+            filterBackdrop.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(filterBackdrop);
+        }
+
+        const openFilters = () => {
+            if (filtersSidebar) {
+                filtersSidebar.classList.add('show');
+                if (filterBackdrop) filterBackdrop.classList.add('active');
+                document.body.classList.add('filters-open');
+            }
+        };
+
+        const closeFilters = () => {
+            if (filtersSidebar) {
+                filtersSidebar.classList.remove('show');
+                if (filterBackdrop) filterBackdrop.classList.remove('active');
+                document.body.classList.remove('filters-open');
+            }
+        };
+
+        if (mobileFilterBtn) {
+            const toggleFiltersFromMobileButton = (e) => {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                if (filtersSidebar && filtersSidebar.classList.contains('show')) {
+                    closeFilters();
+                } else {
+                    openFilters();
+                }
+            };
+
+            mobileFilterBtn.addEventListener('touchstart', (e) => {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleFiltersFromMobileButton(e);
+                    mobileFilterBtn.dataset.ignoreFilterClick = 'true';
+                    window.setTimeout(() => {
+                        delete mobileFilterBtn.dataset.ignoreFilterClick;
+                    }, 80);
+                }
+            }, { passive: false });
+
+            mobileFilterBtn.addEventListener('click', (e) => {
+                if (mobileFilterBtn.dataset.ignoreFilterClick === 'true') {
+                    delete mobileFilterBtn.dataset.ignoreFilterClick;
+                    return;
+                }
+                toggleFiltersFromMobileButton(e);
             });
+        }
+
+        if (filterBackdrop) {
+            filterBackdrop.addEventListener('click', closeFilters);
         }
 
         const closeFiltersBtn = document.getElementById('close-filters-btn');
-        if (closeFiltersBtn && filtersSidebar) {
-            closeFiltersBtn.addEventListener('click', () => {
-                filtersSidebar.classList.remove('show');
-            });
+        if (closeFiltersBtn) {
+            closeFiltersBtn.addEventListener('click', closeFilters);
         }
 
         const applyFiltersBtn = document.getElementById('apply-filters-btn');
-        if (applyFiltersBtn && filtersSidebar) {
+        if (applyFiltersBtn) {
             applyFiltersBtn.addEventListener('click', () => {
-                filtersSidebar.classList.remove('show');
+                applyFilters(true);
+                closeFilters();
             });
         }
+
+        // Close on click outside on small screens
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992 && filtersSidebar && filtersSidebar.classList.contains('show')) {
+                const isClickInside = filtersSidebar.contains(e.target);
+                const isClickOnBtn = mobileFilterBtn && (mobileFilterBtn.contains(e.target) || e.target.closest('.mobile-filter-chip'));
+                if (!isClickInside && !isClickOnBtn) {
+                    closeFilters();
+                }
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && filtersSidebar && filtersSidebar.classList.contains('show')) {
+                closeFilters();
+            }
+        });
 
         // Card action event delegation
         document.addEventListener('click', (e) => {
@@ -692,4 +772,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Register filters and routing sync listeners
     window.addEventListener('popstate', preFilterAndPopulate);
     window.addEventListener('filterStateChanged', preFilterAndPopulate);
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProductsPage);
+} else {
+    initProductsPage();
+}

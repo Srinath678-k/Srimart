@@ -1,0 +1,17 @@
+# Windows shortcuts and junk
+*.lnk
+Thumbs.db
+Desktop.ini
+
+# Archives accidentally dropped in project root
+*.zip
+
+# OS
+.DS_Store
+
+# Editor (optional local settings)
+.vscode/
+
+# Secrets
+.env
+.env.*

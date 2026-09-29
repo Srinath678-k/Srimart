@@ -1,40 +1,25 @@
-document.addEventListener('DOMContentLoaded', () => {
+function initScrollTop() {
+    if (document.querySelector('.scroll-top-btn')) return;
+
     // Create scroll to top button
     const scrollBtn = document.createElement('button');
     scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     scrollBtn.className = 'scroll-top-btn';
+    scrollBtn.setAttribute('aria-label', 'Scroll to top');
     
-    // Add styles dynamically (or could be in style.css, but doing it here makes it self-contained)
-    Object.assign(scrollBtn.style, {
-        position: 'fixed',
-        bottom: '30px',
-        right: '30px',
-        width: '45px',
-        height: '45px',
-        borderRadius: '50%',
-        backgroundColor: 'var(--primary-color)',
-        color: 'white',
-        border: 'none',
-        display: 'none',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: '1.2rem',
-        cursor: 'pointer',
-        boxShadow: 'var(--shadow-md)',
-        zIndex: '999',
-        transition: 'opacity 0.3s, transform 0.3s'
-    });
-
+    // Append button to body (styles are managed via CSS .scroll-top-btn)
     document.body.appendChild(scrollBtn);
 
     // Show/hide based on scroll
     window.addEventListener('scroll', () => {
         if (window.scrollY > 300) {
             scrollBtn.style.display = 'flex';
-            setTimeout(() => scrollBtn.style.opacity = '1', 10);
+            setTimeout(() => { scrollBtn.style.opacity = '1'; }, 10);
         } else {
             scrollBtn.style.opacity = '0';
-            setTimeout(() => scrollBtn.style.display = 'none', 300);
+            setTimeout(() => {
+                if (window.scrollY <= 300) scrollBtn.style.display = 'none';
+            }, 300);
         }
     });
 
@@ -45,4 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
             behavior: 'smooth'
         });
     });
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScrollTop);
+} else {
+    initScrollTop();
+}
+

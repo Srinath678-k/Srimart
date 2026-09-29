@@ -185,6 +185,14 @@ document.addEventListener('DOMContentLoaded', () => {
         switchTab('#dashboard');
     }
 
+    window.addEventListener('hashchange', () => {
+        if (window.location.hash) {
+            switchTab(window.location.hash);
+        } else {
+            switchTab('#dashboard');
+        }
+    });
+
     // --- Dashboard Stats ---
     function updateDashboard() {
         const oCount = document.getElementById('dashboard-orders-count');

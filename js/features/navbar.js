@@ -26,7 +26,7 @@ if (typeof window !== 'undefined') {
     window.announce = announce;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function initNavbar() {
     const header = document.getElementById('header');
     
     // Hide global loader if exists
@@ -43,111 +43,206 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchSuggestions = document.getElementById('search-suggestions');
     const cartBadge = document.getElementById('cart-badge');
 
-    // Create backdrop element dynamically for mobile menu overlay
-    const menuBackdrop = document.createElement('div');
-    menuBackdrop.className = 'menu-backdrop';
-    document.body.appendChild(menuBackdrop);
+    // Create backdrop element dynamically for mobile menu overlay if not already present
+    let menuBackdrop = document.querySelector('.menu-backdrop');
+    if (!menuBackdrop) {
+        menuBackdrop = document.createElement('div');
+        menuBackdrop.className = 'menu-backdrop';
+        document.body.appendChild(menuBackdrop);
+    }
 
     // --- Dynamic Mobile UI Enhancements ---
     
-    // 1. Top Mobile Profile & Cart Icon
+    // 1. Top Mobile Header Right Actions (Wishlist, Cart, Theme Toggle)
     const headerContainer = document.querySelector('.header-container');
-    if (headerContainer && !document.getElementById('mobile-profile-wrap')) {
-        const profileWrap = document.createElement('div');
-        profileWrap.id = 'mobile-profile-wrap';
-        profileWrap.className = 'mobile-profile-container mobile-only';
+    if (headerContainer && !document.getElementById('mobile-header-actions')) {
+        const actionsWrap = document.createElement('div');
+        actionsWrap.id = 'mobile-header-actions';
+        actionsWrap.className = 'mobile-header-actions mobile-only';
         
-        const currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
-        const targetPage = window.adjustUrl ? window.adjustUrl(currentUser ? 'profile.html' : 'login.html') : (currentUser ? 'profile.html' : 'login.html');
+        const wishlistUrl = window.adjustUrl ? window.adjustUrl('wishlist.html') : 'wishlist.html';
         
-        profileWrap.innerHTML = `
-            <a href="${targetPage}" class="mobile-profile-btn" aria-label="Profile">
-                <i class="fas fa-user-circle"></i>
+        actionsWrap.innerHTML = `
+            <a href="${wishlistUrl}" class="mobile-header-btn" id="mobile-header-wishlist" aria-label="Wishlist" title="Wishlist">
+                <i class="fas fa-heart"></i>
+                <span class="mobile-badge" id="mobile-header-wishlist-badge" style="display: none;">0</span>
             </a>
+            <button type="button" class="mobile-header-btn" id="mobile-header-theme" aria-label="Toggle Theme" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
         `;
         
         const logoContainer = headerContainer.querySelector('.logo-container');
         if (logoContainer) {
-            logoContainer.parentNode.insertBefore(profileWrap, logoContainer.nextSibling);
+            logoContainer.parentNode.insertBefore(actionsWrap, logoContainer.nextSibling);
         } else {
-            headerContainer.appendChild(profileWrap);
+            headerContainer.appendChild(actionsWrap);
+        }
+
+        // Setup theme toggle for mobile header button
+        const mobileThemeBtn = document.getElementById('mobile-header-theme');
+        if (mobileThemeBtn) {
+            const updateMobileThemeIcon = () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                mobileThemeBtn.innerHTML = `<i class="fas ${isDark ? 'fa-sun' : 'fa-moon'}"></i>`;
+                mobileThemeBtn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            };
+            updateMobileThemeIcon();
+            
+            mobileThemeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const mainToggle = document.getElementById('theme-toggle');
+                if (mainToggle) {
+                    mainToggle.click();
+                } else {
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    if (isDark) {
+                        document.documentElement.removeAttribute('data-theme');
+                        if (typeof setTheme === 'function') setTheme('light');
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        if (typeof setTheme === 'function') setTheme('dark');
+                    }
+                }
+                setTimeout(updateMobileThemeIcon, 50);
+            });
+            
+            // Watch for theme changes
+            const themeObserver = new MutationObserver(() => updateMobileThemeIcon());
+            themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
         }
     }
 
-    // 2. Fixed Mobile Bottom Navigation Bar
-    if (!document.getElementById('mobile-bottom-navbar')) {
-        const bottomNav = document.createElement('div');
+    // Badge Update Helpers
+    const updateHeaderCartBadge = (cartData) => {
+        const cart = cartData || (typeof getCart === 'function' ? getCart() : []);
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const headerCartBadge = document.getElementById('mobile-header-cart-badge');
+        if (headerCartBadge) {
+            headerCartBadge.textContent = count;
+            headerCartBadge.style.display = count > 0 ? 'flex' : 'none';
+        }
+        const bottomCartBadge = document.getElementById('bottom-cart-badge');
+        if (bottomCartBadge) {
+            bottomCartBadge.textContent = count;
+            bottomCartBadge.style.display = count > 0 ? 'flex' : 'none';
+        }
+    };
+
+    const updateHeaderWishlistBadge = (wishlistData) => {
+        const wishlist = wishlistData || (typeof getWishlist === 'function' ? getWishlist() : []);
+        const count = wishlist.length;
+        const headerWishlistBadge = document.getElementById('mobile-header-wishlist-badge');
+        if (headerWishlistBadge) {
+            headerWishlistBadge.textContent = count;
+            headerWishlistBadge.style.display = count > 0 ? 'flex' : 'none';
+        }
+    };
+
+    updateHeaderCartBadge();
+    updateHeaderWishlistBadge();
+
+    if (typeof subscribe === 'function') {
+        subscribe('cart', updateHeaderCartBadge);
+        subscribe('wishlist', updateHeaderWishlistBadge);
+    }
+
+    // 2. Fixed Mobile Bottom Navigation Bar (Home, Categories, Account, Cart)
+    let bottomNav = document.getElementById('mobile-bottom-navbar');
+    const homeUrl = window.adjustUrl ? window.adjustUrl('index.html') : 'index.html';
+    const categoriesUrl = window.adjustUrl ? window.adjustUrl('categories.html') : 'categories.html';
+    const cartUrl = window.adjustUrl ? window.adjustUrl('cart.html') : 'cart.html';
+    const currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+    const profileUrl = window.adjustUrl ? window.adjustUrl(currentUser ? 'profile.html' : 'login.html') : (currentUser ? 'profile.html' : 'login.html');
+    const userLabel = currentUser ? (currentUser.name ? currentUser.name.split(' ')[0] : 'Profile') : 'Account';
+
+    if (!bottomNav) {
+        bottomNav = document.createElement('nav');
         bottomNav.id = 'mobile-bottom-navbar';
         bottomNav.className = 'mobile-bottom-nav mobile-only';
-        
-        const pathname = window.location.pathname.toLowerCase();
-        const isHome = pathname.endsWith('index.html') || pathname.endsWith('/') || pathname === '';
-        const isCategories = pathname.includes('categories.html') || pathname.includes('/categories') || pathname.includes('category.html') || pathname.includes('/category');
-        const isCart = pathname.includes('cart.html') || pathname.includes('/cart');
-        const isWishlist = pathname.includes('wishlist.html') || pathname.includes('/wishlist');
-        const isProfile = pathname.includes('profile.html') || pathname.includes('/profile');
-        
-        const homeUrl = window.adjustUrl ? window.adjustUrl('index.html') : 'index.html';
-        const categoriesUrl = window.adjustUrl ? window.adjustUrl('categories.html') : 'categories.html';
-        const cartUrl = window.adjustUrl ? window.adjustUrl('cart.html') : 'cart.html';
-        const wishlistUrl = window.adjustUrl ? window.adjustUrl('wishlist.html') : 'wishlist.html';
+        bottomNav.setAttribute('aria-label', 'Mobile Bottom Navigation');
         
         bottomNav.innerHTML = `
-            <a href="${homeUrl}" class="mobile-bottom-item ${isHome ? 'active' : ''}" id="btn-bottom-home">
-                <i class="fas fa-home"></i>
+            <a href="${homeUrl}" class="mobile-bottom-item" id="btn-bottom-home">
+                <div class="bottom-icon-wrap">
+                    <i class="fas fa-home"></i>
+                </div>
                 <span>Home</span>
             </a>
-            <a href="${categoriesUrl}" class="mobile-bottom-item ${isCategories ? 'active' : ''}" id="btn-bottom-categories">
-                <i class="fas fa-layer-group"></i>
+            <a href="${categoriesUrl}" class="mobile-bottom-item" id="btn-bottom-categories">
+                <div class="bottom-icon-wrap">
+                    <i class="fas fa-th-large"></i>
+                </div>
                 <span>Categories</span>
             </a>
-            <a href="${cartUrl}" class="mobile-bottom-item ${isCart ? 'active' : ''}" id="btn-bottom-cart">
-                <div style="position: relative;">
+            <a href="${profileUrl}" class="mobile-bottom-item" id="btn-bottom-profile">
+                <div class="bottom-icon-wrap">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span>${userLabel}</span>
+            </a>
+            <a href="${cartUrl}" class="mobile-bottom-item" id="btn-bottom-cart">
+                <div class="bottom-icon-wrap">
                     <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-badge bottom-cart-badge" id="bottom-cart-badge">0</span>
+                    <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
                 </div>
                 <span>Cart</span>
             </a>
-            <a href="${wishlistUrl}" class="mobile-bottom-item ${isWishlist ? 'active' : ''}" id="btn-bottom-wishlist">
-                <i class="fas fa-heart"></i>
-                <span>Wishlist</span>
-            </a>
         `;
         document.body.appendChild(bottomNav);
+    } else {
+        // Update links in existing static bottom navbar
+        const btnHome = document.getElementById('btn-bottom-home');
+        const btnCategories = document.getElementById('btn-bottom-categories');
+        const btnProfile = document.getElementById('btn-bottom-profile');
+        const btnCart = document.getElementById('btn-bottom-cart');
         
-        const updateBottomCartBadge = () => {
-            const count = getCart().reduce((sum, item) => sum + item.quantity, 0);
-            
-            const cartBadgeEl = document.getElementById('bottom-cart-badge');
-            if (cartBadgeEl) {
-                cartBadgeEl.textContent = count;
-            }
-            
-            const headerCartBadgeEl = document.getElementById('mobile-header-cart-badge');
-            if (headerCartBadgeEl) {
-                headerCartBadgeEl.textContent = count;
-                headerCartBadgeEl.style.display = count > 0 ? 'flex' : 'none';
-            }
-        };
-        
-        updateBottomCartBadge();
-        
-        if (typeof subscribe === 'function') {
-            subscribe('cart', (newCart) => {
-                const count = newCart.reduce((sum, item) => sum + item.quantity, 0);
-                
-                const cartBadgeEl = document.getElementById('bottom-cart-badge');
-                if (cartBadgeEl) {
-                    cartBadgeEl.textContent = count;
-                }
-                
-                const headerCartBadgeEl = document.getElementById('mobile-header-cart-badge');
-                if (headerCartBadgeEl) {
-                    headerCartBadgeEl.textContent = count;
-                    headerCartBadgeEl.style.display = count > 0 ? 'flex' : 'none';
-                }
-            });
+        if (btnHome) btnHome.href = homeUrl;
+        if (btnCategories) btnCategories.href = categoriesUrl;
+        if (btnProfile) {
+            btnProfile.href = profileUrl;
+            const span = btnProfile.querySelector('span');
+            if (span) span.textContent = userLabel;
         }
+        if (btnCart) btnCart.href = cartUrl;
+    }
+
+    const updateActiveBottomNav = () => {
+        const pathname = window.location.pathname.toLowerCase();
+        const hash = window.location.hash.toLowerCase();
+        
+        const isHome = pathname.endsWith('index.html') || pathname.endsWith('/') || pathname === '' || pathname.endsWith('e%20commerce/') || pathname.endsWith('e commerce/');
+        const isCategories = pathname.includes('categories.html') || pathname.includes('category.html');
+        const isCart = pathname.includes('cart.html') || pathname.includes('checkout.html');
+        const isProfile = !isHome && !isCategories && !isCart && (pathname.includes('profile.html') || pathname.includes('login.html') || pathname.includes('register.html') || pathname.includes('orders.html'));
+        
+        const btnHome = document.getElementById('btn-bottom-home');
+        const btnCategories = document.getElementById('btn-bottom-categories');
+        const btnProfile = document.getElementById('btn-bottom-profile');
+        const btnCart = document.getElementById('btn-bottom-cart');
+        
+        if (btnHome) btnHome.classList.toggle('active', isHome);
+        if (btnCategories) btnCategories.classList.toggle('active', isCategories);
+        if (btnProfile) btnProfile.classList.toggle('active', isProfile);
+        if (btnCart) btnCart.classList.toggle('active', isCart);
+    };
+
+    updateActiveBottomNav();
+    updateHeaderCartBadge();
+    updateHeaderWishlistBadge();
+    window.addEventListener('hashchange', updateActiveBottomNav);
+
+    // Update profile link/label on user login/logout
+    if (typeof subscribe === 'function') {
+        subscribe('currentUser', (user) => {
+            const btnProfile = document.getElementById('btn-bottom-profile');
+            if (btnProfile) {
+                const target = window.adjustUrl ? window.adjustUrl(user ? 'profile.html' : 'login.html') : (user ? 'profile.html' : 'login.html');
+                btnProfile.href = target;
+                const span = btnProfile.querySelector('span');
+                if (span) span.textContent = user ? (user.name ? user.name.split(' ')[0] : 'Profile') : 'Account';
+            }
+        });
     }
 
     // 3. Customized Sidebar Options Drawer
@@ -178,9 +273,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const links = [
             { name: 'Home', icon: 'fas fa-home', href: 'index.html' },
             { name: 'All Categories', icon: 'fas fa-layer-group', href: 'categories.html' },
-            { name: 'Cart', icon: 'fas fa-shopping-cart', href: 'cart.html' },
+            { name: 'My Orders', icon: 'fas fa-box-open', href: 'profile.html#orders' },
             { name: 'Wishlist', icon: 'fas fa-heart', href: 'wishlist.html' },
-            { name: 'Profile', icon: 'fas fa-user', href: 'profile.html' }
+            { name: 'Cart', icon: 'fas fa-shopping-cart', href: 'cart.html' },
+            { name: 'My Profile', icon: 'fas fa-user', href: 'profile.html' }
         ];
         
         const pathname = window.location.pathname.toLowerCase();
@@ -797,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Trigger tactile badge pop animation across all responsive viewports
-        const badges = document.querySelectorAll('.cart-badge, .bottom-cart-badge, .mini-cart-badge');
+        const badges = document.querySelectorAll('.cart-badge, .bottom-cart-badge, .mini-cart-badge, #mobile-header-cart-badge, #mobile-header-wishlist-badge');
         badges.forEach(b => {
             b.classList.remove('badge-pop');
             void b.offsetWidth;
@@ -824,22 +920,36 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         
+        if (typeof getWishlist !== 'function' || typeof setWishlist !== 'function') return;
         let wishlist = getWishlist();
         const index = wishlist.indexOf(id);
         if(index > -1) {
             wishlist.splice(index, 1);
             if(window.showToast) showToast('Removed from wishlist');
-            const prod = window.SriMartData.products.find(p => p.id === id);
+            const prod = window.SriMartData && window.SriMartData.products
+                ? window.SriMartData.products.find(p => p.id === id)
+                : null;
             if (prod) announce(`Removed ${prod.name} from wishlist.`);
         } else {
             wishlist.push(id);
             if(window.showToast) showToast('Added to wishlist!');
-            const prod = window.SriMartData.products.find(p => p.id === id);
+            const prod = window.SriMartData && window.SriMartData.products
+                ? window.SriMartData.products.find(p => p.id === id)
+                : null;
             if (prod) announce(`Added ${prod.name} to wishlist.`);
         }
         setWishlist(wishlist);
     };
 
     // Initialize Chat Widget
-    initChatWidget();
-});
+    if (typeof initChatWidget === 'function') {
+        initChatWidget();
+    }
+}
+
+// Ensure navbar and mobile bottom nav initialize reliably across all pages
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNavbar);
+} else {
+    initNavbar();
+}

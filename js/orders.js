@@ -191,6 +191,15 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             switchTab('dashboard');
         }
+
+        window.addEventListener('hashchange', () => {
+            const currentHash = window.location.hash.substring(1);
+            if (currentHash && ['dashboard', 'orders', 'wishlist', 'addresses', 'savedcards', 'coupons', 'notifications'].includes(currentHash)) {
+                switchTab(currentHash);
+            } else {
+                switchTab('dashboard');
+            }
+        });
     }
 
     function updateDashboardStats() {
