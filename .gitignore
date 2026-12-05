@@ -12,6 +12,12 @@ Desktop.ini
 # Editor (optional local settings)
 .vscode/
 
+# Temporary files & verification scripts
+scratch/
+*.log
+temp/
+node_modules/
+
 # Secrets
 .env
 .env.*

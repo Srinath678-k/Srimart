@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Control Center - SriMart</title>
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Admin Dashboard - SriMart</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Modular CSS -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/auth.css"> <!-- For Toast styles -->
     <link rel="stylesheet" href="../css/responsive.css">
-    
+
     <style>
         :root {
             --sidebar-width: 260px;
@@ -27,22 +29,26 @@
         }
 
         body {
-            background-color: var(--surface-color);
+            background-color: var(--bg-color);
             margin: 0;
             font-family: 'Inter', sans-serif;
             color: var(--text-primary);
             display: flex;
             min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
         }
 
-        /* Access Denied Overlay */
+        /* Access Denied & Setup Overlay */
         .access-denied-container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
             background: var(--bg-color);
             text-align: center;
             padding: 20px;
@@ -55,6 +61,7 @@
             box-shadow: var(--shadow-md);
             max-width: 450px;
             width: 100%;
+            border: 1px solid var(--border-color);
         }
         .access-denied-icon {
             font-size: 4rem;
@@ -74,11 +81,11 @@
             bottom: 0;
             left: 0;
             z-index: 100;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease;
         }
         .sidebar-brand {
-            padding: 24px;
-            font-size: 1.3rem;
+            padding: 22px 24px;
+            font-size: 1.25rem;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -106,7 +113,8 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
+            flex-shrink: 0;
         }
         .user-info h5 {
             margin: 0;
@@ -120,26 +128,31 @@
         }
         .sidebar-menu {
             list-style: none;
-            padding: 20px 0;
+            padding: 16px 0;
             margin: 0;
             flex: 1;
+            overflow-y: auto;
         }
         .menu-item {
-            padding: 2px 16px;
+            padding: 2px 14px;
             margin-bottom: 4px;
         }
         .menu-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px 16px;
+            padding: 11px 16px;
             color: var(--sidebar-text);
             text-decoration: none;
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s ease;
+        }
+        .menu-link i {
+            width: 18px;
+            text-align: center;
         }
         .menu-link:hover {
             background-color: var(--sidebar-hover);
@@ -150,7 +163,7 @@
             color: var(--sidebar-text-active);
         }
         .sidebar-footer {
-            padding: 20px 24px;
+            padding: 18px 24px;
             border-top: 1px solid #1f2937;
         }
         .btn-exit-store {
@@ -170,25 +183,144 @@
         }
 
         /* Main Content Container */
+        #admin-panel-wrapper {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
         .admin-main-container {
             margin-left: var(--sidebar-width);
             flex: 1;
-            padding: 40px;
+            min-width: 0;
+            max-width: 100%;
+            padding: 28px 36px 40px;
             box-sizing: border-box;
             background-color: var(--bg-color);
             min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
         }
 
+        /* Top Workspace Header */
         .admin-header-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
         }
         .admin-header-title h1 {
             margin: 0;
-            font-size: 1.8rem;
+            font-size: 1.65rem;
             font-weight: 700;
+        }
+        .admin-header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-outline-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-outline-store:hover {
+            border-color: var(--admin-primary);
+            color: var(--admin-primary);
+        }
+
+        /* Admin Header User Dropdown */
+        .admin-user-menu {
+            position: relative;
+        }
+        .admin-user-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .admin-user-trigger:hover {
+            border-color: var(--admin-primary);
+        }
+        .admin-user-pill-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--admin-primary);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .admin-user-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 205px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            padding: 6px;
+            z-index: 300;
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .admin-user-dropdown.open {
+            display: flex;
+        }
+        .admin-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-align: left;
+            text-decoration: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .admin-menu-btn:hover {
+            background: var(--bg-hover);
+            color: var(--admin-primary);
+        }
+        .admin-menu-btn.danger {
+            color: var(--error-color, #dc3545);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4px;
+            padding-top: 10px;
+        }
+        .admin-menu-btn.danger:hover {
+            background: rgba(220, 53, 69, 0.08);
         }
 
         /* Panel Common */
@@ -197,219 +329,310 @@
         }
         .tab-panel.active {
             display: block;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.3s ease;
         }
 
-        /* Analytics Tab Grid */
+        /* Overview KPI Cards */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 35px;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
         }
         .stat-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--card-border-radius);
-            padding: 24px;
+            padding: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: var(--shadow-sm);
+            min-width: 0;
         }
         .stat-info h3 {
-            margin: 0 0 5px 0;
-            font-size: 0.85rem;
+            margin: 0 0 6px 0;
+            font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--text-secondary);
         }
-        .stat-info div {
-            font-size: 1.8rem;
+        .stat-info .stat-val {
+            font-size: 1.55rem;
             font-weight: 700;
+            color: var(--text-primary);
+        }
+        .stat-info .stat-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
         }
         .stat-icon {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.25rem;
+            flex-shrink: 0;
         }
-        .stat-icon.sales { background: rgba(11, 110, 79, 0.1); color: var(--admin-primary); }
-        .stat-icon.orders { background: rgba(255, 177, 0, 0.1); color: var(--admin-secondary); }
-        .stat-icon.reviews { background: rgba(46, 196, 182, 0.1); color: #2ec4b6; }
-        .stat-icon.coupons { background: rgba(231, 29, 54, 0.1); color: #e71d36; }
+        .stat-icon.sales { background: rgba(11, 110, 79, 0.12); color: var(--admin-primary); }
+        .stat-icon.orders { background: rgba(255, 177, 0, 0.14); color: var(--admin-secondary); }
+        .stat-icon.pending { background: rgba(33, 150, 243, 0.12); color: #2196F3; }
+        .stat-icon.customers { background: rgba(46, 196, 182, 0.14); color: #2ec4b6; }
+        .stat-icon.lowstock { background: rgba(231, 29, 54, 0.12); color: #e71d36; }
 
-        .analytics-visuals {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-        @media(max-width: 992px) {
-            .analytics-visuals { grid-template-columns: 1fr; }
-        }
         .visual-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--card-border-radius);
-            padding: 24px;
+            padding: 22px;
             box-shadow: var(--shadow-sm);
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
         }
+        .visual-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .visual-card-header h3,
         .visual-card h3 {
-            margin: 0 0 20px 0;
-            font-size: 1.1rem;
+            margin: 0;
+            font-size: 1.05rem;
             font-weight: 600;
         }
 
-        /* SVG Bar Chart Styling */
-        .chart-container {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            height: 220px;
-            padding-top: 20px;
-            border-bottom: 2px solid var(--border-color);
-            gap: 15px;
+        .range-toggle-group {
+            display: inline-flex;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
         }
-        .chart-bar-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex: 1;
-            height: 100%;
-            justify-content: flex-end;
-        }
-        .chart-bar {
-            width: 100%;
-            max-width: 45px;
-            background: var(--admin-primary);
-            border-radius: 4px 4px 0 0;
-            transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
+        .range-toggle-btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: none;
             cursor: pointer;
         }
-        .chart-bar:hover {
-            opacity: 0.9;
-        }
-        .chart-bar-tooltip {
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #333;
+        .range-toggle-btn.active {
+            background: var(--admin-primary);
             color: #fff;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .chart-bar:hover .chart-bar-tooltip {
-            opacity: 1;
-        }
-        .chart-label {
-            margin-top: 8px;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            text-align: center;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            overflow: hidden;
-            width: 100%;
         }
 
-        /* Table and List styling */
+        .overview-lists-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .overview-lists-grid > * {
+            min-width: 0;
+        }
+        @media (max-width: 1100px) {
+            .overview-lists-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        .overview-mini-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .overview-mini-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            font-size: 0.86rem;
+        }
+        .overview-mini-item.clickable {
+            cursor: pointer;
+        }
+        .overview-mini-item.clickable:hover {
+            border-color: var(--admin-primary);
+        }
+
+        /* Filter Toolbar */
+        .admin-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            background: var(--bg-card);
+            padding: 14px 16px;
+            border-radius: var(--card-border-radius);
+            border: 1px solid var(--border-color);
+        }
+        .admin-toolbar input,
+        .admin-toolbar select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--surface-color);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            min-width: 0;
+        }
+        .admin-toolbar .toolbar-search {
+            flex: 1 1 220px;
+        }
+
+        /* Table and Pagination styling */
         .table-responsive {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             width: 100%;
+            max-width: 100%;
+        }
+        .visual-card > .table-responsive {
+            margin-bottom: 0 !important;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
             background: var(--bg-card);
         }
-        table, th, td {
-            border: none;
-        }
         th, td {
-            padding: 14px 18px;
+            padding: 13px 16px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
         th {
             background-color: var(--bg-hover);
             font-weight: 600;
             color: var(--text-primary);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            white-space: nowrap;
         }
         td {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
+            vertical-align: middle;
+            max-width: 320px;
+        }
         }
         tr:hover td {
-            background-color: rgba(0,0,0,0.01);
+            background-color: rgba(0,0,0,0.015);
         }
         .product-img-cell {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 6px;
             object-fit: cover;
+            background: var(--bg-hover);
+        }
+        .pagination-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 18px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+        .pagination-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         /* Form Layout */
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 14px;
         }
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
         .form-group label {
             display: block;
             margin-bottom: 6px;
             font-weight: 500;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--text-primary);
         }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 10px 14px;
+            padding: 9px 12px;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             box-sizing: border-box;
-            background: var(--bg-card);
+            background: var(--surface-color);
             color: var(--text-primary);
             font-family: inherit;
+            font-size: 0.9rem;
         }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: var(--admin-primary);
+        }
+        .checkbox-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 16px;
+        }
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--admin-primary);
+            cursor: pointer;
         }
 
         /* Badges & Status */
         .badge {
             padding: 4px 10px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             display: inline-block;
+            white-space: nowrap;
         }
-        .badge.status-processing { background: rgba(255, 177, 0, 0.1); color: var(--admin-secondary); }
-        .badge.status-delivered { background: rgba(11, 110, 79, 0.1); color: var(--admin-primary); }
-        .badge.status-cancelled { background: rgba(220, 53, 69, 0.1); color: #dc3545; }
+        .badge.status-processing { background: rgba(255, 177, 0, 0.14); color: #b77900; }
+        [data-theme="dark"] .badge.status-processing { color: var(--admin-secondary); }
+        .badge.status-packed { background: rgba(156, 39, 176, 0.12); color: #8e24aa; }
+        [data-theme="dark"] .badge.status-packed { color: #ce93d8; }
+        .badge.status-shipped { background: rgba(33, 150, 243, 0.14); color: #1976d2; }
+        [data-theme="dark"] .badge.status-shipped { color: #64b5f6; }
+        .badge.status-delivered { background: rgba(11, 110, 79, 0.12); color: var(--admin-primary); }
+        .badge.status-cancelled { background: rgba(220, 53, 69, 0.12); color: #dc3545; }
+        .badge.status-returned { background: rgba(108, 117, 125, 0.16); color: #495057; }
+        [data-theme="dark"] .badge.status-returned { color: #adb5bd; }
         .badge.status-general { background: var(--bg-hover); color: var(--text-secondary); }
 
         /* Buttons styling */
         .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.8rem;
+            padding: 6px 10px;
+            font-size: 0.78rem;
             cursor: pointer;
             border: 1px solid var(--border-color);
             border-radius: 6px;
@@ -420,6 +643,7 @@
             align-items: center;
             gap: 5px;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .btn-sm:hover {
             background-color: var(--bg-hover);
@@ -429,14 +653,21 @@
             color: var(--admin-primary);
         }
         .btn-edit:hover {
-            background-color: rgba(11, 110, 79, 0.05);
+            background-color: rgba(11, 110, 79, 0.08);
+        }
+        .btn-warn {
+            border-color: #d97706;
+            color: #d97706;
+        }
+        .btn-warn:hover {
+            background-color: rgba(217, 119, 6, 0.08);
         }
         .btn-delete {
             border-color: var(--error-color, #dc3545);
             color: var(--error-color, #dc3545);
         }
         .btn-delete:hover {
-            background-color: rgba(220, 53, 69, 0.05);
+            background-color: rgba(220, 53, 69, 0.08);
         }
 
         /* Modals */
@@ -446,31 +677,34 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.4);
+            background: rgba(0,0,0,0.55);
             backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
-            transition: opacity 0.3s ease;
+            z-index: 10050;
+            padding: 16px;
+            box-sizing: border-box;
         }
         .modal.hidden {
             display: none;
         }
         .modal-content {
             background: var(--bg-card);
-            padding: 30px;
+            padding: 26px;
             border-radius: var(--card-border-radius);
-            width: 480px;
-            max-width: 90%;
+            width: 540px;
+            max-width: 100%;
             max-height: 90vh;
+            max-height: 90dvh;
             overflow-y: auto;
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-lg);
             border: 1px solid var(--border-color);
         }
         .modal-content h3 {
-            margin: 0 0 20px 0;
-            font-size: 1.3rem;
+            margin: 0 0 18px 0;
+            font-size: 1.25rem;
             font-weight: 700;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
@@ -478,28 +712,96 @@
         .modal-actions {
             display: flex;
             justify-content: flex-end;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 10px;
+            margin-top: 20px;
         }
 
-        /* Reviews moderation custom designs */
+        /* Slide-over Order Detail Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            z-index: 10050;
+        }
+        .drawer-backdrop.hidden {
+            display: none;
+        }
+        .order-detail-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 440px;
+            max-width: 100%;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            z-index: 10055;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.25s ease;
+        }
+        .order-detail-drawer.open {
+            transform: translateX(0);
+        }
+        .order-drawer-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-drawer-body {
+            padding: 20px 22px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .order-drawer-footer {
+            padding: 16px 22px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .detail-section {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .detail-section h4 {
+            margin: 0 0 8px 0;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-secondary);
+        }
+
+        /* Reviews moderation */
         .review-moderation-item {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 15px;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 20px;
+            gap: 16px;
             box-shadow: var(--shadow-sm);
+        }
+        .review-moderation-item.is-hidden-review {
+            opacity: 0.72;
+            border-style: dashed;
         }
         .review-product-info {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 8px;
         }
         .review-content-detail h4 {
             margin: 0;
@@ -507,24 +809,99 @@
             font-weight: 600;
         }
         .review-text-body {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-secondary);
-            margin: 8px 0;
+            margin: 8px 0 0;
             line-height: 1.5;
         }
         .review-rating-stars {
             color: var(--admin-secondary);
-            font-size: 0.8rem;
+            font-size: 0.85rem;
         }
-        
+        .review-actions-col {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .badge.status-upcoming {
+            background: rgba(14, 165, 233, 0.14);
+            color: #0284c7;
+            border: 1px solid rgba(14, 165, 233, 0.35);
+        }
+        [data-theme="dark"] .badge.status-upcoming {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        tr.row-highlight {
+            background: rgba(11, 110, 79, 0.12) !important;
+            outline: 2px solid var(--admin-primary);
+            transition: background-color 0.4s ease;
+        }
+        tr.row-highlight td {
+            font-weight: 600;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
         /* Coupons view layout */
         .coupon-layout {
             display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 30px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: 24px;
         }
+        .coupon-layout > * {
+            min-width: 0;
+        }
+
         @media (max-width: 900px) {
-            .coupon-layout { grid-template-columns: 1fr; }
+            .coupon-layout,
+            .reports-grid { grid-template-columns: minmax(0, 1fr); }
+            .sidebar-brand { padding-right: 56px; }
+            #products-table,
+            #orders-table,
+            #customers-table,
+            #coupons-table,
+            #inventory-table,
+            #categories-table,
+            #activity-log-table,
+            #report-status-table,
+            #report-top-products-table {
+                min-width: 620px;
+            }
+        }
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .access-denied-card {
+                padding: 24px 18px;
+            }
+            .review-moderation-item {
+                flex-direction: column;
+                gap: 12px;
+                padding: 16px;
+            }
+            .admin-header-actions {
+                width: 100%;
+            }
+            .admin-toolbar input,
+            .admin-toolbar select,
+            .admin-toolbar button,
+            .btn-sm,
+            .btn-primary,
+            .btn-secondary {
+                min-height: 44px;
+            }
         }
 
         @keyframes fadeIn {
@@ -532,8 +909,39 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
+    <meta name="theme-color" content="#0B6E4F">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="description" content="SriMart Admin Dashboard for managing products, orders, customers, coupons, and reviews.">
 </head>
-<body>
+<body class="admin-page">
+
+    <!-- Initial Admin Setup Screen (fallback if demo seed is removed and no admin exists) -->
+    <div id="admin-setup" class="access-denied-container hidden">
+        <div class="access-denied-card" style="max-width: 480px; text-align: left;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-user-shield" style="font-size: 3rem; color: var(--admin-primary);"></i>
+                <h2 style="margin-top: 10px;">Setup Administrator Account</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">No admin account exists yet. Create your administrator credentials to manage SriMart.</p>
+            </div>
+            <form id="admin-setup-form">
+                <div class="form-group">
+                    <label for="admin-setup-name">Full Name</label>
+                    <input type="text" id="admin-setup-name" required placeholder="e.g. Master Admin">
+                </div>
+                <div class="form-group">
+                    <label for="admin-setup-phone">Phone Number (10 digits)</label>
+                    <input type="tel" id="admin-setup-phone" required placeholder="10-digit phone number">
+                </div>
+                <div class="form-group">
+                    <label for="admin-setup-password">Admin Password</label>
+                    <input type="password" id="admin-setup-password" required placeholder="Min 8 chars with number/symbol">
+                    <small style="color:var(--text-secondary); font-size:0.75rem;">Requires min 8 characters with at least one number or special character.</small>
+                </div>
+                <div id="admin-setup-error" style="color:var(--error-color); font-size:0.85rem; margin-bottom:15px; font-weight:600;"></div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-weight:700; border-radius:6px; border:none; cursor:pointer;">Create Admin Account</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Access Denied Screen (displayed if role-check fails) -->
     <div id="access-denied" class="access-denied-container hidden">
@@ -543,180 +951,258 @@
             <p style="color: var(--text-secondary); margin-bottom: 25px; line-height: 1.6;">
                 You do not have administrative privileges to access the SriMart control center. Please log in with an administrator account.
             </p>
-            <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="window.location.href='login.html'">Go to Login</button>
-            <a href="../index.html" style="display: block; margin-top: 15px; text-decoration: none; color: var(--admin-primary); font-weight: 500;">Back to Home</a>
+            <button type="button" class="btn-primary" style="width: 100%; padding: 12px;" onclick="window.location.href='login.html'">Go to Login</button>
+            <a href="../index.html" style="display: block; margin-top: 15px; text-decoration: none; color: var(--admin-primary); font-weight: 500;">Back to Store</a>
         </div>
     </div>
 
     <!-- Admin Panel Layout -->
     <div id="admin-panel-wrapper" style="display: none; width: 100%;">
-        
+
         <!-- Mobile Top Bar -->
         <div class="admin-mobile-header">
-            <button id="admin-mobile-toggle" class="admin-mobile-menu-btn" aria-label="Toggle Navigation Menu">
+            <button type="button" id="admin-mobile-toggle" class="admin-mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
             <div class="admin-mobile-logo">
                 <i class="fas fa-shopping-bag"></i> <span>SriMart Admin</span>
             </div>
-            <a href="../index.html" class="admin-mobile-exit-btn" title="Exit to SriMart Store">
+            <a href="../index.html" class="admin-mobile-exit-btn" title="View Store" aria-label="View Store">
                 <i class="fas fa-store"></i>
             </a>
         </div>
-        
+
         <!-- Mobile Backdrop Overlay -->
         <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
 
         <!-- Sidebar Navigation -->
         <aside class="admin-sidebar" id="admin-sidebar">
-            <button class="admin-sidebar-close" id="admin-sidebar-close" aria-label="Close Menu">
+            <button type="button" class="admin-sidebar-close" id="admin-sidebar-close" aria-label="Close Menu">
                 <i class="fas fa-times"></i>
             </button>
             <div class="sidebar-brand">
                 <i class="fas fa-shopping-bag"></i>
-                <span>SriMart Control Panel</span>
+                <span>SriMart Admin</span>
             </div>
-            
+
             <div class="sidebar-user">
                 <div class="user-avatar" id="user-avatar-text">A</div>
                 <div class="user-info">
                     <h5 id="user-display-name">Admin User</h5>
-                    <span>General Administrator</span>
+                    <span>Store Administrator</span>
                 </div>
             </div>
-            
+
             <ul class="sidebar-menu">
-                <li class="menu-item active" data-tab="analytics">
-                    <span class="menu-link"><i class="fas fa-chart-pie"></i> Analytics Dashboard</span>
+                <li class="menu-item active" data-tab="overview">
+                    <span class="menu-link"><i class="fas fa-chart-line"></i> Overview</span>
                 </li>
                 <li class="menu-item" data-tab="products">
-                    <span class="menu-link"><i class="fas fa-boxes"></i> Manage Products</span>
+                    <span class="menu-link"><i class="fas fa-boxes"></i> Products</span>
+                </li>
+                <li class="menu-item" data-tab="inventory">
+                    <span class="menu-link"><i class="fas fa-warehouse"></i> Inventory</span>
                 </li>
                 <li class="menu-item" data-tab="orders">
-                    <span class="menu-link"><i class="fas fa-shopping-basket"></i> Manage Orders</span>
+                    <span class="menu-link"><i class="fas fa-shopping-basket"></i> Orders</span>
                 </li>
-                <li class="menu-item" data-tab="reviews">
-                    <span class="menu-link"><i class="fas fa-star-half-alt"></i> Moderate Reviews</span>
+                <li class="menu-item" data-tab="customers">
+                    <span class="menu-link"><i class="fas fa-users"></i> Customers</span>
+                </li>
+                <li class="menu-item" data-tab="categories">
+                    <span class="menu-link"><i class="fas fa-tags"></i> Categories</span>
                 </li>
                 <li class="menu-item" data-tab="coupons">
-                    <span class="menu-link"><i class="fas fa-ticket-alt"></i> Coupons Manager</span>
+                    <span class="menu-link"><i class="fas fa-ticket-alt"></i> Coupons</span>
+                </li>
+                <li class="menu-item" data-tab="reviews">
+                    <span class="menu-link"><i class="fas fa-star-half-alt"></i> Reviews</span>
+                </li>
+                <li class="menu-item" data-tab="reports">
+                    <span class="menu-link"><i class="fas fa-chart-bar"></i> Reports</span>
+                </li>
+                <li class="menu-item" data-tab="activity">
+                    <span class="menu-link"><i class="fas fa-history"></i> Activity Log</span>
                 </li>
             </ul>
-            
+
             <div class="sidebar-footer">
                 <a href="../index.html" class="btn-exit-store">
-                    <i class="fas fa-arrow-left"></i> Exit to SriMart
+                    <i class="fas fa-store"></i> View Store
                 </a>
             </div>
         </aside>
 
         <!-- Main Workspace -->
         <main class="admin-main-container">
-            
-            <!-- Page Header Title (updates dynamically) -->
+
+            <!-- Page Header Title + View Store + User Menu -->
             <div class="admin-header-title">
-                <h1 id="admin-workspace-title">Analytics Dashboard</h1>
-                <div id="panel-actions-container">
-                    <!-- Context action button loaded here -->
+                <h1 id="admin-workspace-title">Overview</h1>
+                <div class="admin-header-actions">
+                    <div id="panel-actions-container"></div>
+                    <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+                        <i class="fas fa-moon theme-switch-icon"></i>
+                        <i class="fas fa-sun theme-switch-icon"></i>
+                    </div>
+                    <a href="../index.html" class="btn-outline-store" id="btn-view-store">
+                        <i class="fas fa-store"></i> <span>View Store</span>
+                    </a>
+                    <div class="admin-user-menu" id="admin-user-menu-wrap">
+                        <button type="button" class="admin-user-trigger" id="admin-user-menu-btn" aria-haspopup="true" aria-expanded="false">
+                            <span class="admin-user-pill-avatar" id="header-admin-avatar">A</span>
+                            <span id="header-admin-name">Admin</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                        </button>
+                        <div class="admin-user-dropdown" id="admin-user-dropdown" role="menu">
+                            <button type="button" class="admin-menu-btn" id="btn-admin-change-password" role="menuitem">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                            <a href="../index.html" class="admin-menu-btn" role="menuitem">
+                                <i class="fas fa-store"></i> View Store
+                            </a>
+                            <button type="button" class="admin-menu-btn danger" id="btn-admin-logout" role="menuitem">
+                                <i class="fas fa-power-off"></i> Logout
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Tab 1: Analytics Panel -->
-            <section id="panel-analytics" class="tab-panel active">
+            <!-- Tab 1: Overview Panel -->
+            <section id="panel-overview" class="tab-panel active">
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-info">
-                            <h3>Total Sales</h3>
-                            <div id="stat-sales">₹0</div>
+                            <h3>Today's Sales</h3>
+                            <div class="stat-val" id="stat-today-sales">₹0</div>
+                            <div class="stat-sub" id="stat-total-sales-sub">Total: ₹0</div>
                         </div>
                         <div class="stat-icon sales"><i class="fas fa-wallet"></i></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
                             <h3>Total Orders</h3>
-                            <div id="stat-orders">0</div>
+                            <div class="stat-val" id="stat-total-orders">0</div>
+                            <div class="stat-sub" id="stat-delivered-sub">Delivered: 0</div>
                         </div>
-                        <div class="stat-icon orders"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="stat-icon orders"><i class="fas fa-shopping-bag"></i></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
-                            <h3>Approved Reviews</h3>
-                            <div id="stat-reviews">0</div>
+                            <h3>Pending Orders</h3>
+                            <div class="stat-val" id="stat-pending-orders">0</div>
+                            <div class="stat-sub">Processing / Packed</div>
                         </div>
-                        <div class="stat-icon reviews"><i class="fas fa-comment-dots"></i></div>
+                        <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
-                            <h3>Active Coupons</h3>
-                            <div id="stat-coupons">0</div>
+                            <h3>New Customers</h3>
+                            <div class="stat-val" id="stat-new-customers">0</div>
+                            <div class="stat-sub" id="stat-total-customers-sub">Total: 0 (7d new)</div>
                         </div>
-                        <div class="stat-icon coupons"><i class="fas fa-tags"></i></div>
+                        <div class="stat-icon customers"><i class="fas fa-user-plus"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Low-Stock Items</h3>
+                            <div class="stat-val" id="stat-low-stock">0</div>
+                            <div class="stat-sub" id="stat-out-of-stock-sub">Out of stock: 0</div>
+                        </div>
+                        <div class="stat-icon lowstock"><i class="fas fa-exclamation-triangle"></i></div>
                     </div>
                 </div>
-                <div class="analytics-visuals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin-bottom: 20px;">
-                    <div class="visual-card">
-                        <h3 style="margin-top:0; margin-bottom:15px; font-size: 1.1rem; color: var(--text-primary);">Orders Over Time</h3>
-                        <div style="position: relative; height: 220px; width: 100%;">
-                            <canvas id="ordersChart"></canvas>
+
+                <!-- Revenue Chart with 7/30-day toggle -->
+                <div class="visual-card">
+                    <div class="visual-card-header">
+                        <h3>Revenue Trend</h3>
+                        <div class="range-toggle-group" role="group" aria-label="Revenue Time Range">
+                            <button type="button" class="range-toggle-btn active" id="rev-range-7" data-days="7">7 Days</button>
+                            <button type="button" class="range-toggle-btn" id="rev-range-30" data-days="30">30 Days</button>
                         </div>
                     </div>
-                    <div class="visual-card">
-                        <h3 style="margin-top:0; margin-bottom:15px; font-size: 1.1rem; color: var(--text-primary);">Sales By Category</h3>
-                        <div style="position: relative; height: 220px; width: 100%; display: flex; justify-content: center;">
-                            <canvas id="salesCategoryChart"></canvas>
-                        </div>
+                    <div style="position: relative; height: 260px; width: 100%; min-width: 0;">
+                        <canvas id="revenueChart"></canvas>
                     </div>
                 </div>
-                
-                <div class="visual-card" style="margin-bottom: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
-                    <div>
-                        <h3 style="margin-top:0; font-size: 1.1rem; color: var(--text-primary);">Quick Database Stats</h3>
-                        <div style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom:1px solid var(--border-color); font-size:0.9rem; color: var(--text-secondary);">
-                            <span>Total Registered Users</span>
-                            <strong id="quick-users-count" style="color: var(--text-primary);">1</strong>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom:1px solid var(--border-color); font-size:0.9rem; color: var(--text-secondary);">
-                            <span>Products Catalogued</span>
-                            <strong id="quick-catalog-count" style="color: var(--text-primary);">0</strong>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; padding: 10px 0; font-size:0.9rem; color: var(--text-secondary);">
-                            <span>Simulated Payment Success</span>
-                            <strong style="color:var(--success-color);">90%</strong>
-                        </div>
+
+                <!-- Top 5 Selling Products / Recent 5 Orders / Low-Stock List -->
+                <div class="overview-lists-grid">
+                    <div class="visual-card">
+                        <h3>Top 5 Selling Products</h3>
+                        <div class="overview-mini-list" id="overview-top-products"></div>
                     </div>
-                    <div style="background:var(--bg-hover); padding:15px; border-radius:8px; font-size:0.8rem; color:var(--text-secondary); line-height:1.4; display:flex; align-items:center;">
-                        <div>
-                            <i class="fas fa-lightbulb" style="color:var(--secondary-color); margin-right: 5px;"></i> <strong>Pro Tip:</strong> Simulated OTP verification allows checkout bypass for QA automation. Use code <strong>123456</strong> for instantaneous order confirmation.
-                        </div>
+                    <div class="visual-card">
+                        <h3>Recent 5 Orders</h3>
+                        <div class="overview-mini-list" id="overview-recent-orders"></div>
+                    </div>
+                    <div class="visual-card">
+                        <h3 id="overview-low-stock-heading">Low-Stock Alert (&le; 10)</h3>
+                        <div class="overview-mini-list" id="overview-low-stock"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- Tab 2: Products List Panel -->
+            <!-- Tab 2: Products Panel -->
             <section id="panel-products" class="tab-panel">
+                <div class="admin-toolbar">
+                    <input type="search" id="prod-search" class="toolbar-search" placeholder="Search by product name, brand, or ID...">
+                    <select id="prod-filter-category" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                    </select>
+                    <select id="prod-filter-stock" aria-label="Filter by stock status">
+                        <option value="">All Stock</option>
+                        <option value="in">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock (0)</option>
+                        <option value="upcoming">Coming Soon</option>
+                    </select>
+                    <select id="prod-filter-source" aria-label="Filter by source">
+                        <option value="">All Sources</option>
+                        <option value="admin">Added by admin</option>
+                    </select>
+                </div>
                 <div class="visual-card" style="padding:0; overflow:hidden;">
                     <div class="table-responsive">
                         <table id="products-table">
                             <thead>
                                 <tr>
                                     <th>Image</th>
-                                    <th>Name</th>
+                                    <th>Product</th>
                                     <th>Category</th>
                                     <th>Price</th>
+                                    <th>Original</th>
                                     <th>Stock</th>
+                                    <th>Flags</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <!-- Populated dynamically by JS -->
-                            </tbody>
+                            <tbody></tbody>
                         </table>
                     </div>
+                    <div class="pagination-bar" id="products-pagination"></div>
                 </div>
             </section>
 
-            <!-- Tab 3: Manage Orders Panel -->
+            <!-- Tab 3: Orders Panel -->
             <section id="panel-orders" class="tab-panel">
+                <div class="admin-toolbar">
+                    <input type="search" id="order-search" class="toolbar-search" placeholder="Search by Order ID, customer name, or phone...">
+                    <select id="order-filter-status" aria-label="Filter by order status">
+                        <option value="">All Statuses</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Packed">Packed</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                    <input type="date" id="order-date-from" aria-label="From date" title="From date">
+                    <input type="date" id="order-date-to" aria-label="To date" title="To date">
+                    <button type="button" class="btn-sm" id="order-clear-filters"><i class="fas fa-undo"></i> Reset</button>
+                </div>
                 <div class="visual-card" style="padding:0; overflow:hidden;">
                     <div class="table-responsive">
                         <table id="orders-table">
@@ -724,34 +1210,52 @@
                                 <tr>
                                     <th>Order ID</th>
                                     <th>Date</th>
-                                    <th>Customer Phone</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
                                     <th>Grand Total</th>
-                                    <th>Current Status</th>
-                                    <th>Actions / Dispatch Update</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <!-- Populated dynamically by JS -->
-                            </tbody>
+                            <tbody></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- Tab 4: Reviews Moderation Panel -->
-            <section id="panel-reviews" class="tab-panel">
-                <div id="reviews-moderation-list">
-                    <!-- Populated dynamically by JS -->
+            <!-- Tab 4: Customers Panel -->
+            <section id="panel-customers" class="tab-panel">
+                <div class="admin-toolbar">
+                    <input type="search" id="customer-search" class="toolbar-search" placeholder="Search customers by name or phone...">
+                </div>
+                <div class="visual-card" style="padding:0; overflow:hidden;">
+                    <div class="table-responsive">
+                        <table id="customers-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Joined</th>
+                                    <th>Orders</th>
+                                    <th>Total Spent</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
-            <!-- Tab 5: Coupon Codes Panel -->
+            <!-- Tab 5: Coupons Panel -->
             <section id="panel-coupons" class="tab-panel">
                 <div class="coupon-layout">
-                    <!-- Create Coupon Card -->
+                    <!-- Create / Edit Coupon Card -->
                     <div class="visual-card">
-                        <h3>Create New Coupon</h3>
+                        <h3 id="coupon-form-title" style="margin-bottom: 16px;">Create New Coupon</h3>
                         <form id="coupon-form">
+                            <input type="hidden" id="coupon-edit-original-code" value="">
                             <div class="form-group">
                                 <label for="coupon-code">Coupon Code</label>
                                 <input type="text" id="coupon-code" placeholder="e.g. MONSOON30" required style="text-transform: uppercase;">
@@ -762,37 +1266,277 @@
                                     <option value="percent">Percent Discount (%)</option>
                                     <option value="flat">Flat Discount (₹)</option>
                                     <option value="freeship">Free Shipping Override</option>
+                                    <option value="first_order">First Order Flat (₹)</option>
                                 </select>
                             </div>
                             <div class="form-group" id="coupon-val-group">
                                 <label for="coupon-value">Discount Value</label>
                                 <input type="number" id="coupon-value" min="0" placeholder="e.g. 20" required>
                             </div>
-                            <div class="form-group">
-                                <label for="coupon-min-cart">Minimum Purchase Value (₹)</label>
-                                <input type="number" id="coupon-min-cart" min="0" value="0" placeholder="e.g. 499">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="coupon-min-cart">Min Cart (₹)</label>
+                                    <input type="number" id="coupon-min-cart" min="0" value="0" placeholder="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="coupon-expiry">Expiry Date</label>
+                                    <input type="date" id="coupon-expiry">
+                                </div>
                             </div>
-                            <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;"><i class="fas fa-plus"></i> Generate Coupon</button>
+                            <div class="checkbox-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="coupon-active" checked>
+                                    <span>Active</span>
+                                </label>
+                            </div>
+                            <div style="display:flex; gap:10px;">
+                                <button type="submit" class="btn-primary" id="coupon-submit-btn" style="flex:1; padding: 11px;"><i class="fas fa-plus"></i> Save Coupon</button>
+                                <button type="button" class="btn-secondary hidden" id="coupon-cancel-edit" style="padding: 11px;">Cancel</button>
+                            </div>
                         </form>
                     </div>
-                    
-                    <!-- Active Coupons Table -->
+
+                    <!-- Coupons Table -->
                     <div class="visual-card" style="padding:0; overflow:hidden;">
                         <div class="table-responsive">
                             <table id="coupons-table">
                                 <thead>
                                     <tr>
                                         <th>Code</th>
-                                        <th>Details</th>
-                                        <th>Rules</th>
+                                        <th>Type</th>
+                                        <th>Discount</th>
+                                        <th>Min Cart</th>
+                                        <th>Expiry</th>
+                                        <th>Usage</th>
+                                        <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <!-- Populated dynamically by JS -->
-                                </tbody>
+                                <tbody></tbody>
                             </table>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 6: Reviews Panel -->
+            <section id="panel-reviews" class="tab-panel">
+                <div class="admin-toolbar">
+                    <select id="review-filter-product" aria-label="Filter reviews by product" class="toolbar-search">
+                        <option value="">All Products</option>
+                    </select>
+                    <select id="review-filter-rating" aria-label="Filter reviews by rating">
+                        <option value="">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                    <select id="review-filter-visibility" aria-label="Filter reviews by visibility">
+                        <option value="">All Visibility</option>
+                        <option value="visible">Visible</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+                <div id="reviews-moderation-list"></div>
+            </section>
+
+            <!-- Tab 7: Inventory Panel -->
+            <section id="panel-inventory" class="tab-panel">
+                <div class="visual-card" style="margin-bottom: 20px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+                        <div>
+                            <h3 style="margin:0 0 4px 0;">Low-Stock Alert Threshold</h3>
+                            <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">Active products at or below this quantity trigger Low-Stock alerts across Inventory and Overview.</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <input type="number" id="inv-threshold-input" min="1" max="999" value="10" aria-label="Low-stock threshold" style="width:90px; padding:8px 10px; border:1px solid var(--border-color); border-radius:6px; background:var(--surface-color); color:var(--text-primary); font-weight:600;">
+                            <button type="button" class="btn-primary" id="inv-threshold-save">Save Threshold</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-toolbar">
+                    <input type="search" id="inv-search" class="toolbar-search" placeholder="Search inventory by name, brand, or ID...">
+                    <select id="inv-filter-category" aria-label="Filter inventory by category">
+                        <option value="">All Categories</option>
+                    </select>
+                    <label class="checkbox-label" style="background:var(--bg-card); padding:8px 14px; border:1px solid var(--border-color); border-radius:8px; min-height:40px; box-sizing:border-box;">
+                        <input type="checkbox" id="inv-low-only">
+                        <span>Low stock only</span>
+                    </label>
+                </div>
+
+                <div class="visual-card" style="padding:0; overflow:hidden;">
+                    <div class="table-responsive">
+                        <table id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Stock Qty</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 8: Categories Panel -->
+            <section id="panel-categories" class="tab-panel">
+                <div class="coupon-layout">
+                    <div class="visual-card">
+                        <h3 id="cat-form-title" style="margin-bottom: 16px;">Add Category</h3>
+                        <form id="category-form">
+                            <input type="hidden" id="cat-edit-index" value="">
+                            <div class="form-group">
+                                <label for="cat-name">Category Name *</label>
+                                <input type="text" id="cat-name" required placeholder="e.g. Sports &amp; Outdoors">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cat-icon">Font Awesome Icon</label>
+                                    <input type="text" id="cat-icon" value="fas fa-tag" placeholder="e.g. fas fa-laptop">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cat-image">Thumbnail URL</label>
+                                    <input type="text" id="cat-image" placeholder="https://...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cat-tagline">Tagline</label>
+                                <input type="text" id="cat-tagline" placeholder="Short category description">
+                            </div>
+                            <div class="form-group">
+                                <label for="cat-subcategories">Subcategories (comma-separated)</label>
+                                <textarea id="cat-subcategories" rows="3" placeholder="e.g. Smartphones, Chargers, Cases"></textarea>
+                            </div>
+                            <div style="display:flex; gap:10px;">
+                                <button type="submit" class="btn-primary" id="cat-submit-btn" style="flex:1; padding: 11px;">Save Category</button>
+                                <button type="button" class="btn-secondary hidden" id="cat-cancel-edit" style="padding: 11px;">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="visual-card" style="padding:0; overflow:hidden;">
+                        <div class="table-responsive">
+                            <table id="categories-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Category</th>
+                                        <th>Subcategories</th>
+                                        <th>Products</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 9: Reports Panel -->
+            <section id="panel-reports" class="tab-panel">
+                <div class="admin-toolbar">
+                    <label style="font-size:0.84rem; font-weight:600; color:var(--text-secondary);">From: <input type="date" id="report-date-from" aria-label="Report start date"></label>
+                    <label style="font-size:0.84rem; font-weight:600; color:var(--text-secondary);">To: <input type="date" id="report-date-to" aria-label="Report end date"></label>
+                    <button type="button" class="btn-primary" id="report-apply-btn"><i class="fas fa-filter"></i> Generate</button>
+                    <button type="button" class="btn-sm" id="report-preset-7">7 Days</button>
+                    <button type="button" class="btn-sm" id="report-preset-30">30 Days</button>
+                    <button type="button" class="btn-sm" id="report-preset-all">All Time</button>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom:20px;">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Orders in Range</h3>
+                            <div class="stat-val" id="rep-total-orders">0</div>
+                        </div>
+                        <div class="stat-icon orders"><i class="fas fa-receipt"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Net Revenue</h3>
+                            <div class="stat-val" id="rep-total-revenue">₹0</div>
+                            <div class="stat-sub">Excludes Cancelled/Returned</div>
+                        </div>
+                        <div class="stat-icon sales"><i class="fas fa-rupee-sign"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Avg. Order Value</h3>
+                            <div class="stat-val" id="rep-aov">₹0</div>
+                        </div>
+                        <div class="stat-icon customers"><i class="fas fa-calculator"></i></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Delivered Orders</h3>
+                            <div class="stat-val" id="rep-delivered-count">0</div>
+                        </div>
+                        <div class="stat-icon pending"><i class="fas fa-check-double"></i></div>
+                    </div>
+                </div>
+
+                <div class="visual-card">
+                    <div class="visual-card-header">
+                        <h3>Sales Trend for Selected Range</h3>
+                    </div>
+                    <div style="position: relative; height: 260px; width: 100%; min-width: 0;">
+                        <canvas id="reportsChart"></canvas>
+                    </div>
+                    <div id="report-empty-notice" class="hidden" style="text-align:center; padding:16px; color:var(--text-secondary); font-size:0.88rem;">
+                        No orders found in the selected date range.
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="visual-card" style="padding:0; overflow:hidden;">
+                        <div style="padding:16px 20px; border-bottom:1px solid var(--border-color);"><h3 style="margin:0;">Breakdown by Status</h3></div>
+                        <div class="table-responsive">
+                            <table id="report-status-table">
+                                <thead>
+                                    <tr><th>Status</th><th>Orders</th><th>Total Value</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="visual-card" style="padding:0; overflow:hidden;">
+                        <div style="padding:16px 20px; border-bottom:1px solid var(--border-color);"><h3 style="margin:0;">Top Products in Range</h3></div>
+                        <div class="table-responsive">
+                            <table id="report-top-products-table">
+                                <thead>
+                                    <tr><th>Product</th><th>Units Sold</th><th>Revenue</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 10: Activity Log Panel -->
+            <section id="panel-activity" class="tab-panel">
+                <div class="visual-card" style="padding:0; overflow:hidden;">
+                    <div class="table-responsive">
+                        <table id="activity-log-table">
+                            <thead>
+                                <tr>
+                                    <th>When</th>
+                                    <th>Who</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -800,41 +1544,67 @@
         </main>
     </div>
 
-    <!-- Product Creation/Modification Modal -->
+    <!-- Product Add/Edit Modal -->
     <div id="product-modal" class="modal hidden">
         <div class="modal-content">
-            <h3 id="modal-title">Add / Edit Product</h3>
+            <h3 id="modal-title">Add New Product</h3>
             <form id="product-form">
                 <input type="hidden" id="prod-id">
-                <div class="form-group">
-                    <label for="prod-name">Name</label>
-                    <input type="text" id="prod-name" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-name">Product Name</label>
+                        <input type="text" id="prod-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-brand">Brand</label>
+                        <input type="text" id="prod-brand" placeholder="e.g. SriMart" required>
+                    </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="prod-category">Category</label>
-                        <select id="prod-category" required>
-                            <!-- Populated dynamically -->
-                        </select>
+                        <select id="prod-category" required></select>
                     </div>
                     <div class="form-group">
-                        <label for="prod-stock">Stock</label>
+                        <label for="prod-stock">Stock Quantity</label>
                         <input type="number" id="prod-stock" required min="0">
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="prod-price">Original Price (₹)</label>
-                        <input type="number" id="prod-price" required min="1">
+                        <label for="prod-discount">Selling Price (₹)</label>
+                        <input type="number" id="prod-discount" required min="0" step="any">
                     </div>
                     <div class="form-group">
-                        <label for="prod-discount">Discounted Price (₹)</label>
-                        <input type="number" id="prod-discount" min="1">
+                        <label for="prod-price">Original Price / MRP (₹)</label>
+                        <input type="number" id="prod-price" min="0" step="any" placeholder="Defaults to selling price">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="prod-image">Image URL</label>
-                    <input type="text" id="prod-image" placeholder="https://..." required>
+                    <label for="prod-image">Image URL (or upload file below, max 300 KB)</label>
+                    <input type="text" id="prod-image" placeholder="https://... or uploaded base64">
+                </div>
+                <div class="form-group">
+                    <label for="prod-image-file">Upload Product Image (optional)</label>
+                    <input type="file" id="prod-image-file" accept="image/*">
+                    <div id="prod-image-preview-wrap" class="hidden" style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+                        <img id="prod-image-preview" src="" alt="Preview" style="width:56px; height:56px; object-fit:cover; border-radius:6px; border:1px solid var(--border-color);">
+                        <button type="button" class="btn-sm" id="prod-clear-image">Clear Uploaded</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="prod-description">Description</label>
+                    <textarea id="prod-description" rows="3" placeholder="Enter product details..."></textarea>
+                </div>
+                <div class="checkbox-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="prod-featured">
+                        <span>Featured Product</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="prod-deal">
+                        <span>Deal of the Day</span>
+                    </label>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" id="btn-cancel">Cancel</button>
@@ -844,9 +1614,59 @@
         </div>
     </div>
 
+    <!-- Order Detail Slide-Over Drawer -->
+    <div id="order-drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="order-detail-drawer" class="order-detail-drawer" aria-hidden="true">
+        <div class="order-drawer-header">
+            <h3 id="drawer-order-title" style="margin:0; font-size:1.15rem;">Order Details</h3>
+            <button type="button" class="btn-sm" id="btn-close-order-drawer" aria-label="Close Drawer"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="order-drawer-body" id="order-drawer-body"></div>
+        <div class="order-drawer-footer">
+            <button type="button" class="btn-secondary" id="btn-close-order-drawer-footer">Close</button>
+            <button type="button" class="btn-primary" id="btn-print-invoice"><i class="fas fa-print"></i> Print Invoice</button>
+        </div>
+    </aside>
+
+    <!-- Customer Orders Modal -->
+    <div id="customer-orders-modal" class="modal hidden">
+        <div class="modal-content" style="width: 620px; max-width: 100%;">
+            <h3 id="customer-orders-modal-title">Customer Orders</h3>
+            <div id="customer-orders-modal-body"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="btn-close-customer-orders">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Admin Password Modal -->
+    <div id="change-password-modal" class="modal hidden">
+        <div class="modal-content" style="width: 420px; max-width: 100%;">
+            <h3>Change Admin Password</h3>
+            <form id="change-password-form">
+                <div class="form-group">
+                    <label for="cp-current">Current Password</label>
+                    <input type="password" id="cp-current" required>
+                </div>
+                <div class="form-group">
+                    <label for="cp-new">New Password</label>
+                    <input type="password" id="cp-new" required placeholder="Min 8 chars with number/symbol">
+                </div>
+                <div class="form-group">
+                    <label for="cp-confirm">Confirm New Password</label>
+                    <input type="password" id="cp-confirm" required>
+                </div>
+                <div id="cp-error" style="color:var(--error-color); font-size:0.84rem; margin-bottom:10px; font-weight:600;"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="btn-cancel-cp">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- JS Files -->
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
     <script src="../js/data.js"></script>
     <script src="../js/core/storage.js"></script>
     <script src="../js/core/state.js"></script>
@@ -854,10 +1674,11 @@
     <script src="../js/core/recommendations.js"></script>
     <script src="../js/core/calculations.js"></script>
     <script src="../js/core/filters.js"></script>
+    <script src="../js/core/adminApi.js"></script>
     <script src="../js/components/productCard.js"></script>
-    <script src="../js/features/chat.js"></script>
     <script src="../js/features/theme.js"></script>
     <script src="../js/features/formValidation.js"></script>
+    <script src="../js/features/auth.js"></script>
     <script src="../js/features/admin.js"></script>
 </body>
 </html>

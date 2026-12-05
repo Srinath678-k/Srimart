@@ -3,33 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Details - SriMart</title>
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Product Details - SriMart</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Files -->
-    <link rel="stylesheet" href="../css/style.css?v=8">
-    <link rel="stylesheet" href="../css/navbar.css?v=8">
-    <link rel="stylesheet" href="../css/home.css?v=8"> <!-- For related cards layout -->
-    <link rel="stylesheet" href="../css/product-details.css?v=8">
-    <link rel="stylesheet" href="../css/responsive.css?v=8">
-    <link rel="stylesheet" href="../css/auth.css?v=8"> <!-- For toast -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/home.css"> <!-- For related cards layout -->
+    <link rel="stylesheet" href="../css/product-details.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/auth.css"> <!-- For toast -->
 
     <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
     <meta property="og:title" content="SriMart E-commerce">
     <meta property="og:description" content="Shop the latest trends at SriMart.">
     <meta property="og:type" content="website">
     <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0B6E4F">
 </head>
-<body>
+<body class="product-page">
 
     <!-- Sticky Navbar -->
     <header class="header" id="header">
         <div class="container header-container">
             <div class="logo-container">
-                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
                 <a href="../index.html" class="logo">
                     <i class="fas fa-shopping-bag logo-icon"></i>
                     <span class="logo-text"><b>Sri</b>Mart</span>
@@ -43,26 +45,19 @@
                 <div class="search-suggestions" id="search-suggestions"></div>
             </div>
             <nav class="nav-links" id="nav-links">
-                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
-                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
-                    <i class="fas fa-arrow-left"></i>
-                    <span>Back</span>
-                </a>
                 <a href="login.html" class="nav-item" id="nav-login"><i class="fas fa-user"></i><span>Login</span></a>
-                <a href="wishlist.html" class="nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
                 <a href="cart.html" class="nav-item">
                     <i class="fas fa-shopping-cart"></i><span>Cart</span>
-                    <span class="cart-badge" id="cart-badge">0</span>
+                    <span class="cart-badge" id="cart-badge"></span>
                 </a>
-                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
             </nav>
         </div>
     </header>
 
     <main class="container product-details-container">
         <!-- Breadcrumb -->
-        <div style="margin-bottom: 20px; font-size: 0.9rem; color: var(--text-secondary);">
-            <a href="../index.html">Home</a> &gt; <a href="products.html">Products</a> &gt; <span id="breadcrumb-name">Loading...</span>
+        <div id="product-breadcrumb-container" class="breadcrumb" style="margin-bottom: 20px; font-size: 0.9rem; color: var(--text-secondary);">
+            <a href="../index.html">Home</a> &gt; <a href="products.html">Products</a> &gt; <span id="breadcrumb-name" class="skeleton skeleton-breadcrumb">&nbsp;</span>
         </div>
 
         <!-- Product Main Info -->
@@ -72,36 +67,42 @@
                 <div class="thumbnail-list" id="thumbnail-list">
                     <!-- Thumbnails injected via JS -->
                 </div>
-                <div class="main-image-container">
-                    <img id="main-image" class="main-image" src="" alt="Product Image">
+                <div class="main-image-container skeleton" id="main-image-wrapper">
+                    <div class="gallery-image-track" id="gallery-image-track">
+                        <div class="gallery-slide active">
+                            <img id="main-image" class="main-image" src="" alt="Product Image" style="display:none;">
+                        </div>
+                    </div>
                 </div>
+                <div class="gallery-dots" id="gallery-dots" aria-label="Product images"></div>
             </div>
 
             <!-- Info -->
             <div class="product-info-section">
-                <div id="product-brand" style="font-size:0.95rem; color:var(--text-secondary); text-transform:uppercase; font-weight:600; margin-bottom:5px;">Loading...</div>
-                <h1 id="product-title" style="margin-top:0;">Loading...</h1>
+                <div id="product-brand" class="skeleton skeleton-brand">&nbsp;</div>
+                <h1 id="product-title" class="skeleton skeleton-title">&nbsp;</h1>
                 
-                <div class="rating-summary" style="margin-bottom:15px; display:flex; align-items:center; gap:10px;">
-                    <div class="rating-badge" style="display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:12px; background:var(--success-color); color:white; font-weight:600; font-size:0.85rem;"><span id="product-rating-badge">0</span> <i class="fas fa-star" style="font-size:0.7rem;"></i></div>
-                    <span style="color: var(--text-secondary); font-size:0.9rem;" id="product-review-count">0 Ratings</span>
+                <div class="rating-summary">
+                    <div class="rating-badge skeleton skeleton-badge" id="product-rating-badge">&nbsp;</div>
+                    <span style="color: var(--text-secondary); font-size:0.9rem;" id="product-review-count">&nbsp;</span>
                     <span style="color:var(--border-color);">|</span>
-                    <span id="product-category-text" style="font-size:0.9rem; font-weight:500; color:var(--text-secondary);">Loading...</span>
+                    <span id="product-category-text" class="skeleton skeleton-category">&nbsp;</span>
                 </div>
                 
                 <div class="price-block">
                     <div class="price-container">
-                        <span class="current-price" id="current-price">₹0</span>
-                        <span class="original-price" id="original-price">₹0</span>
-                        <span class="discount-badge" id="discount-badge">0% off</span>
+                        <span class="current-price skeleton skeleton-price" id="current-price">&nbsp;</span>
+                        <span class="original-price" id="original-price" style="display:none;"></span>
+                        <span class="discount-badge" id="discount-badge" style="display:none;"></span>
                     </div>
                 </div>
 
-                <div class="stock-status" id="stock-status">Checking stock...</div>
+                <div class="stock-status" id="stock-status"></div>
 
-                <div class="action-buttons" style="margin-top:20px; display:flex; gap:15px; align-items:center;">
-                    <button class="btn-large btn-add-cart" id="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
-                    <button class="btn-wishlist-large" id="wishlist-btn-large" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                <div class="action-buttons product-action-buttons">
+                    <button type="button" class="btn-large btn-add-cart" id="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button type="button" class="btn-large btn-buy-now buy-now-btn" id="buy-now-btn"><i class="fas fa-bolt"></i> Buy Now</button>
+                    <button type="button" class="btn-wishlist-large" id="wishlist-btn-large" title="Add to Wishlist"><i class="far fa-heart"></i></button>
                 </div>
             </div>
         </div>
@@ -109,9 +110,9 @@
         <!-- Tabs Section -->
         <div class="tabs-container">
             <div class="tabs-header">
-                <button class="tab-btn active" data-target="tab-desc">Description</button>
-                <button class="tab-btn" data-target="tab-specs">Specifications</button>
-                <button class="tab-btn" data-target="tab-reviews">Reviews</button>
+                <button type="button" class="tab-btn active" data-target="tab-desc">Description</button>
+                <button type="button" class="tab-btn" data-target="tab-specs">Specifications</button>
+                <button type="button" class="tab-btn" data-target="tab-reviews">Reviews</button>
             </div>
             
             <div class="tab-content active" id="tab-desc">
@@ -142,7 +143,7 @@
                         <div class="write-review-block">
                             <h3>Share your thoughts</h3>
                             <p>If you've used this product, share your review with other customers.</p>
-                            <button class="btn-primary" id="write-review-btn">Write a Review</button>
+                            <button type="button" class="btn-primary" id="write-review-btn">Write a Review</button>
                         </div>
                     </div>
                     
@@ -177,7 +178,7 @@
                                     <button type="button" id="remove-photo-btn"><i class="fas fa-times"></i></button>
                                 </div>
                             </div>
-                            <div class="form-actions" style="margin-top: 15px; display: flex; gap: 10px;">
+                            <div class="form-actions product-review-form-actions">
                                 <button type="button" class="btn-secondary" id="cancel-review-btn">Cancel</button>
                                 <button type="submit" class="btn-primary">Submit Review</button>
                             </div>
@@ -185,7 +186,7 @@
                     </div>
 
                     <div class="reviews-list-section">
-                        <div class="reviews-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div class="reviews-header product-review-header">
                             <h3>Customer Reviews</h3>
                             <select id="review-sort" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-color);">
                                 <option value="newest">Newest First</option>
@@ -205,33 +206,35 @@
         <!-- Related Products -->
         <div class="related-products">
             <h2 style="margin-bottom: 20px; font-size: 1.5rem;">Similar Products</h2>
-            <div class="product-grid" id="related-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="product-grid" id="related-grid">
                 <!-- Products injected via JS -->
             </div>
         </div>
     </main>
 
+    <div class="mobile-product-action-bar" id="mobile-product-action-bar" hidden></div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-col">
-                <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
-                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
-                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                <a href="../index.html" class="logo footer-logo">
+                    <i class="fas fa-shopping-bag logo-icon footer-logo-icon"></i>
+                    <span class="logo-text footer-logo-text"><b>Sri</b>Mart</span>
                 </a>
-                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                <p class="footer-desc">
                     Your one-stop destination for everything you need. Shop smart, shop SriMart.
                 </p>
                 <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/srinath678-k" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/srinath007" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com/bros_cutz_ss" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div class="footer-col">
                 <h3>Quick Links</h3>
                 <ul>
+                    <li><a href="deals.html">Hot Deals</a></li>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="products.html">Products</a></li>
                     <li><a href="store-locator.html">Store Locator</a></li>
@@ -253,20 +256,20 @@
             </div>
             <div class="footer-col newsletter-col">
                 <h3>Stay in the Loop</h3>
-                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter to get updates on our latest offers!</p>
-                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
-                    <input type="email" id="newsletter-email" placeholder="Enter your email" required style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
-                    <button type="submit" class="btn-primary" style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+                <p class="footer-newsletter-text">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required class="newsletter-input">
+                    <button type="submit" class="btn-primary newsletter-submit-btn"><i class="fas fa-paper-plane"></i></button>
                 </form>
-                <div class="payment-methods" style="margin-top: 20px;">
-                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
-                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
-                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
-                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                <div class="payment-methods">
+                    <p class="payment-methods-title">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa payment-icon"></i>
+                    <i class="fab fa-cc-mastercard payment-icon"></i>
+                    <i class="fab fa-cc-paypal payment-icon"></i>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+        <div class="footer-bottom">
             <p>&copy; 2026 SriMart. All Rights Reserved.</p>
         </div>
     </footer>
@@ -294,7 +297,7 @@
         <a href="cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
             <div class="bottom-icon-wrap">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
+                <span class="bottom-badge" id="bottom-cart-badge"></span>
             </div>
             <span>Cart</span>
         </a>

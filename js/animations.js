@@ -1,4 +1,15 @@
-document.addEventListener('DOMContentLoaded', () => {
+const imageFallbackDataUri = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"%3E%3Crect width="160" height="120" fill="%23f1f3f5"/%3E%3Cpath d="M40 80l22-24 16 17 12-12 30 31H40z" fill="%23cbd5e1"/%3E%3Ccircle cx="105" cy="40" r="9" fill="%23cbd5e1"/%3E%3C/svg%3E';
+
+window.addEventListener('error', (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) return;
+    image.dataset.fallbackApplied = 'true';
+    image.onerror = null;
+    image.removeAttribute('onerror');
+    image.src = imageFallbackDataUri;
+}, true);
+
+const initializeAnimations = () => {
     const style = document.createElement('style');
     style.textContent = `
         @keyframes pageEnter {
@@ -37,7 +48,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     `;
-    document.head.appendChild(style);
+    const head = document.head || (document.getElementsByTagName && document.getElementsByTagName('head')[0]) || document.documentElement;
+    if (head && typeof head.appendChild === 'function') {
+        head.appendChild(style);
+    }
 
     const mainEl = document.querySelector('main');
     if (mainEl) {
@@ -53,8 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                // Optional: stop observing once animated
-                // observer.unobserve(entry.target);
             }
         });
     }, {
@@ -88,4 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     contentObserver.observe(document.body, { childList: true, subtree: true });
-});
+};
+
+if (document.currentScript?.dataset.fallbackOnly !== 'true') {
+    document.addEventListener('DOMContentLoaded', initializeAnimations);
+}

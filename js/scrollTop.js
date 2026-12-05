@@ -3,33 +3,58 @@ function initScrollTop() {
 
     // Create scroll to top button
     const scrollBtn = document.createElement('button');
+    scrollBtn.type = 'button';
     scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     scrollBtn.className = 'scroll-top-btn';
     scrollBtn.setAttribute('aria-label', 'Scroll to top');
+    scrollBtn.setAttribute('aria-hidden', 'true');
+    scrollBtn.setAttribute('tabindex', '-1');
     
     // Append button to body (styles are managed via CSS .scroll-top-btn)
-    document.body.appendChild(scrollBtn);
+    if (document.body) {
+        document.body.appendChild(scrollBtn);
+    } else {
+        return;
+    }
 
-    // Show/hide based on scroll
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) {
-            scrollBtn.style.display = 'flex';
-            setTimeout(() => { scrollBtn.style.opacity = '1'; }, 10);
+    let isTicking = false;
+
+    function updateVisibility() {
+        const isVisible = (window.scrollY || window.pageYOffset || 0) > 800;
+        if (isVisible) {
+            scrollBtn.classList.add('is-visible');
+            scrollBtn.setAttribute('aria-hidden', 'false');
+            scrollBtn.removeAttribute('tabindex');
         } else {
-            scrollBtn.style.opacity = '0';
-            setTimeout(() => {
-                if (window.scrollY <= 300) scrollBtn.style.display = 'none';
-            }, 300);
+            scrollBtn.classList.remove('is-visible');
+            scrollBtn.setAttribute('aria-hidden', 'true');
+            scrollBtn.setAttribute('tabindex', '-1');
         }
-    });
+        isTicking = false;
+    }
 
-    // Scroll to top on click
-    scrollBtn.addEventListener('click', () => {
+    // Show/hide based on scroll, throttled with requestAnimationFrame
+    window.addEventListener('scroll', () => {
+        if (!isTicking) {
+            window.requestAnimationFrame(updateVisibility);
+            isTicking = true;
+        }
+    }, { passive: true });
+
+    // Scroll to top on click, ignore clicks while hidden
+    scrollBtn.addEventListener('click', (e) => {
+        if (!scrollBtn.classList.contains('is-visible')) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
     });
+
+    updateVisibility();
 }
 
 if (document.readyState === 'loading') {

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Order Confirmed - SriMart</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <meta name="description" content="Thank you for your order on SriMart. Your order has been placed successfully.">
+    <meta property="og:title" content="Order Confirmed - SriMart E-commerce">
+    <meta property="og:description" content="SriMart Order Confirmation">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0B6E4F">
+    <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <a href="login.html" class="nav-item" id="nav-login"><i class="fas fa-user"></i><span>Login</span></a>
+                <a href="cart.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                    <span class="cart-badge" id="cart-badge"></span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px; max-width: 800px;">
+        <!-- Friendly Not Found State -->
+        <div id="order-not-found-card" class="hidden" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px 24px; text-align: center; box-shadow: var(--shadow-md);">
+            <div style="width: 76px; height: 76px; background: rgba(211, 47, 47, 0.1); color: var(--error-color); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 18px;">
+                <i class="fas fa-search"></i>
+            </div>
+            <h1 style="margin: 0 0 10px 0; font-size: 1.65rem; color: var(--text-primary);">Order Not Found</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;" id="order-not-found-msg">We couldn't find a matching order in your account. Check your order history or continue shopping.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="profile.html#orders" class="btn-primary" style="padding: 12px 24px; min-height: 44px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-box"></i> My Orders
+                </a>
+                <a href="products.html" class="btn-outline" style="padding: 12px 24px; min-height: 44px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <div id="order-success-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 36px 24px; text-align: center; box-shadow: var(--shadow-md);">
+            <div style="width: 80px; height: 80px; background: rgba(11, 110, 79, 0.1); color: var(--primary-color); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 20px;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1 style="margin: 0 0 10px 0; font-size: 1.8rem; color: var(--text-primary);">Order Confirmed!</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;">Thank you for shopping with SriMart. Your order has been placed and is being processed.</p>
+
+            <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; text-align: left; margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Order Number</div>
+                        <div style="font-weight: 700; font-size: 1.1rem; color: var(--primary-color);" id="order-id">#SRI-000000</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Estimated Delivery</div>
+                        <div style="font-weight: 700; color: var(--success-color);" id="order-delivery-est">3-5 Business Days</div>
+                    </div>
+                </div>
+
+                <!-- Order Details Section -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 20px;" class="responsive-stack">
+                    <div>
+                        <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; color: var(--text-primary);"><i class="fas fa-map-marker-alt"></i> Shipping Address</h4>
+                        <div id="order-address" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Loading...</div>
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; color: var(--text-primary);"><i class="fas fa-credit-card"></i> Payment Method</h4>
+                        <div id="order-payment" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Items Purchased -->
+                <h4 style="margin: 0 0 12px 0; font-size: 0.95rem; color: var(--text-primary); border-top: 1px dashed var(--border-color); padding-top: 15px;"><i class="fas fa-box"></i> Items Purchased</h4>
+                <div id="order-items-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+                    <!-- Items injected via JS -->
+                </div>
+
+                <div id="order-fee-breakdown" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;"></div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px; font-weight: 700; font-size: 1.1rem;">
+                    <span>Total Amount</span>
+                    <span style="color: var(--primary-color);" id="order-total-amount">₹0</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="profile.html#orders" class="btn-primary" style="padding: 12px 24px; min-height: 44px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-truck"></i> Track Order
+                </a>
+                <a href="products.html" class="btn-outline" style="padding: 12px 24px; min-height: 44px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:30px; padding:40px 0;">
+            <div class="footer-col">
+                <a href="../index.html" class="logo" style="margin-bottom: 15px; display: inline-block; text-decoration:none;">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text" style="color:white;"><b>Sri</b>Mart</span>
+                </a>
+                <p style="color: var(--text-light); font-size: 0.9rem; line-height:1.6;">SriMart is your premier destination for groceries, electronics, fashion, and daily essentials.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="deals.html">Hot Deals</a></li>
+                    <li><a href="categories.html">All Categories</a></li>
+                    <li><a href="products.html">Browse Catalog</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping Policy</a></li>
+                    <li><a href="refund.html">Returns & Refund</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding:20px 0; text-align:center; color:var(--text-light); font-size:0.85rem;">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav mobile-only" id="mobile-bottom-navbar" aria-label="Mobile Bottom Navigation">
+        <a href="../index.html" class="mobile-bottom-item" id="btn-bottom-home">
+            <div class="bottom-icon-wrap"><i class="fas fa-home"></i></div>
+            <span>Home</span>
+        </a>
+        <a href="categories.html" class="mobile-bottom-item" id="btn-bottom-categories">
+            <div class="bottom-icon-wrap"><i class="fas fa-th-large"></i></div>
+            <span>Categories</span>
+        </a>
+        <a href="profile.html" class="mobile-bottom-item active" id="btn-bottom-profile">
+            <div class="bottom-icon-wrap"><i class="fas fa-user"></i></div>
+            <span>Account</span>
+        </a>
+        <a href="cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
+            <div class="bottom-icon-wrap">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="bottom-badge" id="bottom-cart-badge"></span>
+            </div>
+            <span>Cart</span>
+        </a>
+    </nav>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function escapeHtml(val) {
+                if (typeof window.escapeHtml === 'function') return window.escapeHtml(val);
+                return String(val ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = (urlParams.get('orderId') || '').trim();
+
+            const notFoundCard = document.getElementById('order-not-found-card');
+            const successCard = document.getElementById('order-success-card');
+            const notFoundMsg = document.getElementById('order-not-found-msg');
+
+            const orders = typeof getOrders === 'function' ? getOrders() : [];
+            const order = (orderId && Array.isArray(orders))
+                ? orders.find(o => o && String(o.id) === orderId)
+                : null;
+
+            if (!order) {
+                if (successCard) successCard.classList.add('hidden');
+                if (notFoundCard) notFoundCard.classList.remove('hidden');
+                if (notFoundMsg && orderId) {
+                    notFoundMsg.textContent = `Order "${orderId}" was not found in your account.`;
+                }
+                return;
+            }
+
+            if (notFoundCard) notFoundCard.classList.add('hidden');
+            if (successCard) successCard.classList.remove('hidden');
+
+            const orderIdEl = document.getElementById('order-id');
+            if (orderIdEl) orderIdEl.textContent = '#' + order.id;
+
+            const speedMap = {
+                standard: '3-5 Business Days',
+                express: '1-2 Business Days',
+                sameday: 'Delivery Today'
+            };
+            const estText = order.deliveryEstimate || speedMap[order.shippingSpeed] || '3-5 Business Days';
+            const estEl = document.getElementById('order-delivery-est');
+            if (estEl) estEl.textContent = estText;
+            const totalEl = document.getElementById('order-total-amount');
+            if (totalEl) totalEl.textContent = formatPrice(order.total ?? order.totalAmount ?? 0);
+
+            const addrEl = document.getElementById('order-address');
+            const addr = order.shippingAddress || order.address;
+            if (addrEl && addr && typeof addr === 'object') {
+                const nameLine = addr.name || addr.fullName || order.customerName || 'Customer';
+                const streetLine = addr.address || addr.addressLine || '';
+                const localityLine = addr.locality ? `${addr.locality}, ` : '';
+                const cityState = [addr.city, addr.state].filter(Boolean).join(', ');
+                const pinLine = addr.pincode || addr.pin || '';
+                const phoneLine = addr.phone || order.customerPhone || '';
+                addrEl.innerHTML = `
+                    <strong>${escapeHtml(nameLine)}</strong><br>
+                    ${escapeHtml(streetLine)}<br>
+                    ${escapeHtml(localityLine)}${escapeHtml(cityState)}<br>
+                    ${pinLine ? `Pincode: ${escapeHtml(pinLine)}<br>` : ''}
+                    ${phoneLine ? `Phone: ${escapeHtml(phoneLine)}` : ''}
+                `;
+            } else if (addrEl) {
+                addrEl.textContent = 'Standard Delivery Address';
+            }
+
+            const payEl = document.getElementById('order-payment');
+            if (payEl) {
+                const methodLabel = String(order.paymentMethod || 'Online Payment').toUpperCase();
+                const statusLabel = order.paymentStatus || (String(order.paymentMethod || '').toLowerCase() === 'cod' ? 'Pending COD' : 'Paid');
+                payEl.textContent = `${methodLabel} (${statusLabel})`;
+            }
+
+            const feeBreakdown = document.getElementById('order-fee-breakdown');
+            if (feeBreakdown) {
+                const parts = [];
+                if ((Number(order.discount) || 0) > 0) parts.push(`Coupon Discount: -${formatPrice(order.discount)}`);
+                if ((Number(order.giftWrapFee) || 0) > 0) parts.push(`Gift Wrap: ${formatPrice(order.giftWrapFee)}`);
+                parts.push(`Delivery: ${(Number(order.deliveryFee) || 0) > 0 ? formatPrice(order.deliveryFee) : 'Free'}`);
+                feeBreakdown.textContent = parts.join(' • ');
+            }
+
+            const itemsContainer = document.getElementById('order-items-list');
+            if (itemsContainer && Array.isArray(order.items)) {
+                const products = (typeof getLiveCatalogProducts === 'function')
+                    ? getLiveCatalogProducts()
+                    : (window.SriMartData ? window.SriMartData.products : []);
+                itemsContainer.innerHTML = order.items.map(item => {
+                    const prod = products.find(p => p && p.id === item.id) || item;
+                    const name = item.name || prod.name || 'Product';
+                    const img = item.image || (Array.isArray(prod.images) && prod.images[0]) || (typeof getPlaceholderImage === 'function' ? getPlaceholderImage(name) : '');
+                    const qty = Number(item.quantity) || 1;
+                    const price = Number(item.discountPrice ?? item.price ?? prod.discountPrice ?? 0) || 0;
+                    return `
+                        <div style="display:flex; align-items:center; gap:12px; background:var(--bg-card); padding:10px; border-radius:8px; border:1px solid var(--border-color);">
+                            <img src="${escapeHtml(img)}" alt="${escapeHtml(name)}" style="width:50px; height:50px; object-fit:contain; border-radius:4px;" onerror="this.onerror=null;if(window.getPlaceholderImage)this.src=window.getPlaceholderImage('${escapeHtml(name)}');">
+                            <div style="flex:1; min-width:0;">
+                                <div style="font-weight:600; font-size:0.9rem; color:var(--text-primary);">${escapeHtml(name)}</div>
+                                <div style="font-size:0.8rem; color:var(--text-secondary);">Qty: ${qty} &bull; ${formatPrice(price)}</div>
+                            </div>
+                            <div style="font-weight:700; color:var(--text-primary);">${formatPrice(price * qty)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        });
+    </script>
+</body>
+</html>

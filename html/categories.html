@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Categories - SriMart</title>
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js"></script>
+<title>All Categories - SriMart</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
@@ -22,8 +24,9 @@
     <meta property="og:description" content="Explore all product categories and subcategories on SriMart.">
     <meta property="og:type" content="website">
     <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0B6E4F">
 </head>
-<body>
+<body class="categories-hub-page">
     <!-- Global Loader -->
     <div id="global-loader" class="global-loader">
         <div class="spinner"></div>
@@ -34,9 +37,6 @@
         <div class="container header-container">
             <!-- Logo & Hamburger -->
             <div class="logo-container">
-                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
                 <a href="../index.html" class="logo">
                     <i class="fas fa-shopping-bag logo-icon"></i>
                     <span class="logo-text"><b>Sri</b>Mart</span>
@@ -54,11 +54,6 @@
 
             <!-- Navigation Links -->
             <nav class="nav-links" id="nav-links">
-                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
-                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
-                    <i class="fas fa-arrow-left"></i>
-                    <span>Back</span>
-                </a>
                 <a href="categories.html" class="nav-item active" id="nav-categories">
                     <i class="fas fa-layer-group"></i>
                     <span>Categories</span>
@@ -67,54 +62,113 @@
                     <i class="fas fa-user"></i>
                     <span>Login</span>
                 </a>
-                <a href="wishlist.html" class="nav-item">
-                    <i class="fas fa-heart"></i>
-                    <span>Wishlist</span>
-                </a>
                 <a href="cart.html" class="nav-item">
                     <i class="fas fa-shopping-cart"></i>
                     <span>Cart</span>
-                    <span class="cart-badge" id="cart-badge">0</span>
+                    <span class="cart-badge" id="cart-badge"></span>
                 </a>
-                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
             </nav>
         </div>
     </header>
 
-    <!-- Two-Pane Categories Hub Main Layout -->
-    <main class="categories-hub-container">
-        <!-- Left Vertical Category Rail -->
-        <aside class="categories-rail" id="categories-rail" role="tablist" aria-label="Categories Rail">
-            <!-- Injected via categories-hub.js -->
-        </aside>
+    <!-- Categories Hub Main Layout (Desktop Rich Hub & Mobile Two-Pane Rail) -->
+    <main class="categories-hub-main">
+        <!-- Desktop View (>= 993px): Hero with Search, Grid of Cards, Trending, Price Shortcuts, Top Brands -->
+        <div class="categories-desktop-view" id="categories-desktop-view">
+            <!-- Hero -->
+            <section class="categories-desktop-hero">
+                <div class="container hero-inner">
+                    <h1 class="categories-desktop-title">Explore All Categories</h1>
+                    <p class="categories-desktop-subtitle">Browse SriMart's curated catalog across 12 departments, 59 subcategories, and hundreds of top brands.</p>
+                    <div class="categories-search-box">
+                        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        <input type="text" id="categories-hub-search" placeholder="Search categories or subcategories (e.g. Mobiles, Laptops, Skincare)..." aria-label="Search categories">
+                        <button type="button" id="categories-search-clear" class="search-clear-btn" aria-label="Clear search"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </section>
 
-        <!-- Right Subcategories Content Area -->
-        <section class="categories-content" id="categories-content" aria-label="Subcategories Content">
-            <!-- Injected via categories-hub.js -->
-        </section>
+            <!-- Main Categories Grid -->
+            <section class="container categories-grid-section">
+                <div class="categories-grid" id="categories-hub-grid">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="categories-empty-state" id="categories-search-empty">
+                    <i class="fas fa-search-minus empty-icon" aria-hidden="true"></i>
+                    <h3>No categories match your search</h3>
+                    <p>Try searching with another keyword or explore all departments below.</p>
+                </div>
+            </section>
+
+            <!-- Trending Categories Section -->
+            <section class="container categories-section trending-section" id="trending-categories-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-fire trending-icon" aria-hidden="true"></i> Trending Categories</h2>
+                    <span class="section-subtitle">Most popular shopping destinations this week</span>
+                </div>
+                <div class="trending-grid" id="trending-categories-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- Shop by Price Across Categories -->
+            <section class="container categories-section price-shortcuts-section" id="price-shortcuts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tags price-icon" aria-hidden="true"></i> Shop by Price Shortcuts</h2>
+                    <span class="section-subtitle">Curated picks across all departments</span>
+                </div>
+                <div class="price-shortcuts-grid" id="price-shortcuts-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- Top Brands Section -->
+            <section class="container categories-section top-brands-hub-section" id="top-brands-hub-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-award brands-icon" aria-hidden="true"></i> Top Brands Across SriMart</h2>
+                    <span class="section-subtitle">Authentic collections from your favorite brands</span>
+                </div>
+                <div class="top-brands-hub-grid" id="top-brands-hub-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Mobile View (<= 992px) Flipkart-style Two-Pane Layout -->
+        <div class="categories-mobile-view categories-hub-container" id="categories-mobile-view">
+            <!-- Left Vertical Category Rail -->
+            <aside class="categories-rail" id="categories-rail" role="tablist" aria-label="Categories Rail">
+                <!-- Injected via categories-hub.js -->
+            </aside>
+
+            <!-- Right Subcategories Content Area -->
+            <section class="categories-content" id="categories-content" aria-label="Subcategories Content">
+                <!-- Injected via categories-hub.js -->
+            </section>
+        </div>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-col">
-                <a href="../index.html" class="logo" style="margin-bottom: 20px; display: inline-block; text-decoration:none;">
-                    <i class="fas fa-shopping-bag logo-icon" style="color:var(--secondary-color);"></i>
-                    <span class="logo-text" style="color:var(--text-light);"><b>Sri</b>Mart</span>
+                <a href="../index.html" class="logo footer-logo">
+                    <i class="fas fa-shopping-bag logo-icon footer-logo-icon"></i>
+                    <span class="logo-text footer-logo-text"><b>Sri</b>Mart</span>
                 </a>
-                <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                <p class="footer-desc">
                     Your one-stop destination for everything you need. Shop smart, shop SriMart.
                 </p>
                 <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/srinath678-k" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/srinath007" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com/bros_cutz_ss" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div class="footer-col">
                 <h3>Quick Links</h3>
                 <ul>
+                    <li><a href="deals.html">Hot Deals</a></li>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="categories.html">All Categories</a></li>
                     <li><a href="products.html">Products</a></li>
@@ -136,20 +190,20 @@
             </div>
             <div class="footer-col newsletter-col">
                 <h3>Stay in the Loop</h3>
-                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Subscribe to our newsletter to get updates on our latest offers!</p>
-                <form class="newsletter-form" id="newsletter-form" style="display:flex; gap:5px;">
-                    <input type="email" id="newsletter-email" placeholder="Enter your email" required style="padding:10px; flex:1; border:none; border-radius:4px; font-family: inherit;">
-                    <button type="submit" class="btn-primary" style="padding: 10px 15px; border-radius:4px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+                <p class="footer-newsletter-text">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-primary newsletter-submit-btn"><i class="fas fa-paper-plane"></i></button>
                 </form>
-                <div class="payment-methods" style="margin-top: 20px;">
-                    <p style="font-size: 0.85rem; margin-bottom: 5px; color:var(--text-light);">100% Secure Payments</p>
-                    <i class="fab fa-cc-visa" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
-                    <i class="fab fa-cc-mastercard" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
-                    <i class="fab fa-cc-paypal" style="font-size: 1.5rem; margin-right: 5px; color:#fff;"></i>
+                <div class="payment-methods">
+                    <p class="payment-methods-title">100% Secure Payments</p>
+                    <i class="fab fa-cc-visa payment-icon"></i>
+                    <i class="fab fa-cc-mastercard payment-icon"></i>
+                    <i class="fab fa-cc-paypal payment-icon"></i>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; margin-top:30px; text-align:center;">
+        <div class="footer-bottom">
             <p>&copy; 2026 SriMart. All Rights Reserved.</p>
         </div>
     </footer>
@@ -177,7 +231,7 @@
         <a href="cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
             <div class="bottom-icon-wrap">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
+                <span class="bottom-badge" id="bottom-cart-badge"></span>
             </div>
             <span>Cart</span>
         </a>
@@ -191,12 +245,12 @@
     <script src="../js/core/recommendations.js"></script>
     <script src="../js/core/calculations.js"></script>
     <script src="../js/core/filters.js"></script>
+    <script src="../js/core/categoryStats.js"></script>
     <script src="../js/components/productCard.js"></script>
     <script src="../js/features/chat.js"></script>
     <script src="../js/features/theme.js"></script>
     <script src="../js/features/navbar.js"></script>
     <script src="../js/features/auth.js"></script>
     <script src="../js/features/categories-hub.js"></script>
-    <script src="../js/animations.js"></script>
 </body>
 </html>

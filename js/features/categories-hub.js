@@ -1,78 +1,258 @@
-// SriMart - All Categories Hub Page Controller (Flipkart-Style Two-Pane Layout)
+// SriMart - All Categories Hub Page Controller (Desktop Rich Hub & Mobile Two-Pane Layout)
 
 document.addEventListener('DOMContentLoaded', () => {
     if (!window.SriMartData || !window.SriMartData.categories) return;
 
+    const categories = window.SriMartData.categories;
+    const products = (typeof window.getLiveCatalogProducts === 'function' ? window.getLiveCatalogProducts() : window.SriMartData.products) || [];
+
+    // Helper functions for imagery and icons
+    const getCatImg = (name, fallback) => (typeof window.getCategoryImage === 'function' ? window.getCategoryImage(name) : '') || fallback || '';
+    const getSubImg = (subName) => (typeof window.getSubcategoryImage === 'function' ? window.getSubcategoryImage(subName) : '') || '';
+    const getCatIcon = (name, fallback) => (typeof window.getCategoryIcon === 'function' ? window.getCategoryIcon(name) : '') || fallback || 'fas fa-tag';
+    const getSubIcon = (subName, catName) => (typeof window.getSubcategoryIcon === 'function' ? window.getSubcategoryIcon(subName, catName) : '') || getCatIcon(catName);
+
+    // =========================================================================
+    // 1. DESKTOP HUB IMPLEMENTATION (>= 993px)
+    // =========================================================================
+    const desktopGrid = document.getElementById('categories-hub-grid');
+    const desktopSearchInput = document.getElementById('categories-hub-search');
+    const desktopSearchClear = document.getElementById('categories-search-clear');
+    const desktopEmptyState = document.getElementById('categories-search-empty');
+    const trendingGrid = document.getElementById('trending-categories-grid');
+    const priceShortcutsGrid = document.getElementById('price-shortcuts-grid');
+    const topBrandsGrid = document.getElementById('top-brands-hub-grid');
+
+    function renderDesktopCategoriesGrid() {
+        if (!desktopGrid) return;
+
+        let cardsHtml = '';
+        categories.forEach(cat => {
+            const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(cat.name) : null;
+            const prodCount = stats ? stats.productCount : products.filter(p => p.category === cat.name).length;
+            const maxDisc = stats ? stats.maxDiscount : 0;
+            const catUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}`) : `category.html?category=${encodeURIComponent(cat.name)}`;
+            const catImage = getCatImg(cat.name, cat.image);
+            const catIcon = getCatIcon(cat.name, cat.icon);
+
+            // Subcategory chips (up to 3)
+            const subs = cat.subcategories || [];
+            let subChipsHtml = '';
+            subs.slice(0, 3).forEach(sub => {
+                const subUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`) : `category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`;
+                subChipsHtml += `<a href="${subUrl}" class="hub-sub-chip">${sub}</a>`;
+            });
+            if (subs.length > 3) {
+                subChipsHtml += `<a href="${catUrl}" class="hub-sub-chip" style="font-weight:700;">+${subs.length - 3} more</a>`;
+            }
+
+            // Image markup with fallback tile
+            let imgMarkup = '';
+            if (catImage) {
+                imgMarkup = `<img src="${catImage}" alt="${cat.name}" width="56" height="56" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${catIcon}') : (this.style.display='none')">`;
+            } else {
+                imgMarkup = `<div class="cat-icon-fallback-tile" style="width:56px;height:56px;"><i class="${catIcon}"></i></div>`;
+            }
+
+            // Search indexing attributes for fast DOM filtering
+            const searchIndex = `${cat.name.toLowerCase()} ${subs.join(' ').toLowerCase()}`;
+
+            cardsHtml += `
+                <div class="category-hub-card" data-cat-name="${cat.name.toLowerCase()}" data-search-index="${searchIndex}">
+                    <div class="hub-card-header">
+                        <div class="hub-card-thumb">
+                            ${imgMarkup}
+                        </div>
+                        <div class="hub-card-info">
+                            <a href="${catUrl}" class="hub-card-name">${cat.name}</a>
+                            <span class="hub-card-count">${stats && stats.productCountLabel ? stats.productCountLabel : `${prodCount} Products`}</span>
+                            ${maxDisc > 0 ? `<span class="hub-card-discount"><i class="fas fa-fire"></i> Up to ${maxDisc}% OFF</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="hub-card-subs">
+                        ${subChipsHtml}
+                    </div>
+                    <a href="${catUrl}" class="hub-card-shop-btn">
+                        Shop Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            `;
+        });
+
+        desktopGrid.innerHTML = cardsHtml;
+    }
+
+    function setupDesktopSearch() {
+        if (!desktopSearchInput || !desktopGrid) return;
+
+        function filterCards(query) {
+            const trimmed = query.trim().toLowerCase();
+            const cards = desktopGrid.querySelectorAll('.category-hub-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const searchIndex = card.dataset.searchIndex || '';
+                const matches = !trimmed || searchIndex.includes(trimmed);
+                card.style.display = matches ? 'flex' : 'none';
+                if (matches) visibleCount++;
+            });
+
+            if (desktopSearchClear) {
+                desktopSearchClear.style.display = trimmed ? 'block' : 'none';
+            }
+
+            if (desktopEmptyState) {
+                desktopEmptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        }
+
+        desktopSearchInput.addEventListener('input', (e) => {
+            filterCards(e.target.value);
+        });
+
+        if (desktopSearchClear) {
+            desktopSearchClear.addEventListener('click', () => {
+                desktopSearchInput.value = '';
+                filterCards('');
+                desktopSearchInput.focus({ preventScroll: true });
+            });
+        }
+    }
+
+    function renderTrendingCategories() {
+        if (!trendingGrid) return;
+
+        // Top 4 high-interest categories
+        const trendingNames = ['Mobiles', 'Electronics', 'Fashion', 'Footwear'];
+        let html = '';
+
+        trendingNames.forEach(name => {
+            const cat = categories.find(c => c.name.toLowerCase() === name.toLowerCase());
+            if (!cat) return;
+
+            const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(cat.name) : null;
+            const catUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}`) : `category.html?category=${encodeURIComponent(cat.name)}`;
+            const catImage = getCatImg(cat.name, cat.image);
+            const catIcon = getCatIcon(cat.name, cat.icon);
+            const maxDisc = stats ? stats.maxDiscount : 0;
+            const prodCount = stats ? stats.productCount : 0;
+
+            let imgMarkup = catImage 
+                ? `<img src="${catImage}" alt="${cat.name}" width="48" height="48" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${catIcon}') : (this.style.display='none')">`
+                : `<div class="cat-icon-fallback-tile" style="width:48px;height:48px;"><i class="${catIcon}"></i></div>`;
+
+            html += `
+                <a href="${catUrl}" class="trending-card">
+                    <div class="trending-thumb">
+                        ${imgMarkup}
+                    </div>
+                    <div class="trending-info">
+                        <span class="trending-name">${cat.name}</span>
+                        <span class="trending-meta">${stats && stats.productCountLabel ? stats.productCountLabel : `${prodCount} Products`} ${maxDisc > 0 ? `&bull; Up to ${maxDisc}% OFF` : ''}</span>
+                    </div>
+                </a>
+            `;
+        });
+
+        trendingGrid.innerHTML = html;
+    }
+
+    function renderPriceShortcuts() {
+        if (!priceShortcutsGrid) return;
+
+        const shortcuts = [
+            {
+                title: 'Budget Friendly (Under ₹500)',
+                desc: 'Everyday groceries, reading classics, beauty essentials, and pet treats.',
+                tags: [
+                    { label: 'Books Under ₹350', url: 'category.html?category=Books' },
+                    { label: 'Grocery Under ₹150', url: 'category.html?category=Grocery' },
+                    { label: 'Beauty Under ₹500', url: 'category.html?category=Beauty' },
+                    { label: 'Beverages Under ₹200', url: 'category.html?category=Beverages' }
+                ]
+            },
+            {
+                title: 'Everyday Lifestyle (₹500 - ₹2,000)',
+                desc: 'Trending casual wear, stylish footwear, home living & toys.',
+                tags: [
+                    { label: 'Fashion Deals', url: 'category.html?category=Fashion' },
+                    { label: 'Footwear Collection', url: 'category.html?category=Footwear' },
+                    { label: 'Home & Kitchen Decor', url: 'category.html?category=Home%20%26%20Kitchen' },
+                    { label: 'Toys & Board Games', url: 'category.html?category=Toys' }
+                ]
+            },
+            {
+                title: 'Premium Tech & Gear (Above ₹2,000)',
+                desc: 'Flagship smartphones, high-fidelity audio, laptops, and automotive upgrades.',
+                tags: [
+                    { label: 'Smartphones & Flagships', url: 'category.html?category=Mobiles' },
+                    { label: 'Laptops & Wearables', url: 'category.html?category=Electronics' },
+                    { label: 'Car & Bike Accessories', url: 'category.html?category=Automotive' }
+                ]
+            }
+        ];
+
+        let html = '';
+        shortcuts.forEach(sc => {
+            let tagsHtml = sc.tags.map(t => {
+                const url = window.adjustUrl ? window.adjustUrl(t.url) : t.url;
+                return `<a href="${url}" class="price-shortcut-tag">${t.label}</a>`;
+            }).join('');
+
+            html += `
+                <div class="price-shortcut-card">
+                    <h3 class="price-shortcut-title">${sc.title}</h3>
+                    <p class="price-shortcut-desc">${sc.desc}</p>
+                    <div class="price-shortcut-tags">
+                        ${tagsHtml}
+                    </div>
+                </div>
+            `;
+        });
+
+        priceShortcutsGrid.innerHTML = html;
+    }
+
+    function renderTopBrandsHub() {
+        if (!topBrandsGrid) return;
+
+        // Aggregate top brands across all categories
+        const brandMap = new Map();
+        categories.forEach(cat => {
+            const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(cat.name) : null;
+            if (stats && stats.topBrands) {
+                stats.topBrands.forEach(b => {
+                    const current = brandMap.get(b.name) || { count: 0, category: cat.name };
+                    current.count += b.count;
+                    brandMap.set(b.name, current);
+                });
+            }
+        });
+
+        const sortedBrands = Array.from(brandMap.entries())
+            .map(([name, data]) => ({ name, count: data.count, category: data.category }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 16);
+
+        let html = '';
+        sortedBrands.forEach(b => {
+            const catUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(b.category)}`) : `category.html?category=${encodeURIComponent(b.category)}`;
+            html += `
+                <a href="${catUrl}" class="hub-brand-pill">
+                    <span>${b.name}</span>
+                    <span class="hub-brand-pill-cnt">${b.count}</span>
+                </a>
+            `;
+        });
+
+        topBrandsGrid.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 2. MOBILE TWO-PANE RAIL IMPLEMENTATION (<= 992px)
+    // =========================================================================
     const railContainer = document.getElementById('categories-rail');
     const contentContainer = document.getElementById('categories-content');
-    if (!railContainer || !contentContainer) return;
-
-    const categories = window.SriMartData.categories;
-    const products = window.SriMartData.products || [];
-
-    // Fallback dictionary for subcategory imagery consistent with category.js
-    const subcategoryImagesMap = window.subcategoryImages || {
-        "Laptops": "https://images.unsplash.com/photo-1496181130204-7552cc145cdb?w=150&h=150&fit=crop",
-        "Audio": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=150&h=150&fit=crop",
-        "Wearables": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=150&h=150&fit=crop",
-        "Accessories": "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=150&h=150&fit=crop",
-        "Cameras": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=150&h=150&fit=crop",
-        "Gaming": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=150&h=150&fit=crop",
-        "Smartphones": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=150&h=150&fit=crop",
-        "iPhones": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=150&h=150&fit=crop",
-        "Samsung Galaxy": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=150&h=150&fit=crop",
-        "Nothing Phones": "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=150&h=150&fit=crop",
-        "Flagship Phones": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=150&h=150&fit=crop",
-        "Feature Phones": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=150&h=150&fit=crop",
-        "Cases & Covers": "https://images.unsplash.com/photo-1605464315542-bda3e2f4e605?w=150&h=150&fit=crop",
-        "Men's Clothing": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=150&h=150&fit=crop",
-        "Women's Clothing": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=150&h=150&fit=crop",
-        "Girls Dresses": "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=150&h=150&fit=crop",
-        "Boys Dresses": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=150&h=150&fit=crop",
-        "Shirts & Pants": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=150&h=150&fit=crop",
-        "Kids Fashion": "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=150&h=150&fit=crop",
-        "Bags & Wallets": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=150&h=150&fit=crop",
-        "Watches": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=150&h=150&fit=crop",
-        "Cricket Shoes": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop",
-        "Football Shoes": "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=150&h=150&fit=crop",
-        "Sports Shoes": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop",
-        "Casual Shoes": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=150&h=150&fit=crop",
-        "Formal Shoes": "https://images.unsplash.com/photo-1614252332824-f2fcdd6651a0?w=150&h=150&fit=crop",
-        "Cookware": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=150&h=150&fit=crop",
-        "Furniture": "https://images.unsplash.com/photo-1505797149-43b0069ec26b?w=150&h=150&fit=crop",
-        "Home Decor": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=150&h=150&fit=crop",
-        "Fresh Produce": "https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?w=150&h=150&fit=crop",
-        "Dairy & Bakery": "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=150&h=150&fit=crop",
-        "Snacks & Dry Fruits": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=150&h=150&fit=crop",
-        "Action Figures": "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=150&h=150&fit=crop",
-        "Building Sets": "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=150&h=150&fit=crop",
-        "Dolls & Playsets": "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=150&h=150&fit=crop",
-        "Blasters & Vehicles": "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=150&h=150&fit=crop",
-        "Board Games": "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=150&h=150&fit=crop",
-        "Educational": "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=150&h=150&fit=crop",
-        "Skincare": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=150&h=150&fit=crop",
-        "Sunscreens": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=150&h=150&fit=crop",
-        "Moisturizers": "https://images.unsplash.com/photo-1608248597359-009943f07a04?w=150&h=150&fit=crop",
-        "Face Wash & Cleansers": "https://images.unsplash.com/photo-1556228722-d0b5be04912d?w=150&h=150&fit=crop",
-        "Serums & Treatments": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=150&h=150&fit=crop",
-        "Makeup": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=150&h=150&fit=crop",
-        "Fragrance": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=150&h=150&fit=crop",
-        "Self-Help & Productivity": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=150&h=150&fit=crop",
-        "Finance & Investing": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=150&h=150&fit=crop",
-        "History & Science": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=150&h=150&fit=crop",
-        "Fiction": "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150&h=150&fit=crop",
-        "Non-Fiction": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=150&h=150&fit=crop",
-        "Academic": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=150&h=150&fit=crop",
-        "Tea & Coffee": "https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=150&h=150&fit=crop",
-        "Juices": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=150&h=150&fit=crop",
-        "Soft Drinks": "https://images.unsplash.com/photo-1556881286-fc6915169721?w=150&h=150&fit=crop",
-        "Pet Food": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=150&h=150&fit=crop",
-        "Pet Toys": "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=150&h=150&fit=crop",
-        "Grooming": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=150&h=150&fit=crop",
-        "Car Accessories": "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=150&h=150&fit=crop",
-        "Bike Accessories": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=150&h=150&fit=crop",
-        "Maintenance": "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=150&h=150&fit=crop"
-    };
 
     // Determine initial selected category from URL or default to first category
     const urlParams = new URLSearchParams(window.location.search);
@@ -80,12 +260,14 @@ document.addEventListener('DOMContentLoaded', () => {
     
     let activeCategory = categories[0];
     if (initialCatName) {
-        const found = categories.find(c => c.name.toLowerCase() === initialCatName.toLowerCase());
+        const canonical = (initialCatName.toLowerCase() === 'phones') ? 'Mobiles' : initialCatName;
+        const found = categories.find(c => c.name.toLowerCase() === canonical.toLowerCase());
         if (found) activeCategory = found;
     }
 
     // Function to render the left rail items
     function renderRail() {
+        if (!railContainer) return;
         railContainer.innerHTML = '';
         
         categories.forEach(cat => {
@@ -98,9 +280,19 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.setAttribute('role', 'tab');
             btn.setAttribute('title', cat.name);
 
+            const catImage = getCatImg(cat.name, cat.image);
+            const catIcon = getCatIcon(cat.name, cat.icon);
+
+            let thumbHtml = '';
+            if (catImage) {
+                thumbHtml = `<img src="${catImage}" alt="${cat.name}" width="44" height="44" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${catIcon}') : (this.style.display='none')">`;
+            } else {
+                thumbHtml = `<div class="cat-icon-fallback-tile" style="width:44px;height:44px;"><i class="${catIcon}"></i></div>`;
+            }
+
             btn.innerHTML = `
                 <div class="rail-icon-wrap">
-                    ${cat.image ? `<img src="${cat.image}" alt="${cat.name}" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='<i class=\\'${cat.icon}\\'></i>';">` : `<i class="${cat.icon}"></i>`}
+                    ${thumbHtml}
                 </div>
                 <span class="rail-label">${cat.name}</span>
             `;
@@ -116,65 +308,100 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Function to handle category selection
     function selectCategory(cat, updateUrl = true) {
-        if (!cat) return;
+        if (!cat || !railContainer || !contentContainer) return;
         activeCategory = cat;
 
         // Update active class on rail items
         railContainer.querySelectorAll('.rail-item').forEach(el => {
-            const isMatch = el.getAttribute('data-category').toLowerCase() === cat.name.toLowerCase();
+            const elCat = (el.getAttribute('data-category') || (el.dataset && el.dataset.category) || '').toLowerCase();
+            const targetCat = (cat.name || '').toLowerCase();
+            const isMatch = elCat === targetCat && targetCat.length > 0;
             el.classList.toggle('active', isMatch);
             el.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-            if (isMatch) {
-                // Ensure active item is visible in rail scroll view
-                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (isMatch && railContainer) {
+                const elTop = el.offsetTop;
+                const elBottom = elTop + el.offsetHeight;
+                const rScroll = railContainer.scrollTop;
+                const rHeight = railContainer.clientHeight;
+                if (elTop < rScroll) {
+                    railContainer.scrollTo({ top: elTop, behavior: 'smooth' });
+                } else if (elBottom > rScroll + rHeight) {
+                    railContainer.scrollTo({ top: elBottom - rHeight, behavior: 'smooth' });
+                }
             }
         });
 
         // Update URL query parameter without page reload
-        if (updateUrl && window.history.pushState) {
+        if (updateUrl && window.history.replaceState) {
             const newUrl = `${window.location.pathname}?category=${encodeURIComponent(cat.name)}`;
-            window.history.pushState({ category: cat.name }, '', newUrl);
+            window.history.replaceState({ category: cat.name }, '', newUrl);
         }
 
         // Render right content pane
-        renderContent(cat);
+        renderMobileContent(cat);
     }
 
-    // Function to render the right content pane for selected category
-    function renderContent(cat) {
+    // Function to render the mobile right content pane for selected category
+    function renderMobileContent(cat) {
+        if (!contentContainer) return;
+
         const subcategories = cat.subcategories || [];
-        const categoryTargetUrl = window.adjustUrl ? window.adjustUrl(`products.html?category=${encodeURIComponent(cat.name)}`) : `products.html?category=${encodeURIComponent(cat.name)}`;
+        const categoryTargetUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}`) : `category.html?category=${encodeURIComponent(cat.name)}`;
+        const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(cat.name) : null;
 
-        // Filter 4 featured products for this category
-        const featuredProducts = products
-            .filter(p => p.category && p.category.toLowerCase() === cat.name.toLowerCase())
-            .slice(0, 4);
+        const prodCount = stats ? stats.productCount : products.filter(p => p.category === cat.name).length;
+        const brandCount = stats ? stats.brandCount : 0;
+        const maxDisc = stats ? stats.maxDiscount : 0;
+        const catImage = getCatImg(cat.name, cat.image);
+        const catIcon = getCatIcon(cat.name, cat.icon);
 
+        // Subcategory circular tiles (2-3 per row)
         let subcategoriesHtml = '';
         if (subcategories.length > 0) {
             subcategories.forEach(sub => {
-                const subImg = subcategoryImagesMap[sub] || cat.image || 'https://images.unsplash.com/photo-1526738549149-8e07eca6c147?w=150&h=150&fit=crop';
-                const subTargetUrl = window.adjustUrl ? window.adjustUrl(`products.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`) : `products.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`;
+                const subImg = getSubImg(sub);
+                const subIcon = getSubIcon(sub, cat.name);
+                const subTargetUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`) : `category.html?category=${encodeURIComponent(cat.name)}&subcategory=${encodeURIComponent(sub)}`;
+
+                let imgHtml = '';
+                if (subImg) {
+                    imgHtml = `<img src="${subImg}" alt="${sub}" width="58" height="58" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${subIcon}') : (this.style.display='none')">`;
+                } else {
+                    imgHtml = `<div class="cat-icon-fallback-tile" style="width:58px;height:58px;"><i class="${subIcon}"></i></div>`;
+                }
 
                 subcategoriesHtml += `
                     <a href="${subTargetUrl}" class="subcategory-tile">
                         <div class="tile-img-wrap">
-                            <img src="${subImg}" alt="${sub}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/150x150/eeeeee/878787?text=${encodeURIComponent(sub.substring(0, 3))}';">
+                            ${imgHtml}
                         </div>
                         <span class="tile-title">${sub}</span>
                     </a>
                 `;
             });
-        } else {
-            subcategoriesHtml = `
-                <a href="${categoryTargetUrl}" class="subcategory-tile" style="grid-column: 1 / -1; padding: 20px;">
-                    <div class="tile-img-wrap" style="width: 70px; height: 70px;">
-                        <img src="${cat.image}" alt="${cat.name}">
+        }
+
+        // Shop by price chips row for mobile
+        let priceChipsHtml = '';
+        const buckets = stats ? stats.priceBuckets : [];
+        if (buckets && buckets.length > 0) {
+            priceChipsHtml = `
+                <div class="mobile-price-section">
+                    <div class="subcategories-section-title" style="margin-bottom: 8px;">
+                        <i class="fas fa-tags" style="color: var(--primary-color); font-size: 0.85rem;"></i> Shop by Price
                     </div>
-                    <span class="tile-title" style="font-size: 0.9rem; font-weight: 600;">Browse All ${cat.name}</span>
-                </a>
+                    <div class="mobile-price-pills">
+                        ${buckets.map(b => {
+                            return `<a href="${categoryTargetUrl}" class="mobile-price-pill">${b.label} (${b.count})</a>`;
+                        }).join('')}
+                    </div>
+                </div>
             `;
         }
+
+        // Top Deals slider for mobile
+        const catProducts = products.filter(p => p.category && p.category.toLowerCase() === cat.name.toLowerCase());
+        const featuredProducts = catProducts.slice(0, 4);
 
         let featuredHtml = '';
         if (featuredProducts.length > 0) {
@@ -187,12 +414,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="hub-products-slider">
                         ${featuredProducts.map(p => {
                             const detailsUrl = window.adjustUrl ? window.adjustUrl(`product-details.html?id=${p.id}`) : `product-details.html?id=${p.id}`;
-                            const discountPrice = p.discountPrice ? p.discountPrice.toLocaleString('en-IN') : p.price.toLocaleString('en-IN');
+                            const pr = p.discountPrice || p.price;
+                            const formattedPrice = window.SriMartI18n ? window.SriMartI18n.formatPrice(pr) : `₹${pr}`;
+                            const pImg = (p.images && p.images[0]) || p.image || '';
                             return `
                                 <a href="${detailsUrl}" class="hub-mini-card">
-                                    <img src="${p.images[0]}" alt="${p.name}" class="hub-mini-img" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/200x200/eeeeee/878787?text=Product';">
+                                    <img src="${pImg}" alt="${p.name}" class="hub-mini-img" width="70" height="70" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${catIcon}') : (this.style.display='none')">
                                     <span class="hub-mini-title">${p.name}</span>
-                                    <span class="hub-mini-price">₹${discountPrice}</span>
+                                    <span class="hub-mini-price">${formattedPrice}</span>
                                 </a>
                             `;
                         }).join('')}
@@ -201,25 +430,43 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         }
 
+        const dealsUrl = window.adjustUrl ? window.adjustUrl('deals.html') : 'deals.html';
+        const countText = stats && stats.productCountLabel ? stats.productCountLabel : `${prodCount} Products`;
+
         contentContainer.innerHTML = `
-            <!-- Content Header Banner -->
+            <!-- Today's Deals Tile -->
+            <a href="${dealsUrl}" class="mobile-today-deals-tile" aria-label="Explore Today's Deals">
+                <div class="today-deals-badge">
+                    <i class="fas fa-fire"></i>
+                    <span>Today's Deals</span>
+                </div>
+                <div class="today-deals-text">Up to 70% OFF &bull; Top Offers</div>
+                <i class="fas fa-arrow-right today-deals-arrow"></i>
+            </a>
+
+            <!-- Rich Content Header Banner -->
             <div class="content-header-banner">
                 <div class="content-heading-group">
                     <h2 class="content-heading">
-                        <i class="${cat.icon}" style="color: var(--primary-color);"></i>
+                        <i class="${catIcon}" style="color: var(--primary-color);"></i>
                         ${cat.name}
                     </h2>
-                    <span class="content-subheading">${subcategories.length} subcategories available</span>
+                    <span class="content-subheading">
+                        ${countText} &bull; ${brandCount} Brands ${maxDisc > 0 ? `&bull; Up to ${maxDisc}% OFF` : ''}
+                    </span>
                 </div>
                 <a href="${categoryTargetUrl}" class="view-all-category-btn">
-                    Explore All <i class="fas fa-arrow-right"></i>
+                    Shop All <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
+
+            <!-- Shop by price pills -->
+            ${priceChipsHtml}
 
             <!-- Popular Subcategories Section -->
             <div class="subcategories-section-title">
                 <i class="fas fa-th-large" style="color: var(--primary-color); font-size: 0.85rem;"></i>
-                Popular in ${cat.name}
+                Subcategories in ${cat.name}
             </div>
 
             <div class="subcategories-grid">
@@ -235,18 +482,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Handle browser back/forward history events
-    window.addEventListener('popstate', (e) => {
+    window.addEventListener('popstate', () => {
         const params = new URLSearchParams(window.location.search);
         const catName = params.get('category');
         if (catName) {
-            const found = categories.find(c => c.name.toLowerCase() === catName.toLowerCase());
+            const canonical = (catName.toLowerCase() === 'phones') ? 'Mobiles' : catName;
+            const found = categories.find(c => c.name.toLowerCase() === canonical.toLowerCase());
             if (found) {
                 selectCategory(found, false);
             }
         }
     });
 
-    // Initialize Rail and Initial Content
-    renderRail();
-    selectCategory(activeCategory, false);
+    // =========================================================================
+    // 3. INITIALIZATION
+    // =========================================================================
+    // Desktop View Init
+    renderDesktopCategoriesGrid();
+    setupDesktopSearch();
+    renderTrendingCategories();
+    renderPriceShortcuts();
+    renderTopBrandsHub();
+
+    // Mobile View Init
+    if (railContainer && contentContainer) {
+        renderRail();
+        selectCategory(activeCategory, false);
+    }
 });

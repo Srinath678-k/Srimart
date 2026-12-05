@@ -1,5 +1,25 @@
 document.addEventListener('DOMContentLoaded', () => {
-    if (!window.SriMartData) return;
+    if (!window.SriMartData || !Array.isArray(window.SriMartData.categories) || !Array.isArray(window.SriMartData.products)) {
+        console.error('SriMartData is missing on category page.');
+        const mainEl = document.querySelector('main') || document.querySelector('.products-page-container') || document.body;
+        if (mainEl) {
+            mainEl.innerHTML = `
+                <div class="container" style="text-align:center; padding: 80px 20px; max-width: 600px; margin: 0 auto;">
+                    <div style="font-size: 3rem; color: var(--error-color, #e53935); margin-bottom: 16px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; color: var(--text-color, #222);">Could not load category.</h2>
+                    <p style="color: var(--text-secondary, #666); margin-bottom: 24px; font-size: 0.95rem;">
+                        Category catalog data could not be loaded. Please check your connection and reload.
+                    </p>
+                    <button type="button" class="btn-primary" onclick="window.location.reload();" style="padding: 10px 22px; cursor: pointer;">
+                        <i class="fas fa-redo"></i> Reload
+                    </button>
+                </div>
+            `;
+        }
+        return;
+    }
 
     // Element references
     const heroSection = document.getElementById('category-hero');
@@ -7,15 +27,53 @@ document.addEventListener('DOMContentLoaded', () => {
     const subcategoryChipsContainer = document.getElementById('subcategory-chips');
     const topPicksGrid = document.getElementById('top-picks-grid');
     const topPicksSection = document.getElementById('top-picks-section');
+    const topBrandsSection = document.getElementById('top-brands-section');
     const exploreSection = document.getElementById('explore-section');
     const mainContainer = document.querySelector('.products-page-container');
     const breadcrumbs = document.getElementById('breadcrumbs');
+    const mobileHighlightsQuery = window.matchMedia('(max-width: 576px)');
+    const highlightSections = [topBrandsSection, topPicksSection].filter(Boolean);
+    const highlightPlaceholders = new Map();
+
+    function updateMobileHighlightPlacement() {
+        if (!mainContainer || !mainContainer.parentNode) return;
+        if (mobileHighlightsQuery.matches) {
+            const parent = mainContainer.parentNode;
+            let insertionPoint = mainContainer.nextSibling;
+            highlightSections.forEach(section => {
+                if (!highlightPlaceholders.has(section)) {
+                    const placeholder = document.createComment('category highlight position');
+                    section.parentNode.insertBefore(placeholder, section);
+                    highlightPlaceholders.set(section, placeholder);
+                }
+                parent.insertBefore(section, insertionPoint);
+                insertionPoint = section.nextSibling;
+            });
+            return;
+        }
+
+        highlightSections.forEach(section => {
+            const placeholder = highlightPlaceholders.get(section);
+            if (placeholder && placeholder.parentNode) {
+                placeholder.parentNode.insertBefore(section, placeholder);
+                placeholder.remove();
+                highlightPlaceholders.delete(section);
+            }
+        });
+    }
+
+    if (typeof mobileHighlightsQuery.addEventListener === 'function') {
+        mobileHighlightsQuery.addEventListener('change', updateMobileHighlightPlacement);
+    } else if (typeof mobileHighlightsQuery.addListener === 'function') {
+        mobileHighlightsQuery.addListener(updateMobileHighlightPlacement);
+    }
+    updateMobileHighlightPlacement();
 
     let categoryData = null;
 
-    // Subcategory custom imagery mapping
-    const subcategoryImages = {
-        "Laptops": "https://images.unsplash.com/photo-1496181130204-7552cc145cdb?w=150&h=150&fit=crop",
+    // Subcategory custom imagery mapping from centralized categoryStats helper
+    const subcategoryImages = (window.CategoryStats && window.CategoryStats.SUBCATEGORY_IMAGES) || window.subcategoryImages || {
+        "Laptops": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=150&h=150&fit=crop",
         "Audio": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=150&h=150&fit=crop",
         "Wearables": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=150&h=150&fit=crop",
         "Accessories": "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=150&h=150&fit=crop",
@@ -25,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "iPhones": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=150&h=150&fit=crop",
         "Samsung Galaxy": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=150&h=150&fit=crop",
         "Nothing Phones": "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=150&h=150&fit=crop",
-        "Flagship Phones": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=150&h=150&fit=crop",
+        "Flagship Phones": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=150&h=150&fit=crop",
         "Feature Phones": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=150&h=150&fit=crop",
         "Cases & Covers": "https://images.unsplash.com/photo-1605464315542-bda3e2f4e605?w=150&h=150&fit=crop",
         "Men's Clothing": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=150&h=150&fit=crop",
@@ -40,11 +98,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "Football Shoes": "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=150&h=150&fit=crop",
         "Sports Shoes": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop",
         "Casual Shoes": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=150&h=150&fit=crop",
-        "Formal Shoes": "https://images.unsplash.com/photo-1614252332824-f2fcdd6651a0?w=150&h=150&fit=crop",
+        "Formal Shoes": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=150&h=150&fit=crop",
         "Cookware": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=150&h=150&fit=crop",
         "Furniture": "https://images.unsplash.com/photo-1505797149-43b0069ec26b?w=150&h=150&fit=crop",
         "Home Decor": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=150&h=150&fit=crop",
-        "Fresh Produce": "https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?w=150&h=150&fit=crop",
+        "Fresh Produce": "https://images.unsplash.com/photo-1579613832125-5d34a13ffe2a?w=150&h=150&fit=crop",
         "Dairy & Bakery": "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=150&h=150&fit=crop",
         "Snacks & Dry Fruits": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=150&h=150&fit=crop",
         "Action Figures": "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=150&h=150&fit=crop",
@@ -55,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
         "Educational": "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=150&h=150&fit=crop",
         "Skincare": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=150&h=150&fit=crop",
         "Sunscreens": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=150&h=150&fit=crop",
-        "Moisturizers": "https://images.unsplash.com/photo-1608248597359-009943f07a04?w=150&h=150&fit=crop",
-        "Face Wash & Cleansers": "https://images.unsplash.com/photo-1556228722-d0b5be04912d?w=150&h=150&fit=crop",
+        "Moisturizers": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=150&h=150&fit=crop",
+        "Face Wash & Cleansers": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=150&h=150&fit=crop",
         "Serums & Treatments": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=150&h=150&fit=crop",
         "Makeup": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=150&h=150&fit=crop",
         "Fragrance": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=150&h=150&fit=crop",
@@ -96,37 +154,121 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderSingleCategory(categoryName) {
-        categoryData = window.SriMartData.categories.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
+        const canonicalName = (categoryName && categoryName.toLowerCase() === 'phones') ? 'Mobiles' : categoryName;
+        categoryData = window.SriMartData.categories.find(c => c.name.toLowerCase() === canonicalName.toLowerCase());
 
         if (!categoryData) {
-            if (heroTitle) heroTitle.textContent = "Category Not Found";
             if (heroSection) {
                 heroSection.style.display = 'flex';
-                heroSection.style.backgroundImage = "url('https://placehold.co/1200x400/eeeeee/878787?text=Not+Found')";
+                heroSection.style.background = 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)';
+                const heroBgEl = document.getElementById('category-hero-bg');
+                if (heroBgEl) heroBgEl.innerHTML = '';
+                if (heroTitle) heroTitle.textContent = 'Category Not Found';
+                const heroDescEl = document.getElementById('category-hero-desc');
+                if (heroDescEl) heroDescEl.textContent = 'The requested category does not exist or may have been moved.';
+                const heroStatsEl = document.getElementById('category-hero-stats');
+                if (heroStatsEl) heroStatsEl.innerHTML = '';
+                const heroActionsEl = document.getElementById('category-hero-actions');
+                if (heroActionsEl) {
+                    heroActionsEl.innerHTML = `<a class="hero-btn hero-btn-all" href="${window.adjustUrl('categories.html')}"><i class="fas fa-th-large"></i> Browse All Categories</a>`;
+                }
             }
-            if (mainContainer) {
-                mainContainer.style.display = 'block';
-                mainContainer.innerHTML = `
-                    <div style="text-align:center; padding: 100px 20px;">
-                        <h2>Oops! We couldn't find that category.</h2>
-                        <a href="${window.adjustUrl('categories.html')}" class="btn-primary" style="display:inline-block; margin-top:20px; text-decoration:none; padding:10px 20px;">View All Categories</a>
-                    </div>
-                `;
-            }
+            if (exploreSection) exploreSection.style.display = 'none';
+            if (topPicksSection) topPicksSection.style.display = 'none';
+            if (subcategoryChipsContainer) subcategoryChipsContainer.style.display = 'none';
+            if (breadcrumbs) breadcrumbs.style.display = 'none';
+            if (mainContainer) mainContainer.style.display = 'none';
             return;
+        }
+
+        // If a subcategory parameter is present, check if valid; if invalid, remove it
+        const currentUrlParams = new URLSearchParams(window.location.search);
+        const subParam = currentUrlParams.get('subcategory');
+        if (subParam) {
+            const requestedSubs = subParam.split(',');
+            const validSubs = requestedSubs.filter(s => categoryData.subcategories.includes(s));
+            if (validSubs.length === 0) {
+                const cleanUrl = new URL(window.location);
+                cleanUrl.searchParams.delete('subcategory');
+                window.history.replaceState({}, '', cleanUrl);
+            }
         }
 
         if (heroSection) {
             heroSection.style.display = 'flex';
-            heroSection.style.backgroundImage = `url('${categoryData.image}')`;
+            heroSection.style.background = '#0f172a';
+            if (categoryData.accentColor) {
+                heroSection.style.setProperty('--hero-accent', categoryData.accentColor);
+            }
+
+            // Image element with fetchpriority="high" and alt text
+            const heroBgEl = document.getElementById('category-hero-bg');
+            const heroSrc = categoryData.heroImage || (categoryData.image ? categoryData.image.replace('w=100&h=100', 'w=1600&h=500') : '');
+            if (heroBgEl && heroSrc) {
+                heroBgEl.innerHTML = `<img src="${heroSrc}" alt="${categoryData.name}" fetchpriority="high" loading="eager" onerror="this.style.display='none';">`;
+            }
+
+            // Title & Tagline
+            if (heroTitle) heroTitle.textContent = categoryData.name;
+            const heroDescEl = document.getElementById('category-hero-desc');
+            if (heroDescEl) {
+                heroDescEl.textContent = categoryData.tagline || "Explore the best products tailored for you.";
+            }
+
+            // Real calculated Stats Chips using categoryStats helper
+            const heroStatsEl = document.getElementById('category-hero-stats');
+            const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(categoryData.name) : null;
+            if (heroStatsEl) {
+                const productCount = stats ? stats.productCount : (window.SriMartData.products || []).filter(p => p.category && p.category.toLowerCase() === categoryData.name.toLowerCase()).length;
+                const brandCount = stats ? stats.brandCount : 0;
+                const maxDiscount = stats ? stats.maxDiscount : 0;
+
+                let statsHtml = '';
+                if (productCount > 0) {
+                    const countLabel = stats && stats.productCountLabel ? stats.productCountLabel : `${productCount} Products`;
+                    statsHtml += `<span class="hero-stat-chip"><i class="fas fa-box"></i> ${countLabel}</span>`;
+                }
+                if (brandCount > 0) {
+                    statsHtml += `<span class="hero-stat-chip"><i class="fas fa-tags"></i> ${brandCount} Brands</span>`;
+                }
+                if (maxDiscount > 0) {
+                    statsHtml += `<span class="hero-stat-chip"><i class="fas fa-fire"></i> Up to ${maxDiscount}% OFF</span>`;
+                }
+                heroStatsEl.innerHTML = statsHtml;
+            }
+
+            // Action Buttons: Hero keeps ONLY Shop All button (subcategories shown once in sticky chip row & Explore circles)
+            const heroActionsEl = document.getElementById('category-hero-actions');
+            if (heroActionsEl) {
+                const shopAllUrl = window.adjustUrl ? window.adjustUrl(`category.html?category=${encodeURIComponent(categoryData.name)}`) : `category.html?category=${encodeURIComponent(categoryData.name)}`;
+                heroActionsEl.innerHTML = `<a class="hero-btn hero-btn-all" href="${shopAllUrl}"><i class="fas fa-shopping-bag"></i> Shop All ${categoryData.name}</a>`;
+            }
         }
         if (exploreSection) {
             exploreSection.style.display = 'block';
-            // Auto open explore section details on desktop, collapse on mobile
-            if (window.innerWidth > 768) {
-                exploreSection.setAttribute('open', '');
+            // Persist open/closed state in sessionStorage
+            const exploreStorageKey = `srimart_explore_open_${categoryData.name.toLowerCase()}`;
+            const savedState = sessionStorage.getItem(exploreStorageKey);
+            if (savedState !== null) {
+                if (savedState === 'true') {
+                    exploreSection.setAttribute('open', '');
+                } else {
+                    exploreSection.removeAttribute('open');
+                }
             } else {
-                exploreSection.removeAttribute('open');
+                if (window.innerWidth > 768) {
+                    exploreSection.setAttribute('open', '');
+                } else {
+                    exploreSection.removeAttribute('open');
+                }
+            }
+
+            if (!exploreSection.dataset.listenerAttached) {
+                exploreSection.dataset.listenerAttached = 'true';
+                exploreSection.addEventListener('toggle', () => {
+                    const catKey = categoryData ? `srimart_explore_open_${categoryData.name.toLowerCase()}` : 'srimart_explore_open';
+                    sessionStorage.setItem(catKey, exploreSection.open ? 'true' : 'false');
+                });
             }
         }
         if (topPicksSection) topPicksSection.style.display = 'block';
@@ -143,11 +285,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const categoryBlurbs = {
             "Electronics": "Discover the latest cutting-edge tech. From high-performance laptops to smart home devices, upgrade your lifestyle with our premium electronics.",
             "Phones": "Stay connected with top-tier smartphones. Whether you're looking for flagship cameras or budget-friendly performance, we have the perfect device for you.",
+            "Mobiles": "Stay connected with top-tier smartphones. Whether you're looking for flagship cameras or budget-friendly performance, we have the perfect device for you.",
             "Fashion": "Step up your style game. Explore trending collections, seasonal must-haves, and timeless classics for every occasion.",
             "Footwear": "Find your perfect pair. From athletic sneakers to elegant formals, step out in comfort and style.",
             "Home & Kitchen": "Transform your living space. Discover aesthetic decor, smart appliances, and everyday essentials to make your house a home.",
             "Grocery": "Fresh, fast, and reliable. Explore our curated selection of fresh produce, dairy, bakery, snacks, and grocery essentials delivered right to your doorstep.",
-            "Gadgets": "Accessorize your tech. Explore smartwatches, premium audio gear, and innovative accessories to complement your devices."
+            "Toys": "Delight imaginations of all ages with trending action figures, building sets, board games, and creative learning playsets.",
+            "Beauty": "Pamper yourself with premium skincare, makeup, fragrances, and essential grooming products from trusted beauty brands.",
+            "Books": "Fuel your mind with bestselling fiction, non-fiction, productivity classics, finance guides, and academic favorites.",
+            "Beverages": "Refresh and revitalize with organic green teas, artisan coffee blends, natural juices, and chilled soft drinks.",
+            "Pet Care": "Show love to your pets with wholesome foods, durable toys, and gentle grooming essentials.",
+            "Automotive": "Keep your ride in peak condition with high-grade car and motorcycle accessories, riding gear, and maintenance supplies."
         };
 
         const blurbEl = document.getElementById('category-blurb');
@@ -164,28 +312,22 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render price buckets
         renderPriceBuckets();
 
+        // Render Top Brands row
+        renderTopBrands();
+
         // Related Explore section rendering
         renderRelatedSection();
 
         // Render Top Picks section
         renderTopPicks();
 
-        // Sync Cart indicators
-        syncCartIndicators();
     }
 
     function renderBreadcrumbs() {
         if (!breadcrumbs || !categoryData) return;
         
-        let backLink = '';
-        if (window.innerWidth <= 768) {
-            const categoriesHubUrl = window.adjustUrl ? window.adjustUrl('categories.html') : 'categories.html';
-            backLink = `<a href="${categoriesHubUrl}" class="back-to-all-categories-link" style="color:var(--primary-color); font-weight:600; margin-right:12px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;"><i class="fas fa-arrow-left"></i> All Categories</a>`;
-        }
-        
         breadcrumbs.innerHTML = `
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">
-                ${backLink}
                 <a href="${window.adjustUrl ? window.adjustUrl('index.html') : '../index.html'}" style="color: inherit; text-decoration:none;">Home</a> &gt; 
                 <a href="${window.adjustUrl ? window.adjustUrl('categories.html') : 'categories.html'}" style="color: inherit; text-decoration:none;">Categories</a> &gt; 
                 <strong id="breadcrumb-current" style="color:var(--text-color);">${categoryData.name}</strong>
@@ -203,14 +345,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const activeSubcategories = currentUrlParams.get('subcategory') ? currentUrlParams.get('subcategory').split(',') : [];
 
         let chipsHtml = `
-            <button class="category-chip ${activeSubcategories.length === 0 ? 'active' : ''}" data-sub="all" role="tab" aria-selected="${activeSubcategories.length === 0}">
+            <button type="button" class="category-chip ${activeSubcategories.length === 0 ? 'active' : ''}" data-sub="all" role="tab" aria-selected="${activeSubcategories.length === 0}">
                 All ${categoryData.name}
             </button>
         `;
 
+        const catIcon = typeof window.getCategoryIcon === 'function' ? window.getCategoryIcon(categoryData.name) : (categoryData.icon || 'fas fa-tag');
+        const catImg = (typeof window.getCategoryImage === 'function' ? window.getCategoryImage(categoryData.name) : '') || categoryData.image;
+
         let visualTilesHtml = `
             <div class="visual-tile ${activeSubcategories.length === 0 ? 'active' : ''}" data-sub="all">
-                <img src="${categoryData.image}" alt="All" class="visual-tile-img" onerror="this.onerror=null;this.src='https://placehold.co/150x150?text=All';">
+                <img src="${catImg}" alt="All" class="visual-tile-img" width="80" height="80" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${catIcon}') : (this.style.display='none')">
                 <span class="visual-tile-label">All</span>
             </div>
         `;
@@ -218,20 +363,45 @@ document.addEventListener('DOMContentLoaded', () => {
         validSubs.forEach(sub => {
             const isActive = activeSubcategories.includes(sub);
             chipsHtml += `
-                <button class="category-chip ${isActive ? 'active' : ''}" data-sub="${sub}" role="tab" aria-selected="${isActive}">
+                <button type="button" class="category-chip ${isActive ? 'active' : ''}" data-sub="${sub}" role="tab" aria-selected="${isActive}">
                     ${sub}
                 </button>
             `;
-            const tileImgUrl = subcategoryImages[sub] || `https://placehold.co/150x150?text=${encodeURIComponent(sub)}`;
+            const tileImgUrl = (typeof window.getSubcategoryImage === 'function' ? window.getSubcategoryImage(sub) : subcategoryImages[sub]) || '';
+            const subIcon = typeof window.getSubcategoryIcon === 'function' ? window.getSubcategoryIcon(sub, categoryData.name) : catIcon;
+            
+            let imgMarkup = '';
+            if (tileImgUrl) {
+                imgMarkup = `<img src="${tileImgUrl}" alt="${sub}" class="visual-tile-img" width="80" height="80" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${subIcon}') : (this.style.display='none')">`;
+            } else {
+                imgMarkup = `<div class="visual-tile-img cat-icon-fallback-tile" style="width:80px;height:80px;"><i class="${subIcon}"></i></div>`;
+            }
+
             visualTilesHtml += `
                 <div class="visual-tile ${isActive ? 'active' : ''}" data-sub="${sub}">
-                    <img src="${tileImgUrl}" alt="${sub}" class="visual-tile-img" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/150x150?text=Subcategory';">
+                    ${imgMarkup}
                     <span class="visual-tile-label">${sub}</span>
                 </div>
             `;
         });
 
         subcategoryChipsContainer.innerHTML = chipsHtml;
+
+        // Scroll active chip into view inside its container only, or reset scroll to 0
+        const activeChip = subcategoryChipsContainer.querySelector('.category-chip.active');
+        if (activeChip) {
+            const chipLeft = activeChip.offsetLeft;
+            const chipRight = chipLeft + activeChip.offsetWidth;
+            const scrollLeft = subcategoryChipsContainer.scrollLeft;
+            const containerWidth = subcategoryChipsContainer.clientWidth;
+            if (chipLeft < scrollLeft) {
+                subcategoryChipsContainer.scrollTo({ left: chipLeft, behavior: 'smooth' });
+            } else if (chipRight > scrollLeft + containerWidth) {
+                subcategoryChipsContainer.scrollTo({ left: chipRight - containerWidth, behavior: 'smooth' });
+            }
+        } else {
+            subcategoryChipsContainer.scrollLeft = 0;
+        }
 
         const visualTilesContainer = document.getElementById('explore-visual-tiles');
         if (visualTilesContainer) {
@@ -277,29 +447,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const priceContainer = document.getElementById('price-bucket-pills');
         if (!priceContainer || !categoryData) return;
 
-        let buckets = [
-            { label: 'Under ₹500', min: 0, max: 500 },
-            { label: '₹500 - ₹2000', min: 500, max: 2000 },
-            { label: 'Above ₹2000', min: 2000, max: Infinity }
-        ];
-
-        if (categoryData.name === 'Phones' || categoryData.name === 'Mobiles') {
-            buckets = [
-                { label: 'Under ₹15000', min: 0, max: 15000 },
-                { label: '₹15000 - ₹30000', min: 15000, max: 30000 },
-                { label: 'Above ₹30000', min: 30000, max: Infinity }
+        const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(categoryData.name) : null;
+        const buckets = (stats && Array.isArray(stats.priceBuckets) && stats.priceBuckets.length > 0)
+            ? stats.priceBuckets
+            : [
+                { label: 'Under ₹500', min: 0, max: 500 },
+                { label: '₹500 - ₹2,000', min: 500, max: 2000 },
+                { label: 'Above ₹2,000', min: 2000, max: Infinity }
             ];
-        } else if (categoryData.name === 'Electronics') {
-            buckets = [
-                { label: 'Under ₹1000', min: 0, max: 1000 },
-                { label: '₹1000 - ₹5000', min: 1000, max: 5000 },
-                { label: 'Above ₹5000', min: 5000, max: Infinity }
-            ];
-        }
 
-        let html = `<div class="price-pill active" data-min="0" data-max="Infinity">Any Price</div>`;
+        const minInput = document.getElementById('min-price');
+        const maxInput = document.getElementById('max-price');
+        const currentMin = minInput ? minInput.value.trim() : '';
+        const currentMax = maxInput ? maxInput.value.trim() : '';
+
+        const isAnyActive = !currentMin && !currentMax;
+        let html = `<button type="button" class="price-pill ${isAnyActive ? 'active' : ''}" data-min="0" data-max="Infinity">Any Price</button>`;
         buckets.forEach(b => {
-            html += `<div class="price-pill" data-min="${b.min}" data-max="${b.max}">${b.label}</div>`;
+            const minMatches = (String(b.min) === currentMin) || (!currentMin && b.min === 0);
+            const maxMatches = (String(b.max) === currentMax) || (!currentMax && b.max === Infinity);
+            const isMatch = !isAnyActive && minMatches && maxMatches;
+            const countLabel = typeof b.count === 'number' ? ` (${b.count})` : '';
+            html += `<button type="button" class="price-pill ${isMatch ? 'active' : ''}" data-min="${b.min}" data-max="${b.max}">${b.label}${countLabel}</button>`;
         });
         priceContainer.innerHTML = html;
 
@@ -311,19 +480,69 @@ document.addEventListener('DOMContentLoaded', () => {
                 const min = e.currentTarget.dataset.min;
                 const max = e.currentTarget.dataset.max;
 
-                const minInput = document.getElementById('min-price');
-                const maxInput = document.getElementById('max-price');
-
                 if (minInput && maxInput) {
-                    minInput.value = min === '0' ? '' : min;
-                    maxInput.value = max === 'Infinity' ? '' : max;
+                    minInput.value = (min === '0' || min === '') ? '' : min;
+                    maxInput.value = (max === 'Infinity' || max === '') ? '' : max;
 
-                    minInput.dispatchEvent(new Event('input'));
-                    maxInput.dispatchEvent(new Event('input'));
+                    minInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    maxInput.dispatchEvent(new Event('input', { bubbles: true }));
 
                     const pc = document.getElementById('products-container');
                     if (pc) pc.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
+            });
+        });
+    }
+
+    function renderTopBrands() {
+        const brandsContainer = document.getElementById('top-brands-chips');
+        const brandsSection = document.getElementById('top-brands-section');
+        if (!brandsContainer || !categoryData) return;
+
+        const stats = typeof window.getCategoryStats === 'function' ? window.getCategoryStats(categoryData.name) : null;
+        const topBrands = stats ? stats.topBrands : [];
+
+        if (!topBrands || topBrands.length === 0) {
+            if (brandsSection) brandsSection.style.display = 'none';
+            return;
+        }
+
+        if (brandsSection) brandsSection.style.display = 'block';
+
+        let html = `<button type="button" class="brand-chip active" data-brand="all"><span class="brand-chip-name">All Brands</span></button>`;
+        topBrands.forEach(b => {
+            html += `
+                <button type="button" class="brand-chip" data-brand="${b.name}">
+                    <span class="brand-chip-name">${b.name}</span>
+                    <span class="brand-chip-count">${b.count}</span>
+                </button>
+            `;
+        });
+        brandsContainer.innerHTML = html;
+
+        brandsContainer.querySelectorAll('.brand-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                brandsContainer.querySelectorAll('.brand-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                const brand = chip.dataset.brand;
+
+                const brandCheckboxes = document.querySelectorAll('.brand-filter');
+                if (brand === 'all') {
+                    brandCheckboxes.forEach(cb => { cb.checked = false; });
+                } else {
+                    brandCheckboxes.forEach(cb => {
+                        cb.checked = (cb.value.toLowerCase() === brand.toLowerCase());
+                    });
+                }
+
+                if (brandCheckboxes.length > 0) {
+                    brandCheckboxes[0].dispatchEvent(new Event('change', { bubbles: true }));
+                } else {
+                    window.dispatchEvent(new Event('filterStateChanged'));
+                }
+
+                const pc = document.getElementById('products-container');
+                if (pc) pc.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
     }
@@ -351,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
             relatedCats.forEach(rc => {
                 cardsHtml += `
                     <a href="category.html?category=${encodeURIComponent(rc.name)}" class="related-category-card">
-                        <img src="${rc.image}" alt="${rc.name}" class="related-category-img">
+                        <img src="${rc.image}" alt="${rc.name}" class="related-category-img" loading="lazy" onerror="window.handleCategoryImgError ? window.handleCategoryImgError(this, '${rc.icon || 'tag'}') : (this.style.display='none')">
                         <div class="related-category-name">${rc.name}</div>
                     </a>
                 `;
@@ -403,54 +622,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function syncCartIndicators() {
-        const cart = getCart();
-
-        // Sync Mini-Cart Widget
-        const miniCartWidget = document.getElementById('mini-cart-widget');
-        const miniCartCount = document.getElementById('mini-cart-count');
-        const miniCartTotal = document.getElementById('mini-cart-total');
-
-        if (miniCartWidget && miniCartCount && miniCartTotal) {
-            if (cart.length > 0) {
-                miniCartWidget.classList.remove('hidden');
-                miniCartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-                const total = cart.reduce((sum, item) => {
-                    const prod = window.SriMartData.products.find(p => p.id === item.id);
-                    return sum + ((prod ? prod.discountPrice : 0) * item.quantity);
-                }, 0);
-                
-                if (window.SriMartI18n) {
-                    miniCartTotal.textContent = window.SriMartI18n.formatPrice(total);
-                } else {
-                    miniCartTotal.textContent = '₹' + total.toLocaleString('en-IN');
-                }
-            } else {
-                miniCartWidget.classList.add('hidden');
-            }
-        }
-
-        // Sync In-Category indicator on focused view
-        if (categoryData) {
-            const catIndicator = document.getElementById('category-cart-indicator');
-            const catIndicatorText = document.getElementById('category-cart-indicator-text');
-            if (catIndicator && catIndicatorText) {
-                const itemsInCat = cart.filter(item => {
-                    const prod = window.SriMartData.products.find(p => p.id === item.id);
-                    return prod && prod.category === categoryData.name;
-                });
-                const qtyInCat = itemsInCat.reduce((sum, item) => sum + item.quantity, 0);
-
-                if (qtyInCat > 0) {
-                    catIndicator.classList.remove('hidden');
-                    catIndicatorText.innerHTML = `<strong>${qtyInCat} items</strong> from ${categoryData.name} already in your cart`;
-                } else {
-                    catIndicator.classList.add('hidden');
-                }
-            }
-        }
-    }
-
     function switchToSingleCategoryInPlace(catName) {
         window.history.pushState({}, '', `?category=${encodeURIComponent(catName)}`);
         renderSingleCategory(catName);
@@ -472,17 +643,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Dynamic cart & currency listeners
-    subscribe('cart', () => {
-        syncCartIndicators();
-        if (categoryData) {
-            renderSingleCategory(categoryData.name);
+    subscribe('cart', (cart) => {
+        if (typeof window.updateProductCardsCartState === 'function') {
+            window.updateProductCardsCartState(cart);
+        }
+    });
+
+    subscribe('wishlist', (wishlist) => {
+        if (typeof window.updateProductCardsWishlistState === 'function') {
+            window.updateProductCardsWishlistState(wishlist);
         }
     });
 
     subscribe('currency', () => {
-        syncCartIndicators();
         if (categoryData) {
-            renderRelatedSection();
+            if (typeof window !== 'undefined' && typeof window.preserveScroll === 'function') {
+                window.preserveScroll(() => renderRelatedSection());
+            } else {
+                renderRelatedSection();
+            }
         }
     });
 

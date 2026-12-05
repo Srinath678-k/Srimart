@@ -10,17 +10,29 @@ document.addEventListener('DOMContentLoaded', () => {
         let center = [28.6139, 77.2090]; 
         
         // Check if we have a saved location
-        const savedLoc = JSON.parse(localStorage.getItem('srimart_delivery_loc'));
-        if (savedLoc) {
+        let savedLoc = null;
+        try {
+            savedLoc = typeof getDeliveryLoc === 'function' ? getDeliveryLoc() : (typeof safeParse === 'function' ? safeParse('srimart_delivery_loc', null) : JSON.parse(localStorage.getItem('srimart_delivery_loc')));
+        } catch (e) {
+            savedLoc = null;
+        }
+        if (savedLoc && typeof savedLoc.lat === 'number' && typeof savedLoc.lng === 'number') {
             center = [savedLoc.lat, savedLoc.lng];
         }
 
         const map = L.map('checkout-map').setView(center, 13);
         
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '© OpenStreetMap contributors'
-        }).addTo(map);
+        if (typeof createTileLayer === 'function') {
+            createTileLayer(L, map);
+        } else if (typeof window.SriMartMapTiles?.createTileLayer === 'function') {
+            window.SriMartMapTiles.createTileLayer(L, map);
+        } else {
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors',
+                referrerPolicy: 'strict-origin-when-cross-origin'
+            }).addTo(map);
+        }
 
         const marker = L.marker(center, {
             draggable: true
@@ -30,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         async function reverseGeocode(lat, lng) {
             try {
                 const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+                if (!response.ok) return;
                 const data = await response.json();
                 
                 if (data && data.address) {
@@ -59,7 +72,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // On drag end, update location and reverse geocode
         marker.on('dragend', function (e) {
             const pos = marker.getLatLng();
-            localStorage.setItem('srimart_delivery_loc', JSON.stringify({lat: pos.lat, lng: pos.lng}));
+            const locData = {lat: pos.lat, lng: pos.lng};
+            if (typeof setDeliveryLoc === 'function') {
+                setDeliveryLoc(locData);
+            } else {
+                localStorage.setItem('srimart_delivery_loc', JSON.stringify(locData));
+            }
             reverseGeocode(pos.lat, pos.lng);
         });
 
@@ -69,7 +87,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const pos = [position.coords.latitude, position.coords.longitude];
                 map.setView(pos, 15);
                 marker.setLatLng(pos);
-                localStorage.setItem('srimart_delivery_loc', JSON.stringify({lat: pos[0], lng: pos[1]}));
+                const locData = {lat: pos[0], lng: pos[1]};
+                if (typeof setDeliveryLoc === 'function') {
+                    setDeliveryLoc(locData);
+                } else {
+                    localStorage.setItem('srimart_delivery_loc', JSON.stringify(locData));
+                }
                 reverseGeocode(pos[0], pos[1]);
             }, (err) => {
                 console.log("Geolocation denied or failed. Using default location.");
@@ -85,10 +108,17 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const map = L.map('store-locator-map').setView(center, 11);
         
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '© OpenStreetMap contributors'
-        }).addTo(map);
+        if (typeof createTileLayer === 'function') {
+            createTileLayer(L, map);
+        } else if (typeof window.SriMartMapTiles?.createTileLayer === 'function') {
+            window.SriMartMapTiles.createTileLayer(L, map);
+        } else {
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors',
+                referrerPolicy: 'strict-origin-when-cross-origin'
+            }).addTo(map);
+        }
 
         const stores = [
             {
@@ -119,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3>${store.name}</h3>
                     <p><i class="fas fa-map-marker-alt"></i> ${store.address}</p>
                     <p><i class="fas fa-clock"></i> ${store.hours}</p>
-                    <button class="btn-primary" style="margin-top: 10px; padding: 5px 10px; font-size: 0.8rem; width: 100%;">Get Directions</button>
+                    <button type="button" class="btn-primary" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}', '_blank')" style="margin-top: 10px; padding: 5px 10px; font-size: 0.8rem; width: 100%; cursor: pointer;">Get Directions</button>
                 </div>
             `;
             

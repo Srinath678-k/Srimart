@@ -4,6 +4,8 @@
 
 .auth-container {
     min-height: calc(100vh - 160px);
+    min-height: calc(100svh - 160px);
+    min-height: calc(100dvh - 160px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,39 +72,6 @@
     font-size: 1.5rem;
 }
 
-.form-group {
-    margin-bottom: var(--spacing-lg);
-    position: relative;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-.form-group input {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    font-size: 1rem;
-    transition: border-color var(--transition-fast);
-}
-
-.form-group input:focus {
-    border-color: var(--primary-color);
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(11, 110, 79, 0.1);
-}
-
-[data-theme="dark"] .form-group input:focus {
-    box-shadow: 0 0 0 2px rgba(18, 157, 114, 0.2);
-}
-
 .form-group .toggle-password {
     position: absolute;
     right: 16px;
@@ -111,41 +80,7 @@
     color: var(--text-secondary);
 }
 
-.error-message {
-    color: var(--error-color);
-    font-size: 0.85rem;
-    margin-top: 5px;
-    display: none;
-}
 
-.form-group.error input {
-    border-color: var(--error-color);
-}
-
-.form-group.error .error-message {
-    display: block;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-lg);
-}
-
-.remember-me {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-
-.forgot-password {
-    color: var(--primary-color);
-    font-size: 0.9rem;
-    font-weight: 500;
-}
 
 .auth-submit-btn {
     width: 100%;
@@ -236,6 +171,8 @@
     .auth-container {
         padding: 16px 12px 40px 12px;
         min-height: calc(100vh - 180px);
+        min-height: calc(100svh - 180px);
+        min-height: calc(100dvh - 180px);
     }
     .auth-card {
         flex-direction: column;

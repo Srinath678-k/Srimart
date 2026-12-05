@@ -1,9 +1,11 @@
 const FormValidation = {
     // Show error message
     showError: (inputElement, message) => {
-        const formGroup = inputElement.closest('.form-group');
+        if (!inputElement) return;
+        const formGroup = typeof inputElement.closest === 'function' ? inputElement.closest('.form-group') : (inputElement._formGroup || null);
         if (!formGroup) return;
         formGroup.classList.add('error');
+        formGroup.classList.add('has-error');
         let errorEl = formGroup.querySelector('.error-message');
         if (!errorEl) {
             errorEl = document.createElement('div');
@@ -11,22 +13,42 @@ const FormValidation = {
             formGroup.appendChild(errorEl);
         }
         errorEl.textContent = message;
+
+        // Accessibility attributes
+        const errId = inputElement.id ? `${inputElement.id}-error` : `err-${Math.random().toString(36).substring(2, 9)}`;
+        if (typeof errorEl.setAttribute === 'function') {
+            if (!errorEl.id) errorEl.setAttribute('id', errId);
+        } else {
+            if (!errorEl.id) errorEl.id = errId;
+        }
+        const activeErrId = errorEl.id || errId;
+        if (typeof inputElement.setAttribute === 'function') {
+            inputElement.setAttribute('aria-invalid', 'true');
+            inputElement.setAttribute('aria-describedby', activeErrId);
+        }
     },
 
     // Clear error message
     clearError: (inputElement) => {
-        const formGroup = inputElement.closest('.form-group');
+        if (!inputElement) return;
+        const formGroup = typeof inputElement.closest === 'function' ? inputElement.closest('.form-group') : (inputElement._formGroup || null);
         if (!formGroup) return;
         formGroup.classList.remove('error');
+        formGroup.classList.remove('has-error');
         const errorEl = formGroup.querySelector('.error-message');
         if (errorEl) {
             errorEl.textContent = '';
+        }
+        if (typeof inputElement.removeAttribute === 'function') {
+            inputElement.removeAttribute('aria-invalid');
+            inputElement.removeAttribute('aria-describedby');
         }
     },
 
     // Clear all errors in a form
     clearAllErrors: (form) => {
-        const inputs = form.querySelectorAll('input');
+        if (!form) return;
+        const inputs = form.querySelectorAll('input, select, textarea');
         inputs.forEach(input => FormValidation.clearError(input));
     },
 

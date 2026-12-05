@@ -89,42 +89,37 @@ function initHeroSlider() {
         startInterval();
     }
 
-    // Touch Swipe with horizontal vs vertical threshold
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchEndX = 0;
-    let touchEndY = 0;
-
-    slidesContainer.addEventListener('touchstart', (e) => {
-        if (e.touches.length > 0) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
+    // Let taps and horizontal swipes advance the hero on touch and pointer devices.
+    let pointerStart = null;
+    slidesContainer.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        if (e.target.closest('button, a')) {
+            pointerStart = null;
+            return;
         }
-    }, { passive: true });
+        pointerStart = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    });
 
-    slidesContainer.addEventListener('touchend', (e) => {
-        if (e.changedTouches.length > 0) {
-            touchEndX = e.changedTouches[0].clientX;
-            touchEndY = e.changedTouches[0].clientY;
-            handleHeroSwipe();
-        }
-    }, { passive: true });
+    slidesContainer.addEventListener('pointerup', (e) => {
+        if (!pointerStart || pointerStart.pointerId !== e.pointerId) return;
 
-    function handleHeroSwipe() {
-        const diffX = touchEndX - touchStartX;
-        const diffY = touchEndY - touchStartY;
-        // Ensure horizontal intent
+        const diffX = e.clientX - pointerStart.x;
+        const diffY = e.clientY - pointerStart.y;
+        pointerStart = null;
+        if (e.target.closest('button, a')) return;
+
         if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
-            if (diffX < 0) {
-                // Swipe Left -> Next
-                goToSlide(currentSlide + 1);
-            } else {
-                // Swipe Right -> Prev
-                goToSlide(currentSlide - 1);
-            }
+            goToSlide(currentSlide + (diffX < 0 ? 1 : -1));
+            resetInterval();
+        } else if (Math.abs(diffX) < 10 && Math.abs(diffY) < 10) {
+            goToSlide(currentSlide + 1);
             resetInterval();
         }
-    }
+    });
+
+    slidesContainer.addEventListener('pointercancel', () => {
+        pointerStart = null;
+    });
 
     // Pause on mouse hover
     const heroSlider = slidesContainer.closest('.hero-slider');

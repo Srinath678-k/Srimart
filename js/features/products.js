@@ -5,7 +5,40 @@
 
 
 function initProductsPage() {
-    if (!window.SriMartData) return;
+    if (!window.SriMartData || !Array.isArray(window.SriMartData.products)) {
+        console.error('SriMartData is missing on products page.');
+        const mainEl = document.querySelector('main') || document.querySelector('.products-page-container') || document.body;
+        if (mainEl) {
+            mainEl.innerHTML = `
+                <div class="container" style="text-align:center; padding: 80px 20px; max-width: 600px; margin: 0 auto;">
+                    <div style="font-size: 3rem; color: var(--error-color, #e53935); margin-bottom: 16px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; color: var(--text-color, #222);">Could not load products.</h2>
+                    <p style="color: var(--text-secondary, #666); margin-bottom: 24px; font-size: 0.95rem;">
+                        Product catalog data could not be loaded. Please check your connection and reload.
+                    </p>
+                    <button type="button" class="btn-primary" onclick="window.location.reload();" style="padding: 10px 22px; cursor: pointer;">
+                        <i class="fas fa-redo"></i> Reload
+                    </button>
+                </div>
+            `;
+        }
+        return;
+    }
+
+    // Single route enforcement: if visited products.html with ?category=, redirect to category.html
+    const isCategoryListingPage = window.location.pathname.includes('category.html') || window.location.pathname.endsWith('/category');
+    if (!isCategoryListingPage) {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('category')) {
+            const target = (typeof window.adjustUrl === 'function')
+                ? window.adjustUrl('category.html?' + urlParams.toString())
+                : 'category.html?' + urlParams.toString();
+            window.location.replace(target);
+            return;
+        }
+    }
 
     const productsContainer = document.getElementById('products-container');
     if (!productsContainer) return;
@@ -21,7 +54,7 @@ function initProductsPage() {
     const maxPriceInput = document.getElementById('max-price');
     const activeFiltersContainer = document.getElementById('active-filters-container');
     
-    let currentProducts = window.SriMartData.products.filter(p => p.launchStatus !== 'upcoming');
+    let currentProducts = (typeof getLiveCatalogProducts === 'function' ? getLiveCatalogProducts() : (window.SriMartData ? window.SriMartData.products : []));
     let isListView = false;
     let currentPage = 1;
     const itemsPerPage = 8;
@@ -108,8 +141,9 @@ function initProductsPage() {
         activeFilters.availability = Array.from(document.querySelectorAll('.availability-filter:checked')).map(cb => cb.value);
 
         // Filter products using matchesFilters (excluding brand filter for populateBrands)
+        const catalogList = (typeof getLiveCatalogProducts === 'function' ? getLiveCatalogProducts() : (window.SriMartData ? window.SriMartData.products : []));
         const filtersWithoutBrand = { ...activeFilters, brands: [] };
-        const baseProducts = window.SriMartData.products.filter(p => p.launchStatus !== 'upcoming' && matchesFilters(p, filtersWithoutBrand));
+        const baseProducts = catalogList.filter(p => matchesFilters(p, filtersWithoutBrand));
         
         populateBrands(baseProducts);
         
@@ -117,16 +151,6 @@ function initProductsPage() {
         let finalFiltered = baseProducts;
         if (activeFilters.brands.length > 0) {
             finalFiltered = finalFiltered.filter(p => activeFilters.brands.includes(p.brand));
-        }
-
-        // On category page, make sure we show at least 3 suitable products of the category
-        if (isCategoryPage && originalCategory && finalFiltered.length < 3) {
-            const otherProducts = window.SriMartData.products.filter(p => 
-                p.category.toLowerCase() === originalCategory.toLowerCase() && 
-                !finalFiltered.some(fp => fp.id === p.id)
-            );
-            const needed = 3 - finalFiltered.length;
-            finalFiltered = finalFiltered.concat(otherProducts.slice(0, needed));
         }
 
         currentProducts = finalFiltered;
@@ -199,7 +223,7 @@ function initProductsPage() {
         });
 
         if (chipsHtml) {
-            chipsHtml += `<button class="clear-all-filters" onclick="clearAllFilters()" style="background:none; border:none; color:var(--primary-color); font-weight:600; cursor:pointer; font-size:0.9rem;">Clear All</button>`;
+            chipsHtml += `<button type="button" class="clear-all-filters" onclick="clearAllFilters()" style="background:none; border:none; color:var(--primary-color); font-weight:600; cursor:pointer; font-size:0.9rem;">Clear All</button>`;
             activeFiltersContainer.style.display = 'flex';
             activeFiltersContainer.innerHTML = chipsHtml;
         } else {
@@ -218,13 +242,15 @@ function initProductsPage() {
                 if (catObj && catObj.subcategories) {
                     catObj.subcategories.forEach(sub => {
                         if (sub !== currentSubName) {
-                            relatedLinksHtml += `<a href="products.html?category=${encodeURIComponent(currentCatName)}&subcategory=${encodeURIComponent(sub)}" class="category-chip">${sub}</a>`;
+                            const subLink = typeof window.adjustUrl === 'function' ? window.adjustUrl(`category.html?category=${encodeURIComponent(currentCatName)}&subcategory=${encodeURIComponent(sub)}`) : `category.html?category=${encodeURIComponent(currentCatName)}&subcategory=${encodeURIComponent(sub)}`;
+                            relatedLinksHtml += `<a href="${subLink}" class="category-chip">${sub}</a>`;
                         }
                     });
                 }
             } else {
                 window.SriMartData.categories.forEach(cat => {
-                    relatedLinksHtml += `<a href="products.html?category=${encodeURIComponent(cat.name)}" class="category-chip">${cat.name}</a>`;
+                    const catLink = typeof window.adjustUrl === 'function' ? window.adjustUrl(`category.html?category=${encodeURIComponent(cat.name)}`) : `category.html?category=${encodeURIComponent(cat.name)}`;
+                    relatedLinksHtml += `<a href="${catLink}" class="category-chip">${cat.name}</a>`;
                 });
             }
             
@@ -274,11 +300,11 @@ function initProductsPage() {
         let skeletonHtml = '';
         for (let i = 0; i < count; i++) {
             skeletonHtml += `
-                <div class="skeleton-card" style="background:var(--bg-card); border-radius:12px; padding:15px; border:1px solid var(--border-color); height:400px; display:flex; flex-direction:column; gap:15px;">
-                    <div style="background:var(--bg-hover); height:180px; border-radius:8px; animation:pulse 1.5s infinite ease-in-out;"></div>
-                    <div style="background:var(--bg-hover); height:20px; width:70%; border-radius:4px; animation:pulse 1.5s infinite ease-in-out;"></div>
-                    <div style="background:var(--bg-hover); height:15px; width:40%; border-radius:4px; animation:pulse 1.5s infinite ease-in-out;"></div>
-                    <div style="background:var(--bg-hover); height:30px; border-radius:6px; animation:pulse 1.5s infinite ease-in-out; margin-top:auto;"></div>
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-card-img"></div>
+                    <div class="skeleton skeleton-card-brand"></div>
+                    <div class="skeleton skeleton-card-title"></div>
+                    <div class="skeleton skeleton-card-price"></div>
                 </div>
             `;
         }
@@ -292,7 +318,26 @@ function initProductsPage() {
 
         if (productsToRender.length === 0) {
             productsContainer.style.display = 'none';
-            if (noProductsState) noProductsState.classList.remove('hidden');
+            if (noProductsState) {
+                noProductsState.classList.remove('hidden');
+                const headingEl = noProductsState.querySelector('h3');
+                const pEl = noProductsState.querySelector('p');
+                if (activeFilters.subcategories && activeFilters.subcategories.length > 0) {
+                    if (headingEl) headingEl.textContent = "No products here yet";
+                    if (pEl) pEl.textContent = "We haven't added any products in this subcategory yet.";
+                    if (clearBtn) {
+                        clearBtn.textContent = "Browse All Products";
+                        clearBtn.onclick = window.clearAllFilters;
+                    }
+                } else {
+                    if (headingEl) headingEl.textContent = "No products found";
+                    if (pEl) pEl.textContent = "Try adjusting your filters or search criteria.";
+                    if (clearBtn) {
+                        clearBtn.textContent = "Clear All Filters";
+                        clearBtn.onclick = window.clearAllFilters;
+                    }
+                }
+            }
             renderLoadMoreButton(productsToRender);
             return;
         }
@@ -352,15 +397,37 @@ function initProductsPage() {
 
     function sortProducts(criteria) {
         const sorted = [...currentProducts];
+        const isUp = (p) => (typeof isProductUpcoming === 'function') 
+            ? isProductUpcoming(p) 
+            : (p.launchStatus === 'upcoming' || !p.price || p.price <= 0 || !p.discountPrice || p.discountPrice <= 0);
+
         switch (criteria) {
             case 'price-low':
-                sorted.sort((a, b) => a.discountPrice - b.discountPrice);
+                sorted.sort((a, b) => {
+                    const aUp = isUp(a);
+                    const bUp = isUp(b);
+                    if (aUp && !bUp) return 1;
+                    if (!aUp && bUp) return -1;
+                    if (aUp && bUp) return 0;
+                    const priceA = Number(a.discountPrice) || Number(a.price) || 0;
+                    const priceB = Number(b.discountPrice) || Number(b.price) || 0;
+                    return priceA - priceB;
+                });
                 break;
             case 'price-high':
-                sorted.sort((a, b) => b.discountPrice - a.discountPrice);
+                sorted.sort((a, b) => {
+                    const aUp = isUp(a);
+                    const bUp = isUp(b);
+                    if (aUp && !bUp) return 1;
+                    if (!aUp && bUp) return -1;
+                    if (aUp && bUp) return 0;
+                    const priceA = Number(a.discountPrice) || Number(a.price) || 0;
+                    const priceB = Number(b.discountPrice) || Number(b.price) || 0;
+                    return priceB - priceA;
+                });
                 break;
             case 'rating':
-                sorted.sort((a, b) => b.rating - a.rating);
+                sorted.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
                 break;
             case 'newest':
                 sorted.reverse();
@@ -476,23 +543,7 @@ function initProductsPage() {
                 }
             };
 
-            mobileFilterBtn.addEventListener('touchstart', (e) => {
-                if (window.innerWidth <= 992) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    toggleFiltersFromMobileButton(e);
-                    mobileFilterBtn.dataset.ignoreFilterClick = 'true';
-                    window.setTimeout(() => {
-                        delete mobileFilterBtn.dataset.ignoreFilterClick;
-                    }, 80);
-                }
-            }, { passive: false });
-
             mobileFilterBtn.addEventListener('click', (e) => {
-                if (mobileFilterBtn.dataset.ignoreFilterClick === 'true') {
-                    delete mobileFilterBtn.dataset.ignoreFilterClick;
-                    return;
-                }
                 toggleFiltersFromMobileButton(e);
             });
         }
@@ -532,6 +583,13 @@ function initProductsPage() {
             }
         });
 
+        // Close on browser back / history navigation
+        window.addEventListener('popstate', () => {
+            if (filtersSidebar && filtersSidebar.classList.contains('show')) {
+                closeFilters();
+            }
+        });
+
         // Card action event delegation
         document.addEventListener('click', (e) => {
             const card = e.target.closest('.product-card');
@@ -554,9 +612,17 @@ function initProductsPage() {
                 e.preventDefault();
                 let cart = getCart();
                 const item = cart.find(i => i.id === productId);
+                const catalog = typeof getLiveCatalogProducts === 'function' ? getLiveCatalogProducts() : (window.SriMartData ? window.SriMartData.products : []);
+                const prod = catalog.find(p => p && p.id === productId);
+                const availStock = prod ? Math.max(0, Number(prod.stock) || 0) : 10;
+                const maxAllowed = Math.min(10, availStock);
                 if (item) {
-                    if (item.quantity >= 10) {
-                        if (window.showToast) window.showToast('Maximum quantity reached', 'error');
+                    if (availStock <= 0) {
+                        if (window.showToast) window.showToast('This item is out of stock.', 'error');
+                        return;
+                    }
+                    if (item.quantity >= maxAllowed) {
+                        if (window.showToast) window.showToast(item.quantity >= availStock ? `Only ${availStock} left in stock!` : 'Maximum quantity reached', 'error');
                         return;
                     }
                     item.quantity += 1;
@@ -582,28 +648,28 @@ function initProductsPage() {
                 return;
             }
 
-            // 4. Quick View Button
-            const qvBtn = e.target.closest('.quick-view-btn');
-            if (qvBtn) {
-                e.preventDefault();
-                if (typeof window.openQuickView === 'function') window.openQuickView(productId);
-                return;
-            }
-            
-            // 5. Wishlist Button
-            const wishlistBtn = e.target.closest('.wishlist-btn');
-            if (wishlistBtn) {
-                e.preventDefault();
-                window.toggleWishlist(productId, wishlistBtn);
+            // 4. Wishlist Button (handled exclusively by navbar.js global delegation)
+            if (e.target.closest('.wishlist-btn')) {
                 return;
             }
 
-            // 6. Compare Checkbox
+            // Prevent click events within card action controls from triggering card navigation
+            if (e.target.closest('.card-actions') || e.target.closest('.quantity-stepper') || e.target.closest('.btn-notify-card')) {
+                return;
+            }
+
+            // 5. Compare Checkbox
             const compareCb = e.target.closest('.compare-checkbox');
             if (compareCb) {
                 handleCompareChange(productId, compareCb.checked, compareCb);
                 return;
             }
+
+            // 6. Direct navigation to product details on touch/click
+            const targetUrl = typeof window.adjustUrl === 'function' 
+                ? window.adjustUrl(`product-details.html?id=${productId}`)
+                : `product-details.html?id=${productId}`;
+            window.location.href = targetUrl;
         });
 
     }
@@ -761,10 +827,33 @@ function initProductsPage() {
         }
     }
 
-    // Subscribe to cart and wishlist updates to re-render in lockstep
-    subscribe('cart', () => renderProducts(currentProducts));
-    subscribe('wishlist', () => renderProducts(currentProducts));
-    subscribe('currency', () => renderProducts(currentProducts));
+    // Subscribe to cart and wishlist updates to re-render in lockstep without scroll jumps
+    const handleCartChange = (cart) => {
+        if (typeof window.updateProductCardsCartState === 'function') {
+            window.updateProductCardsCartState(cart);
+        } else {
+            safeRenderProducts();
+        }
+    };
+
+    const handleWishlistChange = (wishlist) => {
+        if (typeof window.updateProductCardsWishlistState === 'function') {
+            window.updateProductCardsWishlistState(wishlist);
+        } else {
+            safeRenderProducts();
+        }
+    };
+
+    const safeRenderProducts = () => {
+        if (typeof window !== 'undefined' && typeof window.preserveScroll === 'function') {
+            window.preserveScroll(() => renderProducts(currentProducts));
+        } else {
+            renderProducts(currentProducts);
+        }
+    };
+    subscribe('cart', handleCartChange);
+    subscribe('wishlist', handleWishlistChange);
+    subscribe('currency', safeRenderProducts);
 
     setupEventListeners();
     preFilterAndPopulate();

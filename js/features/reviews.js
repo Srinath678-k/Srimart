@@ -27,7 +27,8 @@ function initReviews() {
 
     function getProductReviews() {
         const allReviews = getReviews() || {};
-        return allReviews[productId] || [];
+        const list = allReviews[productId] || [];
+        return Array.isArray(list) ? list.filter(r => r && !r.hidden) : [];
     }
 
     function saveReview(review) {
@@ -50,10 +51,14 @@ function initReviews() {
     function renderStats() {
         const reviews = getProductReviews();
         
+        const avgEl = document.getElementById('average-rating-display');
+        const totEl = document.getElementById('total-reviews-display');
+        const breakdownEl = document.getElementById('rating-breakdown');
+
         if (reviews.length === 0) {
-            document.getElementById('average-rating-display').textContent = '0.0';
-            document.getElementById('total-reviews-display').textContent = '0 Ratings & 0 Reviews';
-            document.getElementById('rating-breakdown').innerHTML = '<p style="color:var(--text-secondary); text-align:center;">No ratings yet.</p>';
+            if (avgEl) avgEl.textContent = '0.0';
+            if (totEl) totEl.textContent = '0 Ratings & 0 Reviews';
+            if (breakdownEl) breakdownEl.innerHTML = '<p style="color:var(--text-secondary); text-align:center;">No ratings yet.</p>';
             
             window.currentProductAverageRating = 0;
             window.currentProductReviewCount = 0;
@@ -75,8 +80,8 @@ function initReviews() {
         window.currentProductReviewCount = reviews.length;
         if (window.updateProductDetailsRating) window.updateProductDetailsRating();
 
-        document.getElementById('average-rating-display').textContent = avg;
-        document.getElementById('total-reviews-display').textContent = `${reviews.length} Ratings & Reviews`;
+        if (avgEl) avgEl.textContent = avg;
+        if (totEl) totEl.textContent = `${reviews.length} Ratings & Reviews`;
 
         const avgStarsContainer = document.getElementById('average-stars-display');
         if (avgStarsContainer) {
@@ -109,7 +114,6 @@ function initReviews() {
                 </div>
             `;
         }
-        const breakdownEl = document.getElementById('rating-breakdown');
         if (breakdownEl) breakdownEl.innerHTML = breakdownHtml;
     }
 
@@ -142,16 +146,16 @@ function initReviews() {
                 <div class="review-item">
                     <div class="review-header">
                         <span class="review-stars">${starsHtml}</span>
-                        <span class="review-title">${r.title}</span>
+                        <span class="review-title">${escapeHtml(r.title)}</span>
                     </div>
                     <div class="review-meta">
-                        <span>By ${r.userName} on ${dateStr}</span>
+                        <span>By ${escapeHtml(r.userName)} on ${dateStr}</span>
                         ${r.verified ? '<span class="verified-badge"><i class="fas fa-check-circle"></i> Verified Purchase</span>' : ''}
                     </div>
                     <div class="review-body">
-                        <p>${r.text}</p>
+                        <p>${escapeHtml(r.text)}</p>
                     </div>
-                    ${r.photo ? `<div class="review-photo"><img src="${r.photo}" alt="Review Photo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x500/eeeeee/878787?text=Image+Unavailable';"></div>` : ''}
+                    ${r.photo ? `<div class="review-photo"><img src="${escapeHtml(r.photo)}" alt="Review Photo" loading="lazy" onerror="this.onerror=null;if(window.getPlaceholderImage)this.src=window.getPlaceholderImage('Photo');"></div>` : ''}
                 </div>
             `;
         });
@@ -264,11 +268,13 @@ function initReviews() {
                 return;
             }
 
-            const title = document.getElementById('review-title').value;
-            const text = document.getElementById('review-text').value;
+            const titleEl = document.getElementById('review-title');
+            const textEl = document.getElementById('review-text');
+            const title = titleEl ? titleEl.value.trim() : '';
+            const text = textEl ? textEl.value.trim() : '';
 
             const newReview = {
-                id: 'rev_' + Date.now(),
+                id: typeof generateId === 'function' ? generateId('rev_') : ('rev_' + (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : (Date.now() + '_' + Math.random().toString(36).slice(2, 8)))),
                 rating: rating,
                 title: title,
                 text: text,

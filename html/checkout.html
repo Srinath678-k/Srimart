@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - SriMart</title>
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Checkout - SriMart</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     
     <!-- CSS Files -->
     <link rel="stylesheet" href="../css/style.css">
@@ -17,326 +17,584 @@
     <link rel="stylesheet" href="../css/payment.css">
     <link rel="stylesheet" href="../css/map.css">
 
-    <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
-    <meta property="og:title" content="SriMart E-commerce">
-    <meta property="og:description" content="Shop the latest trends at SriMart.">
+    <meta name="description" content="SriMart - Secure demo checkout with fast delivery and best prices.">
+    <meta property="og:title" content="SriMart Demo Checkout">
+    <meta property="og:description" content="Shop the latest products with fast delivery at SriMart.">
     <meta property="og:type" content="website">
     <link rel="manifest" href="../manifest.json">
-
+    <meta name="theme-color" content="#0B6E4F">
 </head>
-<body>
+<body class="checkout-page">
 
-    <!-- Minimal Header for Checkout -->
-    <header class="header">
-        <div class="container header-container">
-            <a href="../index.html" class="logo">
-                <i class="fas fa-shopping-bag logo-icon"></i>
+    <!-- Accessible Header with 3-Step Breadcrumb Stepper -->
+    <header class="checkout-header" role="banner">
+        <div class="container checkout-header-inner">
+            <a href="../index.html" class="logo checkout-header-logo" aria-label="SriMart Home">
+                <i class="fas fa-shopping-bag logo-icon" aria-hidden="true"></i>
                 <span class="logo-text"><b>Sri</b>Mart</span>
             </a>
-            <div style="font-weight: 500; font-size: 1.25rem;">Secure Checkout</div>
-            <div>
-                <i class="fas fa-lock" style="color: var(--secondary-color); font-size: 1.5rem;"></i>
+
+            <nav class="checkout-stepper" aria-label="Checkout Progress">
+                <div class="checkout-step-pill active" id="stepper-step-1" aria-current="step">
+                    <span class="checkout-step-badge">1</span>
+                    <span>Address</span>
+                </div>
+                <span class="checkout-step-divider" aria-hidden="true">
+                    <i class="fas fa-chevron-right"></i>
+                </span>
+                <div class="checkout-step-pill" id="stepper-step-2">
+                    <span class="checkout-step-badge">2</span>
+                    <span>Payment</span>
+                </div>
+                <span class="checkout-step-divider" aria-hidden="true">
+                    <i class="fas fa-chevron-right"></i>
+                </span>
+                <div class="checkout-step-pill" id="stepper-step-3">
+                    <span class="checkout-step-badge">3</span>
+                    <span>Review</span>
+                </div>
+            </nav>
+
+            <div class="checkout-header-actions">
+                <div class="checkout-secure-badge">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <span>Secure demo checkout</span>
+                </div>
+                <a href="cart.html" class="back-to-cart-link" aria-label="Return to cart">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    <span>Back to cart</span>
+                </a>
             </div>
         </div>
     </header>
 
+    <!-- Screen Reader Announcer -->
+    <div id="checkout-aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
     <main class="container checkout-container">
         
-        <!-- Left: Steps -->
+        <!-- Left Column: Checkout Steps -->
         <div class="checkout-steps">
+
+            <!-- Mobile Summary Collapsible Toggle Button -->
+            <button type="button" class="mobile-summary-toggle" id="mobile-summary-toggle" aria-expanded="false" aria-controls="checkout-summary">
+                <span class="mobile-summary-toggle-left">
+                    <i class="fas fa-receipt" aria-hidden="true"></i>
+                    <span>Order summary &bull; <strong id="mobile-summary-total">₹0</strong></span>
+                </span>
+                <i class="fas fa-chevron-down mobile-summary-chevron" aria-hidden="true"></i>
+            </button>
+
+            <!-- Alerts -->
+            <div id="checkout-stock-alert" class="checkout-alert hidden" role="alert"></div>
+            <div id="checkout-coupon-notice" class="checkout-alert notice-warn hidden" role="status"></div>
             
             <!-- Step 1: Delivery Address -->
-            <div class="step-card active" id="step-delivery">
-                <div class="step-header">
-                    <div class="step-number">1</div>
+            <section class="step-card active" id="step-delivery" aria-labelledby="header-step-delivery">
+                <div class="step-header" id="header-step-delivery" role="button" tabindex="0" aria-expanded="true">
+                    <div class="step-number" aria-hidden="true">1</div>
                     <div>DELIVERY ADDRESS</div>
                 </div>
                 <div class="step-content" id="content-delivery">
                     
-                    <div id="saved-addresses-container" class="hidden" style="margin-bottom: 25px;">
-                        <h4 style="margin-bottom: 10px;">Select a Saved Address</h4>
-                        <div id="saved-addresses-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;"></div>
-                        <div style="text-align: center; margin-bottom: 15px; color: var(--text-secondary);">OR Add a New Address Below</div>
+                    <!-- Saved Addresses Section -->
+                    <div id="saved-addresses-container" class="saved-addresses-section hidden">
+                        <div class="saved-addresses-header">
+                            <h4 class="saved-addresses-title">Select Delivery Address</h4>
+                        </div>
+                        <div id="saved-addresses-list" class="saved-addresses-grid" role="radiogroup" aria-label="Saved Addresses"></div>
+                        <div class="saved-address-divider-or">&mdash; OR ENTER / EDIT ADDRESS BELOW &mdash;</div>
                     </div>
 
-                    <form id="delivery-form">
+                    <!-- Address Prefill Toolbar -->
+                    <div class="address-prefill-toolbar">
+                        <button type="button" class="btn-use-location" id="btn-use-location" aria-label="Use my current location">
+                            <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+                            <span>Use my current location</span>
+                        </button>
+                        <span id="location-status-msg" class="location-status-text" role="status" aria-live="polite"></span>
+                    </div>
+
+                    <form id="delivery-form" novalidate>
                         <div class="checkout-form-grid">
                             <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" placeholder="Full Name">
+                                <label for="name">Recipient Name <span class="required-asterisk">*</span></label>
+                                <input type="text" id="name" required maxlength="80" autocomplete="name" placeholder="Full Name" aria-required="true">
+                                <div class="error-message hidden" id="name-error"></div>
                             </div>
                             <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" placeholder="10-digit mobile number">
-                            </div>
-                            <div class="form-group">
-                                <label for="pincode">Pincode</label>
-                                <input type="text" id="pincode" placeholder="Pincode">
-                            </div>
-                            <div class="form-group">
-                                <label for="locality">Locality</label>
-                                <input type="text" id="locality" placeholder="Locality">
-                            </div>
-                            <!-- Map Container -->
-                            <div class="form-group full-width" style="margin-bottom: 20px;">
-                                <label>Delivery Location (Pin on Map)</label>
-                                <div id="checkout-map" class="map-container"></div>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 5px;">Drag the pin to set your exact location.</div>
-                            </div>
-                            <div class="form-group full-width">
-                                <label for="address">Address (Area and Street)</label>
-                                <input type="text" id="address" placeholder="Address">
-                            </div>
-                            <div class="form-group">
-                                <label for="city">City/District/Town</label>
-                                <input type="text" id="city" placeholder="City">
-                            </div>
-                            <div class="form-group">
-                                <label for="state">State</label>
-                                <input type="text" id="state" placeholder="State">
+                                <label for="phone">Phone Number <span class="required-asterisk">*</span></label>
+                                <input type="tel" id="phone" required inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile (starts 6-9)" aria-required="true">
+                                <div class="error-message hidden" id="phone-error"></div>
                             </div>
                         </div>
-                        <div class="shipping-options-section" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-                            <h4 style="margin-bottom: 12px; font-weight:600; font-size: 0.95rem;">Choose Shipping Speed</h4>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 15px;">
-                                <label style="border: 2px solid var(--primary-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; background: rgba(0,0,0,0.01);" class="shipping-card active" id="shipping-std-label">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem;">
+
+                        <div class="grid-3col">
+                            <div class="form-group">
+                                <label for="pincode">Pincode <span class="required-asterisk">*</span></label>
+                                <div class="pincode-input-wrap">
+                                    <input type="text" id="pincode" required inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit Pincode" aria-required="true">
+                                    <div id="pincode-spinner" class="pincode-spinner hidden" role="status" aria-label="Looking up pincode">
+                                        <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div class="error-message hidden" id="pincode-error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City/District/Town <span class="required-asterisk">*</span></label>
+                                <input type="text" id="city" required maxlength="80" autocomplete="address-level2" placeholder="City" aria-required="true">
+                                <div class="error-message hidden" id="city-error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State <span class="required-asterisk">*</span></label>
+                                <input type="text" id="state" required maxlength="60" autocomplete="address-level1" placeholder="State" aria-required="true">
+                                <div class="error-message hidden" id="state-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-form-grid">
+                            <div class="form-group grid-col-12">
+                                <label for="address">Address (Area and Street) <span class="required-asterisk">*</span></label>
+                                <textarea id="address" rows="2" required maxlength="250" autocomplete="street-address" placeholder="Flat, House no., Building, Company, Apartment, Street, Sector" aria-required="true"></textarea>
+                                <div class="error-message hidden" id="address-error"></div>
+                            </div>
+                            <div class="form-group grid-col-12">
+                                <label for="locality">Locality / Landmark <span class="required-asterisk">*</span></label>
+                                <input type="text" id="locality" required maxlength="100" placeholder="Locality, Landmark or Colony" aria-required="true">
+                                <div class="error-message hidden" id="locality-error"></div>
+                            </div>
+                        </div>
+
+                        <!-- Address Type Chips -->
+                        <div class="address-type-container">
+                            <label class="address-type-label">Address Type</label>
+                            <div class="address-type-chips" role="radiogroup" aria-label="Address Type">
+                                <button type="button" class="address-chip active" data-type="Home" aria-pressed="true">
+                                    <i class="fas fa-home" aria-hidden="true"></i>
+                                    <span>Home</span>
+                                </button>
+                                <button type="button" class="address-chip" data-type="Work" aria-pressed="false">
+                                    <i class="fas fa-briefcase" aria-hidden="true"></i>
+                                    <span>Work</span>
+                                </button>
+                                <button type="button" class="address-chip" data-type="Other" aria-pressed="false">
+                                    <i class="fas fa-map-pin" aria-hidden="true"></i>
+                                    <span>Other</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Save Address Checkbox -->
+                        <div class="save-address-row">
+                            <label class="checkout-checkbox-label" for="save-address-checkbox">
+                                <input type="checkbox" id="save-address-checkbox">
+                                <span>Save this address to my address book</span>
+                            </label>
+                            <input type="text" id="save-address-label" maxlength="40" value="Home" placeholder="Label (e.g. Home, Work)" class="save-address-label-input hidden" aria-label="Address label">
+                        </div>
+
+                        <!-- Optional Collapsible Map Section (Placed AFTER address fields) -->
+                        <details id="checkout-map-details" class="checkout-map-details">
+                            <summary class="checkout-map-summary" id="checkout-map-summary">
+                                <span class="checkout-map-summary-left">
+                                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                                    <span>Pin location on map (optional)</span>
+                                </span>
+                                <i class="fas fa-chevron-down checkout-map-chevron" aria-hidden="true"></i>
+                            </summary>
+                            <div class="checkout-map-body">
+                                <div id="checkout-map" class="map-container" role="application" aria-label="Delivery location map"></div>
+                                <div class="checkout-map-hint">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span id="map-status-msg">Drag the pin to adjust your exact location (fills empty fields).</span>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Shipping Speed (3-Column Desktop Grid) -->
+                        <div class="shipping-options-section">
+                            <h4 class="shipping-options-title">Choose Shipping Speed</h4>
+                            <div class="shipping-speed-grid" role="radiogroup" aria-label="Shipping Speed">
+                                <label class="shipping-card active" id="shipping-std-label" tabindex="0">
+                                    <div class="shipping-card-header">
                                         <span>Standard</span>
-                                        <input type="radio" name="shipping_speed" value="standard" checked style="accent-color: var(--primary-color);">
+                                        <input type="radio" name="shipping_speed" value="standard" checked>
                                     </div>
-                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">3-5 Business Days</span>
-                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--success-color);">Free</span>
+                                    <span class="shipping-card-desc">3-5 Business Days</span>
+                                    <span class="shipping-card-estimate" id="shipping-std-est">Estimated by ...</span>
+                                    <span id="shipping-std-price" class="shipping-card-price free">Free</span>
                                 </label>
-                                <label style="border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 5px; cursor: pointer;" class="shipping-card" id="shipping-exp-label">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem;">
+                                <label class="shipping-card" id="shipping-exp-label" tabindex="0">
+                                    <div class="shipping-card-header">
                                         <span>Express</span>
-                                        <input type="radio" name="shipping_speed" value="express" style="accent-color: var(--primary-color);">
+                                        <input type="radio" name="shipping_speed" value="express">
                                     </div>
-                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">1-2 Business Days</span>
-                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">₹99</span>
+                                    <span class="shipping-card-desc">1-2 Business Days</span>
+                                    <span class="shipping-card-estimate" id="shipping-exp-est">Estimated by ...</span>
+                                    <span class="shipping-card-price">₹99</span>
                                 </label>
-                                <label style="border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 5px; cursor: pointer;" class="shipping-card" id="shipping-same-label">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem;">
+                                <label class="shipping-card" id="shipping-same-label" tabindex="0">
+                                    <div class="shipping-card-header">
                                         <span>Same Day</span>
-                                        <input type="radio" name="shipping_speed" value="sameday" style="accent-color: var(--primary-color);">
+                                        <input type="radio" name="shipping_speed" value="sameday">
                                     </div>
-                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Delivery Today</span>
-                                    <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">₹199</span>
+                                    <span class="shipping-card-desc">Delivery Today</span>
+                                    <span class="shipping-card-estimate" id="shipping-same-est">Today by 9 PM</span>
+                                    <span class="shipping-card-price">₹199</span>
                                 </label>
                             </div>
                         </div>
-                        <button type="submit" class="btn-primary" style="margin-top: 15px; padding: 12px 24px;">Deliver Here</button>
+
+                        <div class="step-action-row">
+                            <button type="submit" id="deliver-here-btn" class="btn-checkout-primary">
+                                <span>Continue to Payment</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </form>
                 </div>
-            </div>
+            </section>
 
-            <!-- Step 2: Payment -->
-            <div class="step-card" id="step-payment">
-                <div class="step-header">
-                    <div class="step-number">2</div>
+            <!-- Step 2: Payment Options -->
+            <section class="step-card locked" id="step-payment" aria-labelledby="header-step-payment">
+                <div class="step-header" id="header-step-payment" role="button" tabindex="0" aria-expanded="false">
+                    <div class="step-number" aria-hidden="true">2</div>
                     <div>PAYMENT OPTIONS</div>
                 </div>
                 <div class="step-content" id="content-payment">
-                    <form id="payment-form">
-                        <div class="payment-options">
+                    <div class="demo-payment-banner" id="demo-payment-banner">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <span>Demo payment - no real money is charged</span>
+                    </div>
+
+                    <form id="payment-form" novalidate>
+                        <div class="payment-options" role="radiogroup" aria-label="Payment Methods">
                             
+                            <!-- Card Option -->
                             <label class="payment-option">
-                                <div><input type="radio" name="payment_method" value="card"> Credit / Debit / ATM Card</div>
+                                <div class="payment-option-header">
+                                    <input type="radio" name="payment_method" value="card">
+                                    <span>Credit / Debit / ATM Card</span>
+                                </div>
                                 <div class="payment-details" id="details-card">
                                     <div class="payment-icons">
-                                        <i class="fab fa-cc-visa"></i>
-                                        <i class="fab fa-cc-mastercard"></i>
-                                        <i class="fab fa-cc-amex"></i>
+                                        <div class="card-icons-row">
+                                            <i class="fab fa-cc-visa" aria-hidden="true"></i>
+                                            <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
+                                            <i class="fab fa-cc-amex" aria-hidden="true"></i>
+                                        </div>
+                                        <span id="detected-card-brand" class="card-brand-display">
+                                            <i class="fas fa-credit-card" id="card-brand-icon" aria-hidden="true"></i>
+                                            <span id="card-brand-label">Card</span>
+                                        </span>
                                     </div>
-                                    <input type="text" id="card-number" placeholder="Card Number (e.g. 4111 1111 1111 1111)" maxlength="19">
-                                    <div style="display: flex; gap: 10px;">
-                                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" style="flex:1;">
-                                        <input type="password" id="card-cvv" placeholder="CVV" maxlength="3" style="flex:1;">
+                                    <div class="demo-card-hints">
+                                        <strong>Demo test cards:</strong>
+                                        <code>4111 1111 1111 1111</code> (Success) &bull;
+                                        <code>4000 0000 0000 0002</code> (Declined) &bull;
+                                        <code>4000 0000 0000 9995</code> (Insufficient funds)
                                     </div>
-                                    <input type="text" id="card-name" placeholder="Name on Card">
-                                    <label style="margin-top: 10px; display: block; font-size: 0.9rem; font-weight: 500; cursor: pointer;">
-                                        <input type="checkbox" id="save-card-checkbox"> Save this card for future payments
+                                    <div class="form-group">
+                                        <label for="card-number">Card Number</label>
+                                        <input type="text" id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="Card Number (e.g. 4111 1111 1111 1111)" maxlength="19">
+                                    </div>
+                                    <div class="card-row-split">
+                                        <div class="form-group">
+                                            <label for="card-expiry">Expiry Date</label>
+                                            <input type="text" id="card-expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="card-cvv">Security Code</label>
+                                            <input type="password" id="card-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVV (3 digits)" maxlength="3">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="card-name">Name on Card</label>
+                                        <input type="text" id="card-name" autocomplete="cc-name" maxlength="80" placeholder="Name on Card">
+                                    </div>
+                                    <div id="card-error-msg" class="error-message"></div>
+                                    <label class="checkout-checkbox-label" for="save-card-checkbox">
+                                        <input type="checkbox" id="save-card-checkbox">
+                                        <span>Save this card (last 4 digits only) for future payments</span>
                                     </label>
-                                    <div id="saved-card-container" class="hidden" style="margin-top: 10px; padding: 10px; background: #f0f8ff; border-radius: 4px; border: 1px solid #cce5ff;">
-                                        <div style="font-weight: 600;">Saved Card: <span id="saved-card-mask"></span></div>
-                                        <button type="button" id="use-saved-card-btn" class="btn-secondary" style="margin-top: 5px; padding: 5px 10px; font-size: 0.8rem;">Use this card</button>
+                                    <div id="saved-card-container" class="saved-card-box hidden">
+                                        <div>Saved Card: <strong id="saved-card-mask"></strong></div>
+                                        <button type="button" id="use-saved-card-btn" class="btn-use-saved">Use this card</button>
                                     </div>
                                 </div>
                             </label>
 
+                            <!-- UPI Option -->
                             <label class="payment-option">
-                                <div><input type="radio" name="payment_method" value="upi"> UPI</div>
+                                <div class="payment-option-header">
+                                    <input type="radio" name="payment_method" value="upi">
+                                    <span>UPI (Google Pay, PhonePe, Paytm, BHIM)</span>
+                                </div>
                                 <div class="payment-details" id="details-upi">
-                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 12px; margin-top: 10px;">
-                                        <label style="border:1px solid var(--border-color); border-radius:8px; padding:10px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; background:#fff;" class="upi-app-card">
-                                            <input type="radio" name="upi_app" value="gpay" checked style="margin-bottom:5px; accent-color:var(--primary-color);">
-                                            <i class="fab fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i>
-                                            <span style="font-size:0.75rem; font-weight:600; color: #333;">GPay</span>
+                                    <div class="upi-apps-grid" role="radiogroup" aria-label="UPI Apps">
+                                        <label class="upi-app-card">
+                                            <input type="radio" name="upi_app" value="gpay" checked>
+                                            <i class="fab fa-google-pay icon-gpay" aria-hidden="true"></i>
+                                            <span>GPay</span>
                                         </label>
-                                        <label style="border:1px solid var(--border-color); border-radius:8px; padding:10px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; background:#fff;" class="upi-app-card">
-                                            <input type="radio" name="upi_app" value="phonepe" style="margin-bottom:5px; accent-color:var(--primary-color);">
-                                            <i class="fas fa-mobile-alt" style="font-size:1.2rem; color:#5f259f; margin-bottom: 4px;"></i>
-                                            <span style="font-size:0.75rem; font-weight:600; color: #333;">PhonePe</span>
+                                        <label class="upi-app-card">
+                                            <input type="radio" name="upi_app" value="phonepe">
+                                            <i class="fas fa-mobile-alt icon-phonepe" aria-hidden="true"></i>
+                                            <span>PhonePe</span>
                                         </label>
-                                        <label style="border:1px solid var(--border-color); border-radius:8px; padding:10px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; background:#fff;" class="upi-app-card">
-                                            <input type="radio" name="upi_app" value="paytm" style="margin-bottom:5px; accent-color:var(--primary-color);">
-                                            <i class="fas fa-wallet" style="font-size:1.2rem; color:#00baf2; margin-bottom: 4px;"></i>
-                                            <span style="font-size:0.75rem; font-weight:600; color: #333;">Paytm</span>
+                                        <label class="upi-app-card">
+                                            <input type="radio" name="upi_app" value="paytm">
+                                            <i class="fas fa-wallet icon-paytm" aria-hidden="true"></i>
+                                            <span>Paytm</span>
                                         </label>
-                                        <label style="border:1px solid var(--border-color); border-radius:8px; padding:10px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; background:#fff;" class="upi-app-card">
-                                            <input type="radio" name="upi_app" value="bhim" style="margin-bottom:5px; accent-color:var(--primary-color);">
-                                            <i class="fas fa-university" style="font-size:1.2rem; color:#e15b27; margin-bottom: 4px;"></i>
-                                            <span style="font-size:0.75rem; font-weight:600; color: #333;">BHIM</span>
+                                        <label class="upi-app-card">
+                                            <input type="radio" name="upi_app" value="bhim">
+                                            <i class="fas fa-university icon-bhim" aria-hidden="true"></i>
+                                            <span>BHIM</span>
                                         </label>
                                     </div>
-                                    <input type="text" id="upi-id" placeholder="Enter UPI ID (e.g. name@bank)">
-                                    <div id="upi-spinner" class="spinner hidden">Waiting for approval... <i class="fas fa-circle-notch fa-spin"></i></div>
+                                    <div class="form-group">
+                                        <label for="upi-id">UPI ID / VPA</label>
+                                        <input type="text" id="upi-id" placeholder="Enter UPI ID (e.g. name@okhdfcbank)">
+                                    </div>
+                                    <div id="saved-upi-container" class="saved-card-box hidden">
+                                        <div>Saved UPI: <strong id="saved-upi-display"></strong></div>
+                                        <button type="button" id="use-saved-upi-btn" class="btn-use-saved">Use this UPI ID</button>
+                                    </div>
+                                    <label class="checkout-checkbox-label" for="save-upi-checkbox">
+                                        <input type="checkbox" id="save-upi-checkbox">
+                                        <span>Save this UPI ID for future payments</span>
+                                    </label>
+                                    <div id="upi-spinner" class="spinner hidden" role="status">Waiting for approval... <i class="fas fa-circle-notch fa-spin"></i></div>
                                 </div>
                             </label>
 
+                            <!-- Net Banking Option -->
                             <label class="payment-option">
-                                <div><input type="radio" name="payment_method" value="netbanking"> Net Banking</div>
+                                <div class="payment-option-header">
+                                    <input type="radio" name="payment_method" value="netbanking">
+                                    <span>Net Banking</span>
+                                </div>
                                 <div class="payment-details" id="details-netbanking">
-                                    <select id="bank-select">
-                                        <option value="">Select Bank</option>
-                                        <option value="sbi">State Bank of India</option>
-                                        <option value="hdfc">HDFC Bank</option>
-                                        <option value="icici">ICICI Bank</option>
-                                        <option value="axis">Axis Bank</option>
-                                    </select>
-                                    <div id="bank-redirect-msg" class="hidden" style="margin-top:10px; color:var(--primary-color);">Redirecting to bank portal...</div>
-                                </div>
-                            </label>
-                            
-                            <label class="payment-option">
-                                <div><input type="radio" name="payment_method" value="wallet"> Wallet</div>
-                                <div class="payment-details" id="details-wallet">
-                                    <div>Available Balance: <strong id="wallet-balance-display">₹0</strong></div>
-                                    <div id="wallet-error" style="color:var(--danger-color); font-size:0.85rem; margin-top:5px;" class="hidden">Insufficient balance.</div>
+                                    <div class="form-group">
+                                        <label for="bank-select">Select Your Bank</label>
+                                        <select id="bank-select" aria-label="Select Bank">
+                                            <option value="">Choose a bank...</option>
+                                            <option value="sbi">State Bank of India</option>
+                                            <option value="hdfc">HDFC Bank</option>
+                                            <option value="icici">ICICI Bank</option>
+                                            <option value="axis">Axis Bank</option>
+                                            <option value="kotak">Kotak Mahindra Bank</option>
+                                            <option value="pnb">Punjab National Bank</option>
+                                        </select>
+                                    </div>
+                                    <div id="bank-redirect-msg" class="hidden" role="status">Redirecting to bank secure portal...</div>
                                 </div>
                             </label>
 
+                            <!-- Demo Wallet Option -->
                             <label class="payment-option">
-                                <div><input type="radio" name="payment_method" value="emi"> Simulated Interest-Free EMI</div>
+                                <div class="payment-option-header">
+                                    <input type="radio" name="payment_method" value="wallet">
+                                    <span>Demo Wallet</span>
+                                </div>
+                                <div class="payment-details" id="details-wallet">
+                                    <div class="wallet-balance-row">Available Balance: <strong id="wallet-balance-display">₹0</strong></div>
+                                    <div id="wallet-error" class="error-message hidden" role="alert">Insufficient wallet balance.</div>
+                                </div>
+                            </label>
+
+                            <!-- Simulated EMI Option -->
+                            <label class="payment-option">
+                                <div class="payment-option-header">
+                                    <input type="radio" name="payment_method" value="emi">
+                                    <span>Simulated Interest-Free EMI</span>
+                                </div>
                                 <div class="payment-details" id="details-emi">
-                                    <div style="font-weight:600; margin-bottom:10px; font-size:0.85rem;">Select EMI Tenure (Interest-Free)</div>
-                                    <div id="emi-plans-container" style="display:flex; flex-direction:column; gap:10px; padding: 5px 0;">
-                                        <!-- EMI plans will be injected here in checkout.js -->
+                                    <label class="emi-title-label">Select EMI Tenure (Interest-Free)</label>
+                                    <div id="emi-plans-container" role="radiogroup" aria-label="EMI Plans">
+                                        <!-- EMI plans will be injected here via checkout.js -->
                                     </div>
                                 </div>
                             </label>
 
+                            <!-- Cash on Delivery Option -->
                             <label class="payment-option">
-                                <div><input type="radio" name="payment_method" value="cod"> Cash on Delivery</div>
-                                <div class="payment-details" id="details-cod">Pay by cash or UPI when the order is delivered.</div>
+                                <div class="payment-option-header">
+                                    <input type="radio" name="payment_method" value="cod">
+                                    <span>Cash on Delivery</span>
+                                </div>
+                                <div class="payment-details" id="details-cod">
+                                    <p>Pay with cash or scan UPI QR when your order arrives at your doorstep.</p>
+                                </div>
                             </label>
                         </div>
-                        <button type="submit" class="btn-primary" style="margin-top: 20px; padding: 12px 24px;">Continue to Review</button>
+
+                        <div class="step-action-row">
+                            <button type="submit" id="payment-continue-btn" class="btn-checkout-primary">
+                                <span>Continue to Review</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </form>
                 </div>
-            </div>
+            </section>
 
             <!-- Step 3: Order Review -->
-            <div class="step-card" id="step-review">
-                <div class="step-header">
-                    <div class="step-number">3</div>
-                    <div>ORDER SUMMARY</div>
+            <section class="step-card locked" id="step-review" aria-labelledby="header-step-review">
+                <div class="step-header" id="header-step-review" role="button" tabindex="0" aria-expanded="false">
+                    <div class="step-number" aria-hidden="true">3</div>
+                    <div>ORDER SUMMARY &amp; CONFIRMATION</div>
                 </div>
                 <div class="step-content" id="content-review">
-                    <div id="review-items">
-                        <!-- Items injected via JS -->
+                    
+                    <div id="review-address-summary" class="review-box">
+                        <!-- Injected via checkout.js with Change link -->
                     </div>
-                    <div id="review-order-breakdown" style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
-                        <h4 style="margin-bottom: 10px;">Order Summary</h4>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Subtotal:</span> <span id="review-subtotal">₹0</span></div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Discount:</span> <span id="review-discount" style="color: var(--success-color);">-₹0</span></div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Delivery Fee:</span> <span id="review-delivery">Free</span></div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Tax (18% GST):</span> <span id="review-tax">₹0</span></div>
-                        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px; font-weight: bold; font-size: 1.1rem;"><span>Grand Total:</span> <span id="review-grand-total">₹0</span></div>
+
+                    <div id="review-items" class="review-items-list">
+                        <!-- Items injected via checkout.js -->
                     </div>
-                    <div style="margin-top: 20px; text-align: right;">
-                        <button id="place-order-btn" class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem;">Place Order</button>
+
+                    <div id="review-order-breakdown" class="review-box">
+                        <div class="review-box-header">
+                            <h4 class="review-box-title">Order Breakdown</h4>
+                        </div>
+                        <div class="summary-line"><span>Price (Original):</span> <span id="review-original">₹0</span></div>
+                        <div class="summary-line"><span>Selling Subtotal:</span> <span id="review-subtotal">₹0</span></div>
+                        <div class="summary-line"><span>Coupon Discount:</span> <span id="review-discount" class="text-success">₹0</span></div>
+                        <div id="review-gift-wrap-row" class="summary-line hidden"><span>Gift Wrap:</span> <span id="review-gift-wrap">₹30</span></div>
+                        <div class="summary-line"><span>Delivery Fee:</span> <span id="review-delivery">Free</span></div>
+                        <div class="summary-line subtle"><span>Tax (18% GST Incl.):</span> <span id="review-tax">₹0</span></div>
+                        <div class="summary-line total-line"><span>Grand Total:</span> <span id="review-grand-total">₹0</span></div>
+                    </div>
+
+                    <div class="step-action-row justify-end">
+                        <button type="button" id="place-order-btn" class="btn-checkout-primary btn-place-order">
+                            <span>Place Order</span>
+                            <i class="fas fa-check" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
-            </div>
+            </section>
             
         </div>
 
-        <!-- Right: Summary -->
-        <div class="checkout-summary">
-            <h3 style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px; color: var(--text-secondary); font-size: 0.9rem;">PRICE DETAILS</h3>
+        <!-- Right Column: Order Summary Panel (Sticky Desktop / Collapsible Mobile) -->
+        <aside class="checkout-summary" id="checkout-summary" aria-label="Price Details and Summary">
+            <div class="summary-header-row">
+                <h3 class="summary-title">PRICE DETAILS</h3>
+                <a href="cart.html" class="edit-cart-link">Edit cart</a>
+            </div>
             
-            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+            <div class="summary-line">
                 <span id="checkout-items-count">Price (0 items)</span>
                 <span id="checkout-original">₹0</span>
             </div>
             
-            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-                <span>Discount</span>
-                <span id="checkout-discount" style="color: var(--success-color);">- ₹0</span>
-            </div>
-            
-            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-                <span>Delivery Charges</span>
-                <span id="checkout-delivery" style="color: var(--success-color);">Free</span>
+            <div class="summary-line">
+                <span>Product Discount</span>
+                <span id="checkout-product-discount" class="text-success-bold">-₹0</span>
             </div>
 
-            <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-color); padding-top: 15px; margin-top: 15px; font-size: 1.25rem; font-weight: 700;">
+            <div class="summary-line">
+                <span class="coupon-label-wrap">
+                    <span>Coupon Discount</span>
+                    <span id="checkout-coupon-chip-wrap"></span>
+                </span>
+                <span id="checkout-discount" class="text-success-bold">₹0</span>
+            </div>
+
+            <div id="checkout-gift-wrap-row" class="summary-line hidden">
+                <span>Gift Wrap</span>
+                <span id="checkout-gift-wrap">₹30</span>
+            </div>
+            
+            <div class="summary-line">
+                <span>Delivery Charges</span>
+                <span id="checkout-delivery" class="text-success-bold">Free</span>
+            </div>
+
+            <div class="summary-line subtle">
+                <span>Included GST (18%)</span>
+                <span id="checkout-tax">₹0</span>
+            </div>
+
+            <div class="summary-line total-line">
                 <span>Total Payable</span>
                 <span id="checkout-total">₹0</span>
             </div>
+
+            <div id="checkout-savings-banner" class="checkout-savings-banner hidden">
+                <i class="fas fa-percent" aria-hidden="true"></i>
+                <span id="checkout-savings-text">You will save ₹0 on this order</span>
+            </div>
+
+            <div class="summary-delivery-estimate">
+                <i class="fas fa-truck" aria-hidden="true"></i>
+                <span id="summary-est-delivery">Estimated Delivery: Standard (3-5 Days)</span>
+            </div>
+
+            <div id="checkout-items-list" class="summary-items-preview"></div>
+
+            <div class="checkout-trust-row">
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                    <span>Secure Demo Payment</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-undo" aria-hidden="true"></i>
+                    <span>7-Day Easy Returns</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <span>100% Genuine</span>
+                </div>
+            </div>
             
-            <div style="margin-top: 20px; font-size: 0.85rem; color: var(--text-secondary);">
+            <div class="summary-terms-text">
                 By placing this order, you agree to SriMart's Terms of Use and Privacy Policy.
             </div>
-        </div>
+        </aside>
 
     </main>
 
-    <!-- Success Overlay -->
-    <div class="order-success-overlay hidden" id="order-success-overlay">
-        <div class="success-card">
-            <div class="check-animation">
-                <i class="fas fa-check-circle"></i>
-            </div>
-            <h2>Order Placed Successfully!</h2>
-            <p>Your Order ID is: <strong id="success-order-id">#000000</strong></p>
-            <p>Estimated Delivery: <strong id="success-delivery-date">Tomorrow</strong></p>
-            <button class="btn-primary" onclick="window.location.href='orders.html'" style="margin-top: 20px;">Track Order</button>
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <aside class="mobile-checkout-bar" id="mobile-checkout-bar" aria-label="Mobile Checkout Actions">
+        <div class="mobile-checkout-bar-info">
+            <span class="mobile-checkout-bar-label">Total Payable</span>
+            <span class="mobile-checkout-bar-total" id="mobile-bar-total">₹0</span>
         </div>
-    </div>
+        <button type="button" class="mobile-checkout-bar-btn" id="mobile-bar-action-btn">
+            <span id="mobile-bar-action-text">Continue to Payment</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+    </aside>
 
-    <!-- Fixed Mobile Bottom Navigation Bar -->
+    <!-- Mobile Bottom Navigation (Hidden on checkout via CSS for focus) -->
     <nav class="mobile-bottom-nav mobile-only" id="mobile-bottom-navbar" aria-label="Mobile Bottom Navigation">
         <a href="../index.html" class="mobile-bottom-item" id="btn-bottom-home">
-            <div class="bottom-icon-wrap">
-                <i class="fas fa-home"></i>
-            </div>
+            <div class="bottom-icon-wrap"><i class="fas fa-home"></i></div>
             <span>Home</span>
         </a>
         <a href="categories.html" class="mobile-bottom-item" id="btn-bottom-categories">
-            <div class="bottom-icon-wrap">
-                <i class="fas fa-th-large"></i>
-            </div>
+            <div class="bottom-icon-wrap"><i class="fas fa-th-large"></i></div>
             <span>Categories</span>
         </a>
         <a href="profile.html" class="mobile-bottom-item" id="btn-bottom-profile">
-            <div class="bottom-icon-wrap">
-                <i class="fas fa-user"></i>
-            </div>
+            <div class="bottom-icon-wrap"><i class="fas fa-user"></i></div>
             <span>Account</span>
         </a>
         <a href="cart.html" class="mobile-bottom-item active" id="btn-bottom-cart">
             <div class="bottom-icon-wrap">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
+                <span class="bottom-badge hidden" id="bottom-cart-badge"></span>
             </div>
             <span>Cart</span>
         </a>
     </nav>
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- JS Files -->
     <script src="../js/data.js"></script>
     <script src="../js/core/storage.js"></script>
     <script src="../js/core/state.js"></script>
@@ -344,6 +602,7 @@
     <script src="../js/core/recommendations.js"></script>
     <script src="../js/core/calculations.js"></script>
     <script src="../js/core/filters.js"></script>
+    <script src="../js/core/mapTiles.js"></script>
     <script src="../js/components/productCard.js"></script>
     <script src="../js/features/chat.js"></script>
     <script src="../js/features/theme.js"></script>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Hot Deals & Offers - SriMart</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/products.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <meta name="description" content="Explore top deals and maximum discounts across all categories at SriMart.">
+    <meta property="og:title" content="Hot Deals & Offers - SriMart E-commerce">
+    <meta property="og:description" content="Shop highest discounted items on SriMart.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0B6E4F">
+    <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="search-form">
+                    <input type="text" id="search-input" placeholder="Search deals, products & brands..." autocomplete="off">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            <nav class="nav-links" id="nav-links">
+                <a href="deals.html" class="nav-item active" style="color:var(--secondary-color); font-weight:700;"><i class="fas fa-fire"></i><span>Deals</span></a>
+                <a href="login.html" class="nav-item" id="nav-login"><i class="fas fa-user"></i><span>Login</span></a>
+                <a href="cart.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                    <span class="cart-badge" id="cart-badge"></span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container deals-main">
+        <!-- Deals Banner -->
+        <div class="deals-hero">
+            <div class="deals-hero-copy">
+                <div class="deals-badge"><i class="fas fa-bolt"></i> Mega Discount Zone</div>
+                <h1>Exclusive Hot Deals</h1>
+                <p>Save big with highest percentage discounts across top rated brands. Updated daily!</p>
+            </div>
+            <div class="deals-hero-stat">
+                <div>Discounts Up To</div>
+                <div>75% OFF</div>
+            </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="deals-category-chips" class="deals-category-chips">
+            <!-- Category Chips injected via JS -->
+        </div>
+
+        <!-- Results Info & Sort -->
+        <div class="deals-toolbar">
+            <div id="deals-count" class="deals-count">Showing top deals</div>
+            <div class="deals-sort-controls">
+                <label for="deals-sort">Sort By:</label>
+                <select id="deals-sort">
+                    <option value="discount">Highest Discount %</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Deals Products Grid -->
+        <div class="products-grid-container" id="deals-grid">
+            <!-- Cards Injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="../index.html" class="logo deals-footer-logo">
+                    <i class="fas fa-shopping-bag logo-icon"></i>
+                    <span class="logo-text"><b>Sri</b>Mart</span>
+                </a>
+                <p class="deals-footer-description">SriMart is your premier destination for groceries, electronics, fashion, and daily essentials.</p>
+                <div class="social-links deals-footer-social">
+                    <a href="https://github.com/srinath678-k" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/srinath007" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com/bros_cutz_ss" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="deals.html">Hot Deals</a></li>
+                    <li><a href="categories.html">All Categories</a></li>
+                    <li><a href="products.html">Browse Catalog</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping Policy</a></li>
+                    <li><a href="refund.html">Returns & Refund</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SriMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav mobile-only" id="mobile-bottom-navbar" aria-label="Mobile Bottom Navigation">
+        <a href="../index.html" class="mobile-bottom-item" id="btn-bottom-home">
+            <div class="bottom-icon-wrap"><i class="fas fa-home"></i></div>
+            <span>Home</span>
+        </a>
+        <a href="categories.html" class="mobile-bottom-item" id="btn-bottom-categories">
+            <div class="bottom-icon-wrap"><i class="fas fa-th-large"></i></div>
+            <span>Categories</span>
+        </a>
+        <a href="deals.html" class="mobile-bottom-item active" id="btn-bottom-deals">
+            <div class="bottom-icon-wrap"><i class="fas fa-fire"></i></div>
+            <span>Deals</span>
+        </a>
+        <a href="profile.html" class="mobile-bottom-item" id="btn-bottom-profile">
+            <div class="bottom-icon-wrap"><i class="fas fa-user"></i></div>
+            <span>Account</span>
+        </a>
+        <a href="cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
+            <div class="bottom-icon-wrap">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="bottom-badge" id="bottom-cart-badge"></span>
+            </div>
+            <span>Cart</span>
+        </a>
+    </nav>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/state.js"></script>
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/core/recommendations.js"></script>
+    <script src="../js/core/calculations.js"></script>
+    <script src="../js/core/filters.js"></script>
+    <script src="../js/components/productCard.js"></script>
+    <script src="../js/features/chat.js"></script>
+    <script src="../js/features/theme.js"></script>
+    <script src="../js/features/navbar.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.SriMartData) return;
+
+            const grid = document.getElementById('deals-grid');
+            const chipsContainer = document.getElementById('deals-category-chips');
+            const dealsCountEl = document.getElementById('deals-count');
+            const sortSelect = document.getElementById('deals-sort');
+
+            let activeCategory = 'All';
+
+            // Filter out products with discounts > 0 or admin deal flag and calculate discount %
+            let allProducts = window.SriMartData.products.filter(p => {
+                if (p.launchStatus === 'upcoming' || !p.price || p.price <= 0) return false;
+                const discPct = Math.round(((p.price - p.discountPrice) / p.price) * 100);
+                p._discPct = discPct;
+                return discPct > 0 || p.deal === true;
+            });
+
+            // Render category chips
+            const categoriesList = ['All', ...window.SriMartData.categories.map(c => c.name)];
+            chipsContainer.innerHTML = categoriesList.map(cat => `
+                <button type="button" class="category-chip ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}" style="padding:8px 18px; border-radius:20px; border:1px solid var(--border-color); background:${cat === activeCategory ? 'var(--primary-color)' : 'var(--bg-card)'}; color:${cat === activeCategory ? '#fff' : 'var(--text-primary)'}; font-weight:600; font-size:0.9rem; cursor:pointer; white-space:nowrap; flex-shrink:0;">
+                    ${cat === 'All' ? '🔥 All Deals' : cat}
+                </button>
+            `).join('');
+
+            chipsContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.category-chip');
+                if (btn) {
+                    activeCategory = btn.dataset.cat;
+                    document.querySelectorAll('#deals-category-chips .category-chip').forEach(b => {
+                        const isActive = b.dataset.cat === activeCategory;
+                        b.style.background = isActive ? 'var(--primary-color)' : 'var(--bg-card)';
+                        b.style.color = isActive ? '#fff' : 'var(--text-primary)';
+                    });
+                    renderDeals();
+                }
+            });
+
+            sortSelect.addEventListener('change', renderDeals);
+
+            function renderDeals() {
+                let filtered = activeCategory === 'All'
+                    ? [...allProducts]
+                    : allProducts.filter(p => p.category === activeCategory);
+
+                const sortVal = sortSelect.value;
+                if (sortVal === 'discount') {
+                    filtered.sort((a, b) => b._discPct - a._discPct);
+                } else if (sortVal === 'price-low') {
+                    filtered.sort((a, b) => a.discountPrice - b.discountPrice);
+                } else if (sortVal === 'price-high') {
+                    filtered.sort((a, b) => b.discountPrice - a.discountPrice);
+                } else if (sortVal === 'rating') {
+                    filtered.sort((a, b) => b.rating - a.rating);
+                }
+
+                if (dealsCountEl) {
+                    dealsCountEl.textContent = `Showing ${filtered.length} deals in ${activeCategory}`;
+                }
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--text-secondary);"><h3>No deals found in this category.</h3></div>`;
+                    return;
+                }
+
+                grid.innerHTML = filtered.map(p => {
+                    return renderProductCard(p, {
+                        wishlist: typeof getWishlist === 'function' ? getWishlist() : [],
+                        cart: typeof getCart === 'function' ? getCart() : [],
+                        showQuickView: false,
+                        showCompare: true,
+                        showDelivery: true,
+                        showUrgency: true
+                    });
+                }).join('');
+            }
+
+            // Card action event delegation on deals grid
+            grid.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (!card) return;
+                
+                const productId = card.dataset.id;
+                if (!productId) return;
+
+                // 1. Add to Cart Button
+                const addBtn = e.target.closest('.add-to-cart-btn');
+                if (addBtn && !addBtn.disabled) {
+                    e.preventDefault();
+                    if (typeof window.addToCart === 'function') {
+                        window.addToCart(productId);
+                    }
+                    return;
+                }
+
+                // 2. Increment Quantity Stepper
+                const incBtn = e.target.closest('.inc-qty');
+                if (incBtn && !incBtn.disabled) {
+                    e.preventDefault();
+                    let cart = typeof getCart === 'function' ? getCart() : [];
+                    const item = cart.find(i => i.id === productId);
+                    const catalog = typeof getLiveCatalogProducts === 'function' ? getLiveCatalogProducts() : (window.SriMartData ? window.SriMartData.products : []);
+                    const prod = catalog.find(p => p && p.id === productId);
+                    const availStock = prod ? Math.max(0, Number(prod.stock) || 0) : 10;
+                    const maxAllowed = Math.min(10, availStock);
+                    if (item) {
+                        if (availStock <= 0) {
+                            if (window.showToast) window.showToast('This item is out of stock.', 'error');
+                            return;
+                        }
+                        if (item.quantity >= maxAllowed) {
+                            if (window.showToast) window.showToast(item.quantity >= availStock ? `Only ${availStock} left in stock!` : 'Maximum quantity reached', 'error');
+                            return;
+                        }
+                        item.quantity += 1;
+                        if (typeof setCart === 'function') setCart(cart);
+                    }
+                    return;
+                }
+
+                // 3. Decrement Quantity Stepper
+                const decBtn = e.target.closest('.dec-qty');
+                if (decBtn && !decBtn.disabled) {
+                    e.preventDefault();
+                    let cart = typeof getCart === 'function' ? getCart() : [];
+                    const itemIdx = cart.findIndex(i => i.id === productId);
+                    if (itemIdx > -1) {
+                        if (cart[itemIdx].quantity > 1) {
+                            cart[itemIdx].quantity -= 1;
+                        } else {
+                            cart.splice(itemIdx, 1);
+                        }
+                        if (typeof setCart === 'function') setCart(cart);
+                    }
+                    return;
+                }
+
+                // 4. Wishlist Button (handled exclusively by navbar.js global delegation)
+                if (e.target.closest('.wishlist-btn')) {
+                    return;
+                }
+
+                // 5. Direct navigation to product details on card click
+                const targetUrl = typeof window.adjustUrl === 'function'
+                    ? window.adjustUrl(`product-details.html?id=${productId}`)
+                    : `product-details.html?id=${productId}`;
+                window.location.href = targetUrl;
+            });
+
+            // Re-render when cart, wishlist or currency changes
+            if (typeof subscribe === 'function') {
+                subscribe('cart', renderDeals);
+                subscribe('wishlist', renderDeals);
+                subscribe('currency', renderDeals);
+            }
+
+            renderDeals();
+        });
+    </script>
+</body>
+</html>

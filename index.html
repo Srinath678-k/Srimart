@@ -5,22 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SriMart - Shop Smart, Shop SriMart</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon-192x192.png">
+    <script src="js/animations.js"></script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- CSS Files -->
-    <link rel="stylesheet" href="css/style.css?v=8">
-    <link rel="stylesheet" href="css/navbar.css?v=8">
-    <link rel="stylesheet" href="css/home.css?v=8">
-    <link rel="stylesheet" href="css/responsive.css?v=8">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
 
     <meta name="description" content="SriMart - Your one-stop shop for everything. Fast delivery and best prices.">
     <meta property="og:title" content="SriMart E-commerce">
     <meta property="og:description" content="Shop the latest trends at SriMart.">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="website">   
     <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    <meta name="theme-color" content="#0B6E4F">
 </head>
 
 <body>
@@ -33,8 +37,6 @@
     <header class="header" id="header">
         <div class="container header-container">
             <div class="logo-container">
-                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i
-                        class="fas fa-bars"></i></button>
                 <a href="index.html" class="logo">
                     <i class="fas fa-shopping-bag logo-icon"></i>
                     <span class="logo-text"><b>Sri</b>Mart</span>
@@ -49,12 +51,7 @@
                 <div class="search-suggestions" id="search-suggestions"></div>
             </div>
             <nav class="nav-links" id="nav-links">
-                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
 
-                <a href="javascript:history.back()" class="nav-item mobile-back-btn">
-                    <i class="fas fa-arrow-left"></i>
-                    <span>Back</span>
-                </a>
 
                 <div class="nav-item mega-menu-trigger" id="mega-menu-trigger" tabindex="0">
                     <i class="fas fa-layer-group"></i>
@@ -72,19 +69,13 @@
                     <span>Login</span>
                 </a>
 
-                <a href="html/wishlist.html" class="nav-item">
-                    <i class="fas fa-heart"></i>
-                    <span>Wishlist</span>
-                </a>
 
                 <a href="html/cart.html" class="nav-item">
                     <i class="fas fa-shopping-cart"></i>
                     <span>Cart</span>
-                    <span class="cart-badge" id="cart-badge">0</span>
+                    <span class="cart-badge" id="cart-badge"></span>
                 </a>
 
-                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i
-                        class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
             </nav>
         </div>
     </header>
@@ -103,37 +94,37 @@
         <section class="hero-slider">
             <div class="slides-container" id="slides-container">
                 <div class="slide">
-                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=400&fit=crop"
-                        alt="Sale 1">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=2000&h=700&fit=crop"
+                        alt="Sale 1" width="2000" height="700" loading="eager">
                     <div class="slide-content">
                         <h2>Biggest Sale of the Year</h2>
                         <p>Up to 80% off on Electronics, Fashion and more.</p>
-                        <button class="btn-primary" onclick="window.location.href='html/products.html'">Shop Now</button>
+                        <button type="button" class="btn-primary" onclick="window.location.href='html/products.html'">Shop Now</button>
                     </div>
                 </div>
                 <div class="slide">
-                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&h=400&fit=crop"
-                        alt="Sale 2">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=2000&h=700&fit=crop"
+                        alt="Sale 2" width="2000" height="700" loading="lazy">
                     <div class="slide-content">
                         <h2>Top Fashion Brands</h2>
                         <p>New arrivals daily. Get the best styles.</p>
-                        <button class="btn-primary"
+                        <button type="button" class="btn-primary"
                             onclick="window.location.href='html/category.html?category=Fashion'">Explore</button>
                     </div>
                 </div>
                 <div class="slide">
-                    <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=1200&h=400&fit=crop"
-                        alt="Sale 3">
+                    <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=2000&h=700&fit=crop"
+                        alt="Sale 3" width="2000" height="700" loading="lazy">
                     <div class="slide-content">
                         <h2>Upgrade Your Tech</h2>
-                        <p>Latest smartphones and laptops.</p>
-                        <button class="btn-primary"
+                        <p>Shop laptops, audio and connected tech essentials.</p>
+                        <button type="button" class="btn-primary"
                             onclick="window.location.href='html/category.html?category=Electronics'">View Deals</button>
                     </div>
                 </div>
             </div>
-            <button class="slider-btn prev-btn" id="prev-slide"><i class="fas fa-chevron-left"></i></button>
-            <button class="slider-btn next-btn" id="next-slide"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="slider-btn prev-btn" id="prev-slide" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="slider-btn next-btn" id="next-slide" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
             <div class="slider-dots" id="slider-dots"></div>
         </section>
 
@@ -144,40 +135,72 @@
             </div>
         </section>
 
-        <!-- Upcoming iPhone 18 Showcase -->
-        <section class="upcoming-showcase container" id="upcoming-iphone-section" aria-labelledby="upcoming-iphone-title">
-            <div class="upcoming-showcase-content">
-                <span class="upcoming-kicker"><i class="fas fa-calendar-check"></i> Coming September 18, 2026</span>
-                <h2 id="upcoming-iphone-title">Meet the new iPhone 18 family</h2>
-                <p>Be the first to explore Apple's next-generation Pro lineup. Launch details and availability will be announced soon.</p>
-                <div class="upcoming-actions">
-                    <a class="btn-primary" href="html/category.html?category=Mobiles&amp;subcategory=iPhones">Explore iPhones <i class="fas fa-arrow-right"></i></a>
-                    <a class="upcoming-secondary-link" href="html/categories.html">View All Categories <i class="fas fa-layer-group"></i></a>
+        <!-- Trending Spotlight 3-Product Banner (Placed right before Flash Sale Section) -->
+        <section class="container spotlight-slider-section" id="spotlight-slider-section" aria-label="Trending Category Spotlight">
+            <div class="spotlight-banner-header">
+                <div class="spotlight-header-badge"><i class="fas fa-fire-alt"></i> Trending Spotlight</div>
+                <div class="spotlight-header-tabs" role="tablist" id="spotlight-header-tabs">
+                    <button type="button" class="spotlight-tab-btn active" data-index="0" role="tab" aria-selected="true"><i class="fas fa-tshirt"></i> Fashion</button>
+                    <button type="button" class="spotlight-tab-btn" data-index="1" role="tab" aria-selected="false"><i class="fas fa-headphones"></i> Audio &amp; Tech</button>
+                    <button type="button" class="spotlight-tab-btn" data-index="2" role="tab" aria-selected="false"><i class="fas fa-running"></i> Sports Gear</button>
                 </div>
             </div>
-            <div class="upcoming-phones" id="upcoming-iphone-products">
-                <!-- Injected via JS -->
+
+            <div class="spotlight-slider-viewport">
+                <div class="spotlight-slider-track" id="spotlight-slider-track">
+                    <!-- Slides injected dynamically via JS -->
+                </div>
+
+                <!-- Navigation Controls -->
+                <button type="button" class="spotlight-slider-nav prev" id="spotlight-prev-btn" aria-label="Previous Spotlight"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="spotlight-slider-nav next" id="spotlight-next-btn" aria-label="Next Spotlight"><i class="fas fa-chevron-right"></i></button>
             </div>
-            <a class="upcoming-category-link" href="html/categories.html">
-                <span>Browse every category</span>
-                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </a>
+
+            <!-- Dots & Autoplay Bar Footer -->
+            <div class="spotlight-banner-footer">
+                <div class="spotlight-slider-dots" id="spotlight-slider-dots" role="tablist" aria-label="Spotlight slide indicators">
+                    <!-- Injected via JS -->
+                </div>
+                <div class="spotlight-progress-container"><div class="spotlight-progress-bar" id="spotlight-progress-bar"></div></div>
+            </div>
         </section>
 
         <!-- Flash Sale Section -->
         <section class="deals-section container" style="padding-top: 0;">
-            <div class="section-header">
-                <div class="section-title">
-                    <i class="fas fa-bolt" style="color: #FFB100;"></i> Flash Sale
-                    <div id="flash-sale-timer" class="timer-container" style="margin-left: 10px;">Ends in 02:00:00</div>
+            <div class="section-header flash-sale-header">
+                <div class="section-title flash-sale-title">
+                    <i class="fas fa-bolt" style="color: #FFB100;"></i>
+                    <span class="flash-sale-label">Flash Sale</span>
+                    <div id="flash-sale-timer" class="timer-container flash-sale-timer" style="margin-left: 10px;">Ends in 02:00:00</div>
                 </div>
+                <a class="flash-sale-view-all" href="html/deals.html">View All <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="flash-sale-grid">
                     <!-- Injected via JS with progress bar -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Phones Promo Carousel Section (Placed right before Mobiles & Flagships Section) -->
+        <section class="container promo-slider-section" id="promo-slider-section" aria-label="Featured Phones Promotions">
+            <div class="promo-slider-viewport">
+                <div class="promo-slider-track" id="promo-slider-track">
+                    <!-- Slides injected dynamically via JS -->
+                </div>
+
+                <!-- Navigation Controls -->
+                <button type="button" class="promo-slider-nav prev" id="promo-prev-btn" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="promo-slider-nav next" id="promo-next-btn" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Dots Footer -->
+            <div class="promo-banner-footer">
+                <div class="promo-slider-dots" id="promo-slider-dots" role="tablist" aria-label="Slide indicators">
+                    <!-- Injected via JS -->
+                </div>
             </div>
         </section>
 
@@ -189,11 +212,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="mobiles-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -205,11 +228,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="footwear-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -221,11 +244,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="deals-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -237,11 +260,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="fashion-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -253,11 +276,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="electronics-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -269,11 +292,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="best-sellers-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -285,11 +308,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="lifestyle-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -301,11 +324,11 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="new-arrivals-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -317,37 +340,34 @@
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="featured-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
         <!-- Recommendations Section -->
-        <section class="deals-section container" id="recommendations-section" style="padding-top: 0; display: none; margin-top: 30px;">
+        <section class="deals-section container" id="recommendations-section" style="padding-top: 0; display: none;">
             <div class="section-header">
                 <div class="section-title">
                     <i class="fas fa-thumbs-up" style="color: var(--primary-color);"></i> Recommended for You
                 </div>
             </div>
             <div class="product-slider-wrapper">
-                <button class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="slider-nav-btn prev" aria-label="Previous products"><i class="fas fa-chevron-left"></i></button>
                 <div class="product-slider-track" id="recommendations-grid">
                     <!-- Products injected via JS -->
                 </div>
-                <button class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="slider-nav-btn next" aria-label="Next products"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
         <!-- Top Brands -->
-        <section class="brands-section container" style="margin-top: 40px; margin-bottom: 40px;">
-            <h3
-                style="margin-bottom: 20px; font-size: 1.5rem; text-align: center; color: var(--text-primary); font-weight: 700;">
-                Top Brands</h3>
-            <div class="brands-row"
-                style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 25px; background: var(--bg-card); border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+        <section class="brands-section container">
+            <h3 class="brands-section-title">Top Brands</h3>
+            <div class="brands-row">
                 <div class="brand-logo-item"
                     onmouseover="this.style.transform='scale(1.05)'; this.style.borderColor='var(--primary-color)';"
                     onmouseout="this.style.transform='scale(1)'; this.style.borderColor='var(--border-color)';"
@@ -395,12 +415,9 @@
         </section>
 
         <!-- Customer Testimonials -->
-        <section class="testimonials-section container" style="margin-top: 40px; margin-bottom: 40px;">
-            <h3
-                style="margin-bottom: 25px; font-size: 1.5rem; text-align: center; color: var(--text-primary); font-weight: 700;">
-                What Our Customers Say</h3>
-            <div class="testimonials-grid"
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        <section class="testimonials-section container">
+            <h3 class="testimonials-section-title">What Our Customers Say</h3>
+            <div class="testimonials-grid">
                 <div class="testimonial-card"
                     style="background: var(--bg-card); padding: 25px; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s;">
                     <p
@@ -410,7 +427,7 @@
                     <div style="display: flex; align-items: center; gap: 15px;">
                         <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop"
                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
-                            alt="Aishwarya R.">
+                            alt="Aishwarya R." loading="lazy">
                         <div>
                             <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">Aishwarya R.
                             </h4>
@@ -429,7 +446,7 @@
                     <div style="display: flex; align-items: center; gap: 15px;">
                         <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
-                            alt="Vikram Singh">
+                            alt="Vikram Singh" loading="lazy">
                         <div>
                             <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">Vikram Singh
                             </h4>
@@ -447,7 +464,7 @@
                         page alive even when my network fluctuates. Super premium experience!"</p>
                     <div style="display: flex; align-items: center; gap: 15px;">
                         <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
-                            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" alt="Priya Nair">
+                            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" alt="Priya Nair" loading="lazy">
                         <div>
                             <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">Priya Nair
                             </h4>
@@ -474,15 +491,15 @@
                     Your one-stop destination for everything you need. Shop smart, shop SriMart.
                 </p>
                 <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/srinath678-k" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/srinath007" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com/bros_cutz_ss" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div class="footer-col">
                 <h3>Quick Links</h3>
                 <ul>
+                    <li><a href="html/deals.html">Hot Deals</a></li>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="html/products.html">Products</a></li>
                     <li><a href="html/store-locator.html">Store Locator</a></li>
@@ -550,7 +567,7 @@
         <a href="html/cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
             <div class="bottom-icon-wrap">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
+                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;"></span>
             </div>
             <span>Cart</span>
         </a>
@@ -564,15 +581,15 @@
     <script src="js/core/recommendations.js"></script>
     <script src="js/core/calculations.js"></script>
     <script src="js/core/filters.js"></script>
+    <script src="js/core/categoryStats.js"></script>
     <script src="js/components/productCard.js"></script>
     <script src="js/features/chat.js"></script>
     <script src="js/features/theme.js"></script>
-    <script src="js/features/navbar.js?v=8"></script>
+    <script src="js/features/navbar.js"></script>
     <script src="js/features/formValidation.js"></script>
     <script src="js/features/auth.js"></script>
     <script src="js/slider.js"></script>
     <script src="js/scrollTop.js"></script>
-    <script src="js/animations.js"></script>
     <script src="js/features/home.js"></script>
 </body>
 

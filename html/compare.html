@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compare Products - SriMart</title>
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Compare Products - SriMart</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
@@ -49,9 +51,19 @@
             box-shadow: var(--shadow-sm);
         }
         @media (max-width: 768px) {
+            .compare-container {
+                margin: 20px auto;
+                padding: 10px;
+            }
+            .compare-header {
+                margin-bottom: 20px;
+            }
+            .compare-header h1 {
+                font-size: 1.6rem;
+            }
             .compare-grid {
                 grid-template-columns: 100px repeat(var(--compare-cols, 3), 1fr);
-                min-width: 750px;
+                min-width: 600px;
             }
             .compare-row-header, .compare-cell {
                 padding: 10px;
@@ -150,6 +162,9 @@
             font-weight: 600;
         }
     </style>
+    <meta name="theme-color" content="#0B6E4F">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="description" content="Compare features, prices, ratings, and specifications of products side by side on SriMart.">
 </head>
 <body>
 
@@ -157,7 +172,6 @@
     <header class="header" id="header">
         <div class="container header-container">
             <div class="logo-container">
-                <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
                 <a href="../index.html" class="logo">
                     <i class="fas fa-shopping-bag logo-icon"></i>
                     <span class="logo-text"><b>Sri</b>Mart</span>
@@ -171,19 +185,16 @@
                 <div class="search-suggestions" id="search-suggestions"></div>
             </div>
             <nav class="nav-links" id="nav-links">
-                <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
-                <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
-                <a href="wishlist.html" class="nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+                <a href="login.html" class="nav-item" id="nav-login"><i class="fas fa-user"></i><span>Account</span></a>
                 <a href="cart.html" class="nav-item">
                     <i class="fas fa-shopping-cart"></i><span>Cart</span>
-                    <span class="cart-badge" id="cart-badge">0</span>
+                    <span class="cart-badge" id="cart-badge"></span>
                 </a>
-                <div class="theme-switch" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon theme-switch-icon"></i><i class="fas fa-sun theme-switch-icon"></i></div>
             </nav>
         </div>
     </header>
 
-    <main class="container" style="min-height: 70vh;">
+    <main class="container compare-page-main">
         <div class="compare-container">
             <div class="compare-header">
                 <h1>Compare Products</h1>
@@ -221,7 +232,7 @@
         <a href="cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
             <div class="bottom-icon-wrap">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
+                <span class="bottom-badge" id="bottom-cart-badge"></span>
             </div>
             <span>Cart</span>
         </a>

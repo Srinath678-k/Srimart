@@ -161,28 +161,35 @@ const CSS_CONTENT = `
 @media (max-width: 768px) {
     .chat-widget-container {
         position: fixed;
-        bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        bottom: var(--bottom-offset, 72px);
         right: 14px;
         z-index: 9995;
     }
     .chat-widget-toggle {
-        width: 48px;
-        height: 48px;
-        font-size: 1.25rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .chat-widget-panel {
         position: fixed;
-        bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(var(--bottom-offset, 72px) + 56px);
         right: 14px;
         left: auto;
         width: calc(100vw - 28px);
         max-width: 340px;
         height: calc(100vh - 160px);
+        height: calc(100svh - 160px);
         height: calc(100dvh - 160px);
         max-height: 400px;
         border-radius: 16px;
         z-index: 9996;
+    }
+
+    body.cart-page .chat-widget-container,
+    body.checkout-page .chat-widget-container,
+    body.product-page .chat-widget-container {
+        display: none !important;
     }
 }
 `;
@@ -226,13 +233,13 @@ function initChatWidget() {
     container.className = 'chat-widget-container';
 
     container.innerHTML = `
-        <button class="chat-widget-toggle" id="chat-toggle" aria-label="Open support chat">
+        <button type="button" class="chat-widget-toggle" id="chat-toggle" aria-label="Open support chat">
             <i class="fas fa-comments"></i>
         </button>
         <div class="chat-widget-panel" id="chat-panel">
             <div class="chat-widget-header">
                 <h3><i class="fas fa-robot"></i> SriMart Support</h3>
-                <button class="chat-widget-close" id="chat-close" aria-label="Close chat"><i class="fas fa-times"></i></button>
+                <button type="button" class="chat-widget-close" id="chat-close" aria-label="Close chat"><i class="fas fa-times"></i></button>
             </div>
             <div class="chat-widget-messages" id="chat-messages">
                 <!-- Messages will load here -->
@@ -257,7 +264,7 @@ function initChatWidget() {
     toggleBtn.addEventListener('click', () => {
         panel.classList.toggle('active');
         if (panel.classList.contains('active')) {
-            input.focus();
+            input.focus({ preventScroll: true });
             scrollToBottom();
         }
     });
@@ -273,11 +280,23 @@ function initChatWidget() {
         }
     });
 
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel.classList.contains('active')) {
+            panel.classList.remove('active');
+        }
+    });
+
     // Load History
     let history = [];
     try {
-        history = JSON.parse(sessionStorage.getItem('srimart_chat_history')) || [];
-    } catch (e) {}
+        history = typeof safeParse === 'function'
+            ? safeParse('srimart_chat_history', [], typeof sessionStorage !== 'undefined' ? sessionStorage : null)
+            : JSON.parse(sessionStorage.getItem('srimart_chat_history')) || [];
+        if (!Array.isArray(history)) history = [];
+    } catch (e) {
+        history = [];
+    }
 
     if (history.length === 0) {
         history = [
@@ -315,7 +334,11 @@ function initChatWidget() {
         history.forEach(msg => {
             const msgEl = document.createElement('div');
             msgEl.className = `chat-message ${msg.sender}`;
-            msgEl.innerHTML = msg.text; // Use innerHTML to support links in responses
+            if (msg.sender === 'user') {
+                msgEl.textContent = msg.text;
+            } else {
+                msgEl.innerHTML = msg.text; // Predefined bot responses contain safe navigation links
+            }
             messagesContainer.appendChild(msgEl);
         });
         scrollToBottom();

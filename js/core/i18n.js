@@ -29,4 +29,17 @@ if (typeof window !== 'undefined') {
         toggleCurrency,
         formatPrice
     };
+    window.formatPrice = formatPrice;
+    window.getCurrency = getCurrency;
+    window.setCurrency = setCurrency;
+    window.toggleCurrency = toggleCurrency;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        getCurrency,
+        setCurrency,
+        toggleCurrency,
+        formatPrice
+    };
 }

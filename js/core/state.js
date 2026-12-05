@@ -50,3 +50,13 @@ function getState(key) {
     checkInit();
     return state[key];
 }
+
+if (typeof window !== 'undefined') {
+    window.subscribe = subscribe;
+    window.publish = publish;
+    window.getState = getState;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { subscribe, publish, getState };
+}

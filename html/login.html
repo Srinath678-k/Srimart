@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - SriMart</title>
+        <link rel="icon" type="image/png" href="../assets/icons/icon-192x192.png">
+    <script src="../js/animations.js" data-fallback-only="true"></script>
+<title>Login - SriMart</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
@@ -21,6 +23,7 @@
     <meta property="og:type" content="website">
     <link rel="manifest" href="../manifest.json">
 
+    <meta name="theme-color" content="#0B6E4F">
 </head>
 <body>
 
@@ -46,18 +49,30 @@
                 <form id="login-form">
                     <div class="form-group">
                         <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="Enter your 10-digit mobile number" autocomplete="tel">
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your 10-digit mobile number" autocomplete="tel" required>
                     </div>
+
+                    <div class="form-group" id="password-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+                        <div style="text-align: right; margin-top: 5px;">
+                            <a href="forgot-password.html" style="font-size: 0.8rem; color: var(--primary-color); text-decoration: none;">Forgot Password?</a>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="login-submit-btn" class="auth-submit-btn">Login with Password</button>
+
+                    <div style="text-align: center; margin: 15px 0; color: var(--text-secondary); font-size: 0.85rem;">— OR —</div>
 
                     <!-- OTP Section -->
                     <div id="otp-section">
-                        <button type="button" id="send-otp-btn" class="auth-submit-btn">Request OTP</button>
+                        <button type="button" id="send-otp-btn" class="btn-outline" style="width: 100%; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; min-height: 44px;">Login via OTP</button>
                         
                         <div id="otp-input-group" style="display: none; margin-top: 15px;">
                             <div class="form-group">
                                 <label for="otp">Enter OTP</label>
                                 <input type="text" id="otp" name="otp" placeholder="Enter 4-digit OTP (e.g. 1234)" maxlength="4">
-                                <p style="font-size:0.8rem; color:var(--success-color); margin-top:5px;"><i class="fas fa-check-circle"></i> OTP sent successfully! (Use any 4 digits to test)</p>
+                                <p style="font-size:0.8rem; color:var(--success-color); margin-top:5px;"><i class="fas fa-check-circle"></i> OTP sent! (Use any 4 digits to test)</p>
                             </div>
                             <button type="button" id="verify-otp-btn" class="auth-submit-btn">Verify & Login</button>
                         </div>
@@ -94,7 +109,7 @@
         <a href="cart.html" class="mobile-bottom-item" id="btn-bottom-cart">
             <div class="bottom-icon-wrap">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="bottom-badge" id="bottom-cart-badge" style="display: none;">0</span>
+                <span class="bottom-badge" id="bottom-cart-badge"></span>
             </div>
             <span>Cart</span>
         </a>
