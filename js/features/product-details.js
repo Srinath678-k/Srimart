@@ -171,7 +171,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 stockEl.textContent = 'Coming Soon';
                 stockEl.style.color = '#17a2b8';
                 stockEl.classList.remove('out-of-stock');
-            } else if (product.stock > 0) {
+            } else if (product.stock > 0 && product.stock < 10) {
+                stockEl.textContent = `Only ${product.stock} left in stock`;
+                stockEl.style.color = 'var(--error-color, #dc3545)';
+                stockEl.classList.remove('out-of-stock');
+            } else if (product.stock >= 10) {
                 stockEl.textContent = 'In Stock';
                 stockEl.style.color = 'var(--success-color, #10b981)';
                 stockEl.classList.remove('out-of-stock');
@@ -190,11 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 urgencyEl.id = 'detail-urgency-signals';
                 stockEl.parentNode.insertBefore(urgencyEl, stockEl.nextSibling);
             }
-            const urgencyData = (typeof window.getUrgencyData === 'function') 
-                ? window.getUrgencyData(product.id) 
-                : { viewers: 12, stockLeft: product.stock };
+            const urgencyData = (typeof window.getUrgencyData === 'function')
+                ? window.getUrgencyData(product.id)
+                : { viewers: 12 };
             const viewers = urgencyData.viewers || 12;
-            const stockLeft = urgencyData.stockLeft || product.stock;
             urgencyEl.style.cssText = `
                 display: flex;
                 flex-direction: column;
@@ -209,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             urgencyEl.innerHTML = `
                 <span style="color: var(--secondary-color, #FFB100); display: flex; align-items: center; gap: 6px;"><i class="fas fa-eye"></i> ${viewers} people viewing this product right now</span>
-                <span style="color: var(--error-color, #dc3545); display: flex; align-items: center; gap: 6px;"><i class="fas fa-fire"></i> Only ${stockLeft} left in stock — order soon!</span>
+                ${product.stock < 10 ? `<span style="color: var(--error-color, #dc3545); display: flex; align-items: center; gap: 6px;"><i class="fas fa-fire"></i> Order soon — only ${product.stock} remaining</span>` : ''}
             `;
         }
 
@@ -378,7 +381,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // --- Actions ---
         const actionButtonsContainer = document.querySelector('.action-buttons');
-        const mobileActionBar = document.getElementById('mobile-product-action-bar');
 
         function renderActions() {
             if (!actionButtonsContainer) return;
@@ -417,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (product.stock > 0) {
                     buyNowHtml = `<button type="button" class="btn-large btn-buy-now buy-now-btn" id="buy-now-btn"><i class="fas fa-bolt"></i> Buy Now</button>`;
                 } else {
-                    buyNowHtml = `<button type="button" class="btn-large btn-buy-now buy-now-btn" id="buy-now-btn" disabled style="background:var(--border-color); color:var(--text-secondary); cursor:not-allowed;"><i class="fas fa-bolt"></i> Buy Now</button>`;
+                    buyNowHtml = `<button type="button" class="btn-large btn-buy-now buy-now-btn" id="buy-now-btn" disabled><i class="fas fa-bolt"></i> Buy Now</button>`;
                 }
             }
 
@@ -428,25 +430,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <i class="${isWishlisted ? 'fas' : 'far'} fa-heart" style="${isWishlisted ? 'color:#e91e63;' : ''}"></i>
                 </button>
             `;
-
-            if (mobileActionBar) {
-                const canOrder = !isUpcoming && (Number(product.stock) || 0) > 0;
-                mobileActionBar.hidden = !canOrder;
-                document.body.classList.toggle('has-mobile-product-actions', canOrder);
-                mobileActionBar.innerHTML = !canOrder ? '' : cartQty > 0
-                    ? `
-                        <div class="mobile-product-quantity" role="group" aria-label="Product quantity">
-                            <button type="button" data-mobile-action="decrease" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
-                            <span aria-live="polite">${cartQty}</span>
-                            <button type="button" data-mobile-action="increase" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
-                        </div>
-                        <button type="button" class="mobile-product-buy" data-mobile-action="buy"><i class="fas fa-bolt"></i> Buy Now</button>
-                    `
-                    : `
-                        <button type="button" class="mobile-product-add" data-mobile-action="add"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
-                        <button type="button" class="mobile-product-buy" data-mobile-action="buy"><i class="fas fa-bolt"></i> Buy Now</button>
-                    `;
-            }
         }
 
         renderActions();
@@ -454,20 +437,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('storage', (event) => {
             if (event.key === 'srimart_cart' || (event.key && event.key.startsWith('srimart_cart_'))) renderActions();
         });
-
-        if (mobileActionBar) {
-            mobileActionBar.addEventListener('click', (e) => {
-                const action = e.target.closest('[data-mobile-action]');
-                if (!action || action.disabled) return;
-                const actionName = action.dataset.mobileAction;
-                const desktopAction = actionName === 'add'
-                    ? actionButtonsContainer.querySelector('#add-to-cart-btn')
-                    : actionName === 'buy'
-                        ? actionButtonsContainer.querySelector('#buy-now-btn')
-                        : actionButtonsContainer.querySelector(actionName === 'increase' ? '.inc-qty' : '.dec-qty');
-                if (desktopAction && !desktopAction.disabled) desktopAction.click();
-            });
-        }
 
         // Bind action events
         if (actionButtonsContainer) {
@@ -498,16 +467,19 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (window.showToast) window.showToast(`${product.name} is out of stock.`, 'error');
                         return;
                     }
+                    const cart = getCart();
+                    const existingItem = cart.find(i => i.id === product.id);
+                    const selectedQty = existingItem && existingItem.quantity > 0 ? existingItem.quantity : 1;
                     const user = typeof getCurrentUser === 'function' ? getCurrentUser() : (typeof Auth !== 'undefined' ? Auth.getCurrentUser() : null);
                     if (!user || user.role === 'guest' || !user.id) {
                         try {
-                            sessionStorage.setItem('srimart_pending_buy_now', JSON.stringify([{ id: product.id, quantity: 1 }]));
+                            sessionStorage.setItem('srimart_pending_buy_now', JSON.stringify([{ id: product.id, quantity: selectedQty }]));
                         } catch (err) {}
                         const redirectUrl = `checkout.html?mode=buy_now`;
                         window.location.href = window.adjustUrl ? window.adjustUrl(`login.html?redirect=${encodeURIComponent(redirectUrl)}`) : `login.html?redirect=${encodeURIComponent(redirectUrl)}`;
                         return;
                     }
-                    setItem('srimart_buy_now', [{ id: product.id, quantity: 1 }]);
+                    setItem('srimart_buy_now', [{ id: product.id, quantity: selectedQty }]);
                     window.location.href = window.adjustUrl ? window.adjustUrl('checkout.html?mode=buy_now') : 'checkout.html?mode=buy_now';
                     return;
                 }

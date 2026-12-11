@@ -17,8 +17,7 @@ function getSeededRandom(seedString) {
 function getUrgencyData(productId) {
     const rng = getSeededRandom(productId);
     const viewers = Math.floor(3 + rng() * 13); // 3 to 15 viewers
-    const stockLeft = Math.floor(2 + rng() * 6); // 2 to 7 left
-    return { viewers, stockLeft };
+    return { viewers };
 }
 
 function getDeliveryEstimate(stock, isUpcoming = false) {
@@ -61,18 +60,19 @@ function renderProductCard(p, options = {}) {
     const isUpcoming = typeof isProductUpcoming === 'function' ? isProductUpcoming(p) : (p.launchStatus === 'upcoming' || !p.price || p.price <= 0);
     const detailUrl = typeof window.adjustUrl === 'function' ? window.adjustUrl(`product-details.html?id=${p.id}`) : `product-details.html?id=${p.id}`;
 
-    // Badges
-    let badges = '';
+    // Badges (stacked pill container positioned top-left on image)
+    let badgeItems = '';
     if (isUpcoming) {
-        badges += `<div class="product-badge badge-stock upcoming-badge" style="background:#17a2b8; color:#fff;">Coming Soon</div>`;
+        badgeItems += `<div class="product-badge badge-stock upcoming-badge">Coming Soon</div>`;
     } else if (p.stock === 0) {
-        badges += `<div class="product-badge badge-stock">Unavailable</div>`;
+        badgeItems += `<div class="product-badge badge-stock">Unavailable</div>`;
     } else if (p.stock < 10) {
-        badges += `<div class="product-badge badge-stock" style="background:var(--secondary-color); color:#000;">Only ${p.stock} left</div>`;
+        badgeItems += `<div class="product-badge badge-stock badge-low-stock">Only ${p.stock} left</div>`;
     }
-    if (p.discountPrice >= 500 && p.stock > 0 && !isUpcoming) { 
-        badges += `<div class="product-badge badge-free-delivery" ${p.stock > 0 && p.stock < 10 ? 'style="top:35px;"' : ''}>Free Delivery</div>`;
+    if (p.discountPrice >= 500 && p.stock > 0 && !isUpcoming) {
+        badgeItems += `<div class="product-badge badge-free-delivery">Free Delivery</div>`;
     }
+    const badges = badgeItems ? `<div class="product-badges-stack">${badgeItems}</div>` : '';
 
     // Cart Action HTML
     let cartActionHtml = '';
@@ -107,27 +107,28 @@ function renderProductCard(p, options = {}) {
     // Flash Sale Progress Bar
     let progressHtml = '';
     if (isFlashSale && !isUpcoming) {
-        const percent = Math.min(100, Math.round((p.stock / 150) * 100));
+        const initialStock = p.initialStock || 200;
+        const soldPercent = Math.min(99, Math.max(1, Math.round(((initialStock - p.stock) / initialStock) * 100)));
         progressHtml = `
-        <div class="flash-sale-stock" style="margin-top: 10px; margin-bottom: 10px;">
+        <div class="flash-sale-stock" style="margin-top: 8px; margin-bottom: 8px;">
             <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px;">
-                <span>Stock Left: ${p.stock}</span>
-                <span>${percent}%</span>
+                <span>${p.stock < 10 ? `Only ${p.stock} left` : 'Selling Fast'}</span>
+                <span>${soldPercent}% sold</span>
             </div>
             <div style="width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden;">
-                <div style="width: ${percent}%; height: 100%; background: var(--error-color); border-radius: 3px;"></div>
+                <div style="width: ${soldPercent}%; height: 100%; background: var(--error-color); border-radius: 3px;"></div>
             </div>
         </div>`;
     }
 
-    // Urgency Signals
+    // Urgency Signals (reserved height so cards stay aligned)
     let urgencyHtml = '';
     if (showUrgency && p.stock > 0 && !isUpcoming) {
-        const { viewers, stockLeft } = getUrgencyData(p.id);
+        const { viewers } = getUrgencyData(p.id);
         urgencyHtml = `
-            <div class="urgency-signals" style="display:flex; flex-direction:column; gap:4px; margin-top:8px; margin-bottom:8px; font-size:0.75rem; font-weight:600; border-top: 1px dashed var(--border-color); padding-top: 6px;">
-                <span class="urgency-viewers" style="color: var(--secondary-color, #FFB100); display: flex; align-items: center; gap: 4px;"><i class="fas fa-eye"></i> ${viewers} people viewing this</span>
-                <span class="urgency-stock" style="color: var(--error-color, #dc3545); display: flex; align-items: center; gap: 4px;"><i class="fas fa-fire"></i> Only ${stockLeft} left — order soon</span>
+            <div class="urgency-signals">
+                <span class="urgency-viewers"><i class="fas fa-eye"></i> ${viewers} people viewing this</span>
+                ${p.stock < 10 ? `<span class="urgency-stock"><i class="fas fa-fire"></i> Only ${p.stock} left — order soon</span>` : ''}
             </div>
         `;
     }

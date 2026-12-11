@@ -3,14 +3,14 @@
 const CSS_CONTENT = `
 .chat-widget-container {
     position: fixed;
-    bottom: 25px;
-    right: 25px;
+    bottom: 24px;
+    right: 24px;
     z-index: 9995;
     font-family: 'Inter', sans-serif;
 }
 .chat-widget-toggle {
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--primary-color, #0B6E4F) 0%, var(--primary-hover, #08563d) 100%);
     color: #fff;
@@ -20,7 +20,7 @@ const CSS_CONTENT = `
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .chat-widget-toggle:hover {
@@ -166,29 +166,26 @@ const CSS_CONTENT = `
         z-index: 9995;
     }
     .chat-widget-toggle {
-        width: 44px;
-        height: 44px;
-        font-size: 1.1rem;
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .chat-widget-panel {
         position: fixed;
-        bottom: calc(var(--bottom-offset, 72px) + 56px);
-        right: 14px;
-        left: auto;
-        width: calc(100vw - 28px);
-        max-width: 340px;
-        height: calc(100vh - 160px);
-        height: calc(100svh - 160px);
-        height: calc(100dvh - 160px);
-        max-height: 400px;
+        bottom: calc(var(--bottom-offset, 72px) + 58px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        height: auto;
+        max-height: min(70dvh, calc(100dvh - 150px));
         border-radius: 16px;
         z-index: 9996;
     }
 
     body.cart-page .chat-widget-container,
-    body.checkout-page .chat-widget-container,
-    body.product-page .chat-widget-container {
+    body.checkout-page .chat-widget-container {
         display: none !important;
     }
 }

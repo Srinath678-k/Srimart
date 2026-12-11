@@ -825,6 +825,7 @@ body, header, footer, .product-card, .static-page-container, .modal-content, .vi
     height: auto;
     aspect-ratio: 1 / 1;
     margin-bottom: var(--spacing-md);
+    background: var(--bg-hover, #f8f9fa);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -855,8 +856,85 @@ body, header, footer, .product-card, .static-page-container, .modal-content, .vi
     }
 }
 
-.product-card .price-container {
+.product-card .product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.product-badges-stack {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.product-badge {
+    padding: 3px 9px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+}
+
+.badge-stock {
+    background: var(--error-color);
+    color: #ffffff;
+}
+
+.badge-low-stock {
+    background: var(--secondary-color, #FFB100);
+    color: #111111;
+}
+
+.badge-free-delivery {
+    background: var(--success-color);
+    color: #ffffff;
+}
+
+.urgency-signals {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 36px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 6px;
+}
+
+.urgency-viewers {
+    color: var(--secondary-color, #FFB100);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.urgency-stock {
+    color: var(--error-color, #dc3545);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.product-card .product-pricing {
     margin-top: auto;
+    margin-bottom: 0;
+}
+
+.product-card .price-container {
+    margin-top: 0;
     padding-top: 6px;
     padding-bottom: 6px;
 }
@@ -886,15 +964,24 @@ body, header, footer, .product-card, .static-page-container, .modal-content, .vi
 }
 
 .buy-now-btn {
-    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-hover) 100%);
-    color: #000000 !important;
-    box-shadow: 0 2px 6px rgba(255, 177, 0, 0.3);
+    background: var(--secondary-color, #FFB100);
+    color: #111 !important;
+    box-shadow: 0 2px 8px rgba(255, 177, 0, 0.3);
 }
 
-.buy-now-btn:hover {
-    background: linear-gradient(135deg, #ffbe1a 0%, var(--secondary-color) 100%);
+.buy-now-btn:hover:not(:disabled) {
+    background: var(--secondary-hover, #e6a000);
+    color: #111 !important;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(255, 177, 0, 0.45);
+}
+
+.buy-now-btn:disabled {
+    background: var(--border-color);
+    color: var(--text-secondary) !important;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .add-to-cart-btn {
@@ -992,11 +1079,12 @@ body, header, footer, .product-card, .static-page-container, .modal-content, .vi
 
 
 
-/* Scroll To Top Button (Desktop Base) */
+/* Scroll To Top Button (Desktop Base - stacked above chat toggle on right) */
 .scroll-top-btn {
     position: fixed;
-    bottom: 30px;
-    left: 30px;
+    bottom: 92px;
+    right: 30px;
+    left: auto;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -1094,6 +1182,7 @@ body, header, footer, .product-card, .static-page-container, .modal-content, .vi
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.35;
+    min-height: 2.7em;
     overflow-wrap: anywhere;
     word-break: break-word;
     font-size: 0.95rem;

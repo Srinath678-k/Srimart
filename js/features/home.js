@@ -397,6 +397,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
                 }
+                if (targetProducts.length < 4) {
+                    const topUp = allProducts
+                        .filter(p => isAvailablePhone(p) && !targetProducts.some(item => item.id === p.id))
+                        .sort((a, b) => ((b.price - b.discountPrice) / b.price) - ((a.price - a.discountPrice) / a.price));
+                    targetProducts.push(...topUp.slice(0, 4 - targetProducts.length));
+                }
                 targetProducts.sort((a, b) => ((b.price - b.discountPrice) / b.price) - ((a.price - a.discountPrice) / a.price));
             } else {
                 const isProductForSlide = product => {
@@ -413,10 +419,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const ids = slide.productIds || [];
                 ids.forEach(id => {
                     const p = allProducts.find(item => item.id === id);
-                    if (p && isProductForSlide(p)) {
+                    if (p && isProductForSlide(p) && !targetProducts.some(item => item.id === p.id)) {
                         targetProducts.push(p);
                     }
                 });
+                if (targetProducts.length < 4) {
+                    const topUp = allProducts
+                        .filter(p => isProductForSlide(p) && !targetProducts.some(item => item.id === p.id))
+                        .sort((a, b) => ((b.price - b.discountPrice) / b.price) - ((a.price - a.discountPrice) / a.price));
+                    targetProducts.push(...topUp.slice(0, 4 - targetProducts.length));
+                }
             }
 
             if (slide.id === 'promo_price_drops' && targetProducts.length < 2) return;
@@ -456,7 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <a class="promo-shop-all" href="${adjust(slide.shopAllHref)}">Shop all phones <i class="fas fa-chevron-right"></i></a>
                         </div>
                     </div>
-                    <div class="promo-cards-grid">
+                    <div class="promo-cards-grid" style="--promo-count: ${Math.min(4, targetProducts.length)};">
                         ${cardsHtml}
                     </div>
                 </div>

@@ -857,28 +857,7 @@
     border-color: var(--primary-color);
 }
 
-/* Badges / Tags */
-.product-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 4px 10px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    border-radius: 20px;
-    z-index: 4;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-.badge-stock {
-    background: var(--error-color);
-    color: white;
-}
-.badge-free-delivery {
-    background: var(--success-color);
-    color: white;
-    top: 36px;
-}
+/* Badges / Tags (positioned via .product-badges-stack in style.css) */
 .out-of-stock-card {
     opacity: 0.6;
 }
@@ -933,16 +912,25 @@
 }
 
 .buy-now-btn {
-    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-hover) 100%);
-    color: #000 !important;
+    background: var(--secondary-color, #FFB100);
+    color: #111 !important;
     border: none;
-    box-shadow: 0 2px 8px rgba(255, 177, 0, 0.28);
+    box-shadow: 0 2px 8px rgba(255, 177, 0, 0.3);
 }
 
-.buy-now-btn:hover {
-    background: linear-gradient(135deg, #ffbe1a 0%, var(--secondary-color) 100%);
+.buy-now-btn:hover:not(:disabled) {
+    background: var(--secondary-hover, #e6a000);
+    color: #111 !important;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(255, 177, 0, 0.45);
+}
+
+.buy-now-btn:disabled {
+    background: var(--border-color);
+    color: var(--text-secondary) !important;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .buy-now-btn:active {

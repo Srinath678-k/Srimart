@@ -96,15 +96,6 @@
         padding: 10px 14px;
         font-size: 0.88rem;
     }
-
-    /* Floating action elements sit above the fixed navbar */
-    .chat-widget-container {
-        bottom: var(--bottom-offset);
-    }
-
-    .scroll-top-btn {
-        bottom: var(--bottom-offset);
-    }
 }
 
 /* ==========================================================================
@@ -233,24 +224,6 @@
     /* Hide desktop nav-links completely on mobile */
     .nav-links {
         display: none;
-    }
-
-
-
-    /* Floating action buttons adjusted cleanly above mobile bottom navigation */
-    .chat-widget-container {
-        position: fixed;
-        bottom: var(--bottom-offset);
-        right: 14px;
-        z-index: 9995;
-    }
-
-    .scroll-top-btn {
-        position: fixed;
-        bottom: var(--bottom-offset);
-        left: auto;
-        right: 14px;
-        z-index: 9995;
     }
 
     body {
@@ -2126,32 +2099,19 @@ button:active,
         --bottom-offset: calc(var(--mobile-bottom-nav-height) + var(--listing-cart-bar-height) + 16px + env(safe-area-inset-bottom, 0px));
     }
 
-    body.has-mobile-product-actions {
-        padding-bottom: calc(var(--mobile-bottom-nav-height) + 76px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-
     .scroll-top-btn {
         width: 40px;
         height: 40px;
         left: auto;
-        right: 14px;
-        bottom: var(--bottom-offset);
+        right: 18px;
+        bottom: calc(var(--bottom-offset) + 56px);
         background-color: rgba(11, 110, 79, 0.78);
         backdrop-filter: blur(2px);
         -webkit-backdrop-filter: blur(2px);
     }
 
-    .chat-widget-container {
-        right: 66px !important;
-        bottom: var(--bottom-offset) !important;
-    }
-
     body.cart-page .scroll-top-btn,
-    body.checkout-page .scroll-top-btn,
-    body.product-page .scroll-top-btn,
-    body.cart-page .chat-widget-container,
-    body.checkout-page .chat-widget-container,
-    body.product-page .chat-widget-container {
+    body.checkout-page .scroll-top-btn {
         display: none !important;
     }
 }

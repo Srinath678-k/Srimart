@@ -36,8 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const actionHtml = isUpcoming ? `
             <button type="button" class="add-to-cart-btn btn-primary" onclick="if(window.notifyProduct) window.notifyProduct('${product.id}');" style="flex: 1;"><i class="fas fa-bell"></i> Notify Me</button>
         ` : `
-            <button type="button" class="add-to-cart-btn btn-primary" onclick="if(typeof addToCart==='function') addToCart('${product.id}');" style="flex: 1;" ${product.stock === 0 ? 'disabled style="background:var(--border-color); color:var(--text-secondary);"' : ''}>Add to Cart</button>
-            <button type="button" class="buy-now-btn btn-primary" onclick="if(window.handleQuickBuyNow) window.handleQuickBuyNow('${product.id}');" style="flex: 1; background:linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%); color:#fff; border:none; padding:10px; border-radius:6px; font-weight:600; cursor:pointer;" ${product.stock === 0 ? 'disabled style="background:var(--border-color); color:var(--text-secondary); cursor:not-allowed;"' : ''}><i class="fas fa-bolt"></i> Buy Now</button>
+            <button type="button" class="add-to-cart-btn btn-primary" onclick="if(typeof addToCart==='function') addToCart('${product.id}');" ${product.stock === 0 ? 'disabled style="flex: 1; background:var(--border-color); color:var(--text-secondary); cursor:not-allowed;"' : 'style="flex: 1;"'}>Add to Cart</button>
+            <button type="button" class="buy-now-btn" onclick="if(window.handleQuickBuyNow) window.handleQuickBuyNow('${product.id}');" ${product.stock === 0 ? 'disabled style="flex: 1;"' : 'style="flex: 1;"'}><i class="fas fa-bolt"></i> Buy Now</button>
         `;
 
         modalBody.innerHTML = `
